@@ -1,4 +1,4 @@
-# 배치표 — practice/redbox_t3r_pilot (`t3_random`)
+# 배치표 — projects/02_rb_redbox/t03_rb_t3r (`t3_random`)
 
 - 과제 문장: "pick up the red cube and put it in the brown box"
 - 그룹 `t3_random` · T3 · Random · 자유 배치 · 목표 유효 4편 · seed 1302 · 만든 시각 2026-10-14 10:32:19 · layout_plan.py v1

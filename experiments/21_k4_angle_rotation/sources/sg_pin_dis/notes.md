@@ -1,7 +1,7 @@
 # sg_pin_dis (main_k8)
 
-- 세션 폴더: `$HOME/so101_runs/main_k8/sg_pin_dis`
-- dataset: `$HOME/so101_runs/main_k8/sg_pin_dis/dataset` (lerobot 원본 — 녹화 후 수정 금지)
+- 세션 폴더: `$HOME/so101_runs/projects/05_sg_spatial/_plans/sg_pin_dis`
+- dataset: `$HOME/so101_runs/projects/05_sg_spatial/_plans/sg_pin_dis/dataset` (lerobot 원본 — 녹화 후 수정 금지)
 - 만든 날: 2026-11-13
 
 ## 설정

@@ -1,7 +1,7 @@
-# redbox_k8_t3k_pilot (practice)
+# t04(옛 redbox_k8_t3k_pilot) (practice)
 
-- 세션 폴더: `$HOME/so101_runs/practice/redbox_k8_t3k_pilot`
-- dataset: `$HOME/so101_runs/practice/redbox_k8_t3k_pilot/dataset` (lerobot 원본 — 녹화 후 수정 금지)
+- 세션 폴더: `$HOME/so101_runs/projects/03_k8_relayout/t04_k8_t3k`
+- dataset: `$HOME/so101_runs/projects/03_k8_relayout/t04_k8_t3k/dataset` (lerobot 원본 — 녹화 후 수정 금지)
 - 만든 날: 2026-10-22
 
 ## 설정
@@ -26,15 +26,15 @@ record_ui.py 가 실행마다 아래에 기록을 추가한다. **판별 메모*
 
 **명령**
 ```bash
-python3 $HOME/so101_boxpick/scripts/record_ui.py --session practice/redbox_k8_t3k_pilot --layout auto --target-episodes 4 --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_k8_t3k_pilot --dataset.no_stamp=true '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=4
+python3 $HOME/code/so101_boxpick/scripts/record_ui.py --session projects/03_k8_relayout/t04_k8_t3k --layout auto --target-episodes 4 --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_k8_t3k_pilot --dataset.no_stamp=true '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=4
 ```
 실제 lerobot 명령:
 ```bash
-$HOME/so101-env/bin/lerobot-record --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_k8_t3k_pilot --dataset.no_stamp=true '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=4 --dataset.root=$HOME/so101_runs/practice/redbox_k8_t3k_pilot/dataset
+$HOME/so101-env/bin/lerobot-record --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_k8_t3k_pilot --dataset.no_stamp=true '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=4 --dataset.root=$HOME/so101_runs/projects/03_k8_relayout/t04_k8_t3k/dataset
 ```
 - 원본 로그: `$HOME/.local/state/record_ui/record_20261022_150808.log`
 - 목표: 유효 4편 (계획 줄 4 = 유효 4 + 제외 0) · 실행 전 0편 · 남은 4편 · 이번 num_episodes=4
-- 배치 계획: `$HOME/so101_runs/practice/redbox_k8_t3k_pilot/layout.csv` (그룹 `t3_known`) · 이번 실행 배치 0=T3K1-G6B7O8, 1=T3K6-B1G2, 2=T3K3-Y4O8, 3=T3K8-Y6
+- 배치 계획: `$HOME/so101_runs/projects/03_k8_relayout/t04_k8_t3k/layout.csv` (그룹 `t3_known`) · 이번 실행 배치 0=T3K1-G6B7O8, 1=T3K6-B1G2, 2=T3K3-Y4O8, 3=T3K8-Y6
 
 **결과** <!-- results:20261022_150808 -->
 - 종료: 정상 (코드 0) · 후처리 2026-10-22 15:11

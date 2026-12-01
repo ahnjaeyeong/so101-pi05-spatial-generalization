@@ -1,7 +1,7 @@
-# practice_10 (practice)
+# d01(옛 practice_10) (practice)
 
-- 세션 폴더: `$HOME/so101_runs/practice/practice_10`
-- dataset: `$HOME/so101_runs/practice/practice_10/dataset` (lerobot 원본 — 녹화 후 수정 금지)
+- 세션 폴더: `$HOME/so101_runs/projects/01_cm_cubemark/d01_cm_p10`
+- dataset: `$HOME/so101_runs/projects/01_cm_cubemark/d01_cm_p10/dataset` (lerobot 원본 — 녹화 후 수정 금지)
 - 만든 날: 2026-10-02
 
 ## 설정
@@ -24,13 +24,13 @@ record_ui.py 가 실행마다 아래에 기록을 추가한다. **판별 메모*
 
 **명령**
 ```bash
-python3 $HOME/so101_boxpick/scripts/record_ui.py --session practice/practice_10 --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG"},
+python3 $HOME/code/so101_boxpick/scripts/record_ui.py --session projects/01_cm_cubemark/d01_cm_p10 --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG"},
                      wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_cubebox_practice10 --dataset.no_stamp=true '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.num_episodes=10 --dataset.episode_time_s=30 --dataset.reset_time_s=120 --dataset.push_to_hub=false
 ```
 실제 lerobot 명령:
 ```bash
 $HOME/so101-env/bin/lerobot-record --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG"},
-                     wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_cubebox_practice10 --dataset.no_stamp=true '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.num_episodes=10 --dataset.episode_time_s=30 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.root=$HOME/so101_runs/practice/practice_10/dataset
+                     wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_cubebox_practice10 --dataset.no_stamp=true '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.num_episodes=10 --dataset.episode_time_s=30 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.root=$HOME/so101_runs/projects/01_cm_cubemark/d01_cm_p10/dataset
 ```
 - 원본 로그: `$HOME/.local/state/record_ui/record_20261002_155718.log`
 
@@ -56,13 +56,13 @@ $HOME/so101-env/bin/lerobot-record --robot.type=so101_follower --robot.port=/dev
 
 **명령**
 ```bash
-python3 $HOME/so101_boxpick/scripts/record_ui.py --session practice/practice_10 --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG"},
+python3 $HOME/code/so101_boxpick/scripts/record_ui.py --session projects/01_cm_cubemark/d01_cm_p10 --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG"},
                      wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_cubebox_practice10 --dataset.no_stamp=true '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.num_episodes=10 --dataset.episode_time_s=30 --dataset.reset_time_s=120 --dataset.push_to_hub=false
 ```
 실제 lerobot 명령:
 ```bash
 $HOME/so101-env/bin/lerobot-record --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG"},
-                     wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_cubebox_practice10 --dataset.no_stamp=true '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.num_episodes=10 --dataset.episode_time_s=30 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.root=$HOME/so101_runs/practice/practice_10/dataset
+                     wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_cubebox_practice10 --dataset.no_stamp=true '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.num_episodes=10 --dataset.episode_time_s=30 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.root=$HOME/so101_runs/projects/01_cm_cubemark/d01_cm_p10/dataset
 ```
 - 원본 로그: `$HOME/.local/state/record_ui/record_20261002_155906.log`
 
@@ -129,11 +129,11 @@ Cadence summary — whole run, 11 episodes · target 30 Hz (33.3 ms budget per t
 ```bash
 PYTHONDONTWRITEBYTECODE=1 $HOME/so101-env/bin/lerobot-train \
   --dataset.repo_id=oxr/so101_cubebox_practice10 \
-  --dataset.root=$HOME/so101_runs/practice/practice_10/dataset \
+  --dataset.root=$HOME/so101_runs/projects/01_cm_cubemark/d01_cm_p10/dataset \
   --policy.type=pi05 --policy.pretrained_path=lerobot/pi05_base \
   --policy.push_to_hub=false \
   --policy.dtype=bfloat16 --policy.gradient_checkpointing=true \
-  --output_dir=$HOME/so101_runs/practice/practice_10/train/pi05_2k --job_name=pi05_2k \
+  --output_dir=$HOME/so101_runs/projects/01_cm_cubemark/d01_cm_p10/train/m01_cm_p10_full_2k --job_name=pi05_2k \
   --batch_size=4 --steps=2000 --log_freq=50 --save_freq=2000 --num_workers=4 \
   --wandb.enable=false
 ```
@@ -222,7 +222,7 @@ PYTHONDONTWRITEBYTECODE=1 $HOME/so101-env/bin/lerobot-train \
   5단계 sync 161 ms·RTC 208 ms, 오차 2.39° → 5단계로 줄여도 정확도 손해 없음. `--policy.num_inference_steps=5` 파서 확인
 - 2026-10-06: `run_rollout.sh` 판·리셋 기본 3600초(사실상 제한 없음) — 끝나면 n/→ 로 넘김, q/Esc 로 저장 후 종료
 
-### 2026-10-06 10:16–10:55 · 추가 실행 3개 (정리 문서: `~/so101_runs/docs/practice_10_pi05_2k.md`)
+### 2026-10-06 10:16–10:55 · 추가 실행 3개 (정리 문서: `~/so101_runs/common/docs/practice_10_pi05_2k.md`)
 - `rollouts/20261006_101657_rtc_h20` (45초×2, 2판 저장): 못 넣음. RTC 지연 497/570 ms, 팔 방향 바뀜 pan 0.85·w_roll 0.82회/초, 제한 경고 426
 - `rollouts/20261006_103946_rtc_fast` (5단계·q40, 45초): 리셋 중 종료 → 0판
 - `rollouts/20261006_104919_rtc_fast` (5단계·q40, 제한 없음): 1판 107초, **큐브 상자 안**. RTC 지연 318/370 ms, 팔 방향 바뀜 pan 0.23·w_roll 0.54회/초, 고주파 pan 0.16°(사람 조작 수준). 2판째는 리셋 중 → 두 번 눌림 → 0프레임 판 저장 에러로 종료

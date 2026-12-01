@@ -1,6 +1,6 @@
 # 04 판 첫 action chunk 의 Pan (기존 실물 5 판)
 
-작성 2026-10-29. 정책 d2 020000. 생성 스크립트: `scripts/p02_existing_metrics.py`, `p03b_guided_recon.py` (GPU), `p03c_counterfactual.py` (GPU), `p06b_raw_vs_rtc.py`, `p06c_focus_cases.py`, `p06d_counterfactual_summary.py`. 그림 `figs/fig3_raw_vs_rtc_focus.png`, `figs/fig5_chunk0_distribution.png`.
+작성 2026-10-29. 정책 m06(옛 d2) 020000. 생성 스크립트: `scripts/p02_existing_metrics.py`, `p03b_guided_recon.py` (GPU), `p03c_counterfactual.py` (GPU), `p06b_raw_vs_rtc.py`, `p06c_focus_cases.py`, `p06d_counterfactual_summary.py`. 그림 `figs/fig3_raw_vs_rtc_focus.png`, `figs/fig5_chunk0_distribution.png`.
 
 값의 종류를 줄마다 표시한다.
 - **[실측]** = 당시 실물 실행에서 기록된 값 (queue 출력 raw = 필터 전 명령, state = Present_Position).
@@ -61,7 +61,7 @@ f29 = (U[29] − s0)/need, f49 = (U[49] − s0)/need.
 
 ## 5. 사람 시연과 비교 (1 s 이동 비율)
 
-같은 정의: (1 s 뒤 명령 − 현재 state) / (pe − 현재 state). 사람 = 리더 action t+30 [실측, d2 시연 256 편]. 정책 기록 = 실행 명령 t+30 [실측]. 정책 계획 = 재구성 U[29] (noise 8 개 × 첫 닫힘 전 모든 chunk) [재구성]. (`tables/p06c_summary.json` plan_gain_by_resid)
+같은 정의: (1 s 뒤 명령 − 현재 state) / (pe − 현재 state). 사람 = 리더 action t+30 [실측, d15(옛 d2) 시연 256 편]. 정책 기록 = 실행 명령 t+30 [실측]. 정책 계획 = 재구성 U[29] (noise 8 개 × 첫 닫힘 전 모든 chunk) [재구성]. (`tables/p06c_summary.json` plan_gain_by_resid)
 
 | \|남은 오차\| | 사람 g30 중앙 (n) | 정책 기록 g30 중앙 (n) | 정책 계획 U29 중앙 · 평균 (chunk 수) | 정책 계획 U29 ≥ 0.5 비율 | 정책 계획 U49 중앙 |
 |---|---|---|---|---|---|

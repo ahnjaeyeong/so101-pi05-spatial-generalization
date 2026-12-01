@@ -7,9 +7,9 @@
 
 | 파일 | 변경 |
 |---|---|
-| `~/so101_runs/main/redbox_all/eval/arm_filter.py` | **새 파일.** `ArmFilter`(필터), `RolloutGuard`(감시), `FilterLog`(틱별 CSV 기록). lerobot과 무관한 순수 코드라 단독 시험 가능 |
-| `~/so101_runs/main/redbox_all/eval/rollout_logged.py` | `--arm_filter*`, `--rollout_guard*` 옵션을 argv에서 빼서 처리. 옵션이 켜졌을 때만 lerobot 함수를 런타임에 바꿔 끼움(설치된 lerobot 파일은 수정 안 함): `send_next_action`(core, episodic, base, highlight), `ActionInterpolator.reset`, `rtc._estimate_rtc_delay`, `ActionQueue.merge`. **옵션이 없으면 아무것도 바꿔 끼우지 않으므로 기존 동작과 완전히 같음** |
-| `~/so101_runs/main/redbox_all/eval/run_rollout.sh` | 사용법 주석만 추가 (실행 동작 변화 없음) |
+| `~/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/arm_filter.py` | **새 파일.** `ArmFilter`(필터), `RolloutGuard`(감시), `FilterLog`(틱별 CSV 기록). lerobot과 무관한 순수 코드라 단독 시험 가능 |
+| `~/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/rollout_logged.py` | `--arm_filter*`, `--rollout_guard*` 옵션을 argv에서 빼서 처리. 옵션이 켜졌을 때만 lerobot 함수를 런타임에 바꿔 끼움(설치된 lerobot 파일은 수정 안 함): `send_next_action`(core, episodic, base, highlight), `ActionInterpolator.reset`, `rtc._estimate_rtc_delay`, `ActionQueue.merge`. **옵션이 없으면 아무것도 바꿔 끼우지 않으므로 기존 동작과 완전히 같음** |
+| `~/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/run_rollout.sh` | 사용법 주석만 추가 (실행 동작 변화 없음) |
 | `p0_offline_replay/replay_sim.py` | 분석 도구 확장: `TRAIN_EPS`(에피소드 지정), 지연 스파이크 주입, h30 설정 |
 
 옵션 (기본값은 모두 꺼짐):

@@ -1,4 +1,4 @@
-# 배치표 — main_k8/redbox_t1_random (`t1_random`)
+# 배치표 — projects/03_k8_relayout/d12_k8_t1_random (`t1_random`)
 
 - 과제 문장: "pick up the red cube and put it in the brown box"
 - 그룹 `t1_random` · T1 · Random · 자유 배치 · 목표 유효 64편 · seed 2102 · 만든 시각 2026-10-22 14:16:40 · layout_plan.py v1

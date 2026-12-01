@@ -2,7 +2,7 @@
 
 - 만든 시각 2026-11-12 00:12 · `tools/sg_offline_eval.py` · 엔진 v02_engine (num_inference_steps 5, RTC 설정, prefix 없음), 같은 장면 · 같은 noise 로 체크포인트만 바꿈.
 - 오차 = |예측 action − 사람 action| 평균 (°, 그리퍼는 명령 단위), 50 스텝 전체 · 앞 10 스텝. 흔들림 = noise 사이 표준편차 평균. 그리퍼 판단 일치 = chunk 안 열림/닫힘/없음이 사람과 같은 비율.
-- A = 학습에 쓴 판 (in-sample). B = 학습에 안 쓴 SG50 판 (같은 작업자 · 예전 순서 — 진짜 held-out 아님). C = d2 사람 판 (원래 작업).
+- A = 학습에 쓴 판 (in-sample). B = 학습에 안 쓴 SG50 판 (같은 작업자 · 예전 순서 — 진짜 held-out 아님). C = d15(옛 d2) 사람 판 (원래 작업).
 
 ## 묶음 A
 

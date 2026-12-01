@@ -1,6 +1,6 @@
 # 학습 데이터 384편 손목 회전 전수 분석
 
-작성 2026-10-20 · 데이터: redbox T1/T2/T3 × Known/Random × 64편 (redbox_all 학습에 쓴 원본 6개 dataset). 읽기만 함.
+작성 2026-10-20 · 데이터: redbox T1/T2/T3 × Known/Random × 64편 (d10(옛 redbox_all) 학습에 쓴 원본 6개 dataset). 읽기만 함.
 
 ## 0. 요약
 

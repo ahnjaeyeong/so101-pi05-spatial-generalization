@@ -17,8 +17,8 @@
 ## 2. 카메라 이동 전 (옛 front, K1–K4) 화면
 | 날짜 | 파일 | 내용 |
 |---|---|---|
-| 10-02 | [`experiments/01_paper_cube/sources/practice_10/setup_photos/`](../../experiments/01_paper_cube/sources/practice_10/setup_photos/) | practice_10 첫 판 front / wrist (수동 노출 시기) |
-| 10-06 | [`experiments/01_paper_cube/sources/practice_50/setup_photos/`](../../experiments/01_paper_cube/sources/practice_50/setup_photos/) | practice_50 첫 판 |
+| 10-02 | [`experiments/01_paper_cube/sources/practice_10/setup_photos/`](../../experiments/01_paper_cube/sources/practice_10/setup_photos/) | d01(옛 practice_10) 첫 판 front / wrist (수동 노출 시기) |
+| 10-06 | [`experiments/01_paper_cube/sources/practice_50/setup_photos/`](../../experiments/01_paper_cube/sources/practice_50/setup_photos/) | d02(옛 practice_50) 첫 판 |
 | 10-12 14:50 | [`experiments/02_cubemark_expert_only/sources/desktop_snapshots/cam_front_20261012_145019.png`](../../experiments/02_cubemark_expert_only/sources/desktop_snapshots/cam_front_20261012_145019.png), [`…/cubemark_v1/setup_photos/`](../../experiments/02_cubemark_expert_only/sources/cubemark_v1/setup_photos/) | cubemark 장면 (작은 큐브 첫 등장) |
 | 10-13 | [`experiments/03_redbox_384_20k/sources/desktop_snapshots/`](../../experiments/03_redbox_384_20k/sources/desktop_snapshots/) `redbox_K_위치_카메라확인.png`, `redbox_K_위치_녹화화면640.png`, `redbox_카메라_녹화영역비교.png`, `redbox_K_위치_평면도.png`, `redbox_K_템플릿_A3.svg` | K1–K4 표시와 homography 확인, 640/1280 녹화 영역 비교 |
 | 10-13 ~ 10-15 | [`experiments/03_redbox_384_20k/sources/pilots/*/setup_photos/`](../../experiments/03_redbox_384_20k/sources/pilots/), [`…/sessions/redbox_*/setup_photos/`](../../experiments/03_redbox_384_20k/sources/sessions/) | redbox 파일럿 3개 + 본 수집 6세션 첫 판 (예: T1-K 10-14 11:05) |

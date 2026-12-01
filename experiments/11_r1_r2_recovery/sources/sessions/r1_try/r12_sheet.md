@@ -1,8 +1,8 @@
-# practice/r1_try — R1 수집 계획 (4편)
+# projects/04_r12_recovery/t07_r12_r1_try1 — R1 수집 계획 (4편)
 
-- repo_id `oxr/so101_r1_try` · 과제 문장 "pick up the red cube and put it in the brown box" (d2 와 같음) · 판 45 초
-- 설정 `$HOME/so101_runs/main_k8/r1_r2_collection/config/r12_scenarios.yaml` (sha256 08ab32735178) · 계획 sha256 ef889c58917d
-- 좌우 = 로봇에서 상자를 볼 때. 각도 ↺ 반시계 · ↻ 시계 (위에서 볼 때, d2 와 같은 규칙).
+- repo_id `oxr/so101_r1_try` · 과제 문장 "pick up the red cube and put it in the brown box" (d15(옛 d2) 와 같음) · 판 45 초
+- 설정 `$HOME/code/so101_ui/config/r12_scenarios.yaml` (sha256 08ab32735178) · 계획 sha256 ef889c58917d
+- 좌우 = 로봇에서 상자를 볼 때. 각도 ↺ 반시계 · ↻ 시계 (위에서 볼 때, d15 와 같은 규칙).
 - R1 (11-02 정의) = Pan 방향 재정렬: 시작은 쉬는 자세, Pan 오차는 녹화 중 (주황 선 = K 기준 pan + 오차, 탁자 위 방향), 오차에 닿으면 Space.
 - R2 (11-02 정의) = 파지 직전 국소 오차: 준비 단계에서 큐브 근처 자세를 만듦, Pan 목표 없음 (손목 화면 시작 영역).
 

@@ -10,7 +10,7 @@
   - 드라이버는 `/robot/joint_cmd`를 구독조차 하지 않습니다.
   - 그림자 노드는 시작할 때 자기 발행자를 세어, `/rosout`·`/parameter_events` 말고 하나라도 있으면 기동을 거부합니다.
 - 명령은 모두 **Thor 데스크톱 터미널에서 직접** 입력합니다. 터미널은 세 개(T1·T2·T3)를 씁니다.
-- 결과는 `~/so101_runs/e0_j0/runs/`(`index.md`의 "그림자 모드" 표, `shadow_<시각>/` 폴더)에 남습니다.
+- 결과는 `~/so101_runs/projects/06_pl_place/e01_pl_e0j0_hybrid/runs/`(`index.md`의 "그림자 모드" 표, `shadow_<시각>/` 폴더)에 남습니다.
 
 ## 0. 시작 전 확인 (T3)
 
@@ -24,20 +24,20 @@
 | 카메라 자동 3/1/0 | `for d in /dev/cam_front /dev/cam_wrist; do v4l2-ctl -d $d -C auto_exposure,white_balance_automatic,exposure_dynamic_framerate; done` | 둘 다 `auto_exposure: 3`, `white_balance_automatic: 1`, `exposure_dynamic_framerate: 0` (2026-10-07 20:4x 조회 때 이미 이 값) |
 | (자동이 아니면) | `for d in /dev/cam_front /dev/cam_wrist; do v4l2-ctl -d $d -c auto_exposure=3 -c white_balance_automatic=1 -c exposure_dynamic_framerate=0; done` | 다시 위 조회 |
 | 팔 토크 off | 팔을 손으로 살짝 밀어 봅니다. 움직이면 off. 아래 1번 덤프의 Torque_Enable이 6개 모두 0 | 6/6 off |
-| 장면 | `~/so101_runs/practice/practice_50/setup_photos/ep000_front_first.png`와 같게: 흰 탁자, 갈색 박스 왼쪽, 빨간 큐브(53 mm) 오른쪽 앞 | 사진과 비교 |
+| 장면 | `~/so101_runs/projects/01_cm_cubemark/d02_cm_p50/setup_photos/ep000_front_first.png`와 같게: 흰 탁자, 갈색 박스 왼쪽, 빨간 큐브(53 mm) 오른쪽 앞 | 사진과 비교 |
 | 팔 자세 | 학습 시작 자세처럼 접힌 휴식 자세 (토크 off라 손으로 놓음) | — |
 
 ## 1. 관절 변환 대조용 덤프 — 트윈을 띄우기 **전에** (T3, 버스가 비어 있어야 함)
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/so101_boxpick/scripts/servo_dump.py --arm follower
+PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/code/so101_boxpick/scripts/servo_dump.py --arm follower
 #   → "저장: …/docs/servo_dumps/<시각>_follower.json" 경로를 적어 둔다.  여기서부터 팔에 손대지 않는다.
 ```
 
 ## 2. 정책 서버 기동 (T1) — 처음 실물 세션에서 GPU에 모델을 올림
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/so101_boxpick/e0_j0/policy_server.py
+PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/code/so101_boxpick/e0_j0/policy_server.py
 ```
 
 - 기대 출력:
@@ -67,8 +67,8 @@ cd ~/Ros2_e0j0 && bash scripts/e0j0_up.sh real-ro
 cd ~/Ros2_e0j0 && bash scripts/e0j0_shadow.sh probe 20
 #   마지막에 summary JSON 이 찍히고 "dir": "/ws/e0j0_runs/shadow_<시각>" — 호스트 폴더는 ~/Ros2_e0j0/ros2_ws/e0j0_runs/shadow_<시각>
 D=$(ls -td ~/Ros2_e0j0/ros2_ws/e0j0_runs/shadow_* | head -1); echo $D
-/usr/bin/python3 ~/so101_boxpick/e0_j0/compare_joint_dump.py <1번 덤프 경로> $D
-PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/so101_boxpick/e0_j0/compare_camera.py $D
+/usr/bin/python3 ~/code/so101_boxpick/e0_j0/compare_joint_dump.py <1번 덤프 경로> $D
+PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/code/so101_boxpick/e0_j0/compare_camera.py $D
 ```
 
 ### 4-2. shadow — 실제 정책 (60 s)
@@ -85,7 +85,7 @@ cd ~/Ros2_e0j0 && bash scripts/e0j0_shadow.sh shadow 60            # 큐브 xy �
 | 관절 변환 | `compare_joint_dump.py` 마지막 줄 | 6관절 모두 **\|Δ\| ≤ 1 tick** |
 | 카메라 주기 | probe summary `camera_hz` | front·wrist 모두 **≥ 28 Hz** (`joint_states_hz` ≈ 30) |
 | 카메라 색·밝기 | `compare_camera.py` (그림 `camera_compare.jpg`도 눈으로) | 탁자 ROI **밝기 차 ≤ 15 %, 색 치우침 차 ≤ 5 %p** (조명이 학습 때와 다르면 기록하고 판단) |
-| 추론 지연 | shadow summary `infer_ms`, T1 서버가 끝날 때 찍는 `RTC 추론 지연 (이번 세션)` | lerobot rollout(2026-10-07 practice_50 rtc_fast 3회: 첫 700–740, 평균 316–317, p95 330–340, 최대 370–380 ms)과 비교해 **평균 ≤ 350 ms, 최대 ≤ 450 ms** |
+| 추론 지연 | shadow summary `infer_ms`, T1 서버가 끝날 때 찍는 `RTC 추론 지연 (이번 세션)` | lerobot rollout(2026-10-07 d02(옛 practice_50) rtc_fast 3회: 첫 700–740, 평균 316–317, p95 330–340, 최대 370–380 ms)과 비교해 **평균 ≤ 350 ms, 최대 ≤ 450 ms** |
 | 정책 왕복 | shadow summary `rtt_ms` | p95 ≤ 10 ms (이미지 2장 포함, 오프라인 p50 1.8 ms) |
 | chunk 방향 | shadow summary `chunk_direction` | `pass_suggested: true` — 처음 300 action(10 s) 안에서 가장 멀리 간 TCP가 시작점에서 **수평 ≥ 2 cm**, 큐브 방향과 **각도 ≤ 45°**. 함께 볼 것: `min_tcp_z_in_window`(내려가는가), `gripper_max_in_window`(집게를 여는가 — 학습에서는 40–60) |
 | 벽 밖 비율 | shadow summary `wall_out_ratio`, `counts.wall_out` | **0** (`gripper_bounded`는 집게만 [0,100]으로 묶은 횟수 — 0이 아니어도 됨, 아래 주의) |
@@ -107,7 +107,7 @@ cd ~/Ros2_e0j0 && bash scripts/e0j0_shadow.sh shadow 60            # 큐브 xy �
    - 기대: `OK: processes=0 zombies=0 container=removed`
 4. `docker ps --format '{{.Names}}'` → 아무것도 안 나와야 합니다.
 5. (선택) 팔을 건드리지 않았다면 덤프를 한 번 더 해서 1번과 같은지 봅니다(관절 변환 대조의 전제).
-6. 기록 모으기: `/usr/bin/python3 ~/so101_boxpick/e0_j0/collect_runs.py` → `runs/index.md`의 "그림자 모드" 표.
+6. 기록 모으기: `/usr/bin/python3 ~/code/so101_boxpick/e0_j0/collect_runs.py` → `runs/index.md`의 "그림자 모드" 표.
 7. 12 V 재투입은 **필요 없습니다**. 읽기 전용이라 Goal_Velocity 등을 쓰지 않았습니다. 카메라 설정도 그대로(자동)입니다.
 
 ## 6. 문제가 생기면

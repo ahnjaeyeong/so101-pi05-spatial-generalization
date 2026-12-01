@@ -1,8 +1,8 @@
-# EXP-14 · rft01 vs d2 020000 실물 파일럿 (Trial 1–16)
+# EXP-14 · m11(옛 rft01) vs m06(옛 d2) 020000 실물 파일럿 (Trial 1–16)
 
 | 항목 | 내용 |
 |---|---|
-| 실험 ID | **EXP-14** (EXP-13 rft01 의 첫 실물 평가) |
+| 실험 ID | **EXP-14** (EXP-13 m11 의 첫 실물 평가) |
 | 날짜 | 2026-11-05 (준비 09:00 전후, 시행 11:14 – 14:5x) |
 | 상태 | `COMPLETED` (계획 16 시행 모두 실행) · 모델 간 결론 **미결정** (Unknown 구간 교란, 아래 §교란) |
 | 표기 | [사실] 파일 측정값 · [기록] 실행 기록 그대로 · [자동 후보] 규칙 계산 (사용자 판정 아님) · [가짜 장치] FakeBus · FakeCam 시험 · [가설] · [계획] |
@@ -10,7 +10,7 @@
 원본 요약: [`sources/rft01_real_pilot/reports/pilot_summary_t01_t07.md`](sources/rft01_real_pilot/reports/pilot_summary_t01_t07.md), [`pilot_summary_t08_t16.md`](sources/rft01_real_pilot/reports/pilot_summary_t08_t16.md). 준비 보고서: [`sources/rft01_real_pilot/README.md`](sources/rft01_real_pilot/README.md). 이 문서는 요약.
 
 ## 목적
-EXP-13 의 rft01 001000 (FT) 과 기준 d2 020000 (BL) 을 같은 자리·각도·추론 설정에서 실물로 번갈아 돌려, 오프라인에서 본 R1 복구 신호·R2 닫힘 변화가 실물 첫 파지·최종 성공에 나타나는지 확인하는 **파일럿**.
+EXP-13 의 m11 001000 (FT) 과 기준 m06 020000 (BL) 을 같은 자리·각도·추론 설정에서 실물로 번갈아 돌려, 오프라인에서 본 R1 복구 신호·R2 닫힘 변화가 실물 첫 파지·최종 성공에 나타나는지 확인하는 **파일럿**.
 
 ## 검증 가설
 - [가설] FT 는 BL 보다 Known K 에서 빈 닫힘이 적고, Pan 지나침 뒤 복구가 낫다 (EXP-13 오프라인 근거).
@@ -23,12 +23,12 @@ EXP-13 의 rft01 001000 (FT) 과 기준 d2 020000 (BL) 을 같은 자리·각도
 ## 모델·학습
 | | BL | FT |
 |---|---|---|
-| 체크포인트 | d2 020000 `…/main_k8/d2/train/32_20000/pi05_expert_bs32_20k/checkpoints/020000/pretrained_model` | rft01 001000 `…/main_k8/d2/recovery_ft/runs/rft01_d2rc16_W5_1k_s2001/checkpoints/001000/pretrained_model` |
+| 체크포인트 | m06 020000 `…/main_k8/d2/train/32_20000/pi05_expert_bs32_20k/checkpoints/020000/pretrained_model` | m11 001000 `…/main_k8/d2/recovery_ft/runs/rft01_d2rc16_W5_1k_s2001/checkpoints/001000/pretrained_model` |
 | `model.safetensors` SHA-256 | `6c46dee79b167c48ad24b6af739157dc22636505c4c838815a4bf3656a364886` | `620c45988a35b77e76b5c0869c560697d9d095143aceee33b98946a7db712af9` |
 | 학습 | [EXP-06](../06_d2_256/README.md) | [EXP-13](../13_recovery_ft/README.md) |
 
 - [사실] c01 검증 (`sources/rft01_real_pilot/logs/c01_verify_models.json`): SHA · config · normalizer · tokenizer 동일 항목 PASS. M7 action 범위 규칙 FAIL 1 건 — FT 의 wrist_flex 최소 30.0 vs BL 38.2, U8/K7 재추론 상태에서만 (파일럿 자리 아님).
-- [사실] 시행 후 p00b 점검: BL run VERIFY_OK. FT run 은 F4 `checkpoint 020000` 1 항목만 FAIL — d2 점검 스크립트가 경로를 020000 으로 고정한 항목이며, FT 체크포인트는 manifest SHA-256 으로 확인.
+- [사실] 시행 후 p00b 점검: BL run VERIFY_OK. FT run 은 F4 `checkpoint 020000` 1 항목만 FAIL — d15(옛 d2) 점검 스크립트가 경로를 020000 으로 고정한 항목이며, FT 체크포인트는 manifest SHA-256 으로 확인.
 
 ## 추론 설정
 두 모델 같음 [사실, `command.txt` · CHECK_OK 출력]: `lerobot-rollout` episodic, RTC guided, prefix schedule EXP, max_guidance_weight 10, execution_horizon 20, queue_threshold 30, num_inference_steps 5, chunk 50, `max_relative_target=8` (8°/tick clamp), fps 30, **Arm Filter OFF** (`--rollout_guard=warn` 은 기록만), `--r2_safety=stop`, `--fault_latch=stop`, 자동 복귀 끔 (`--return_to_initial_position=false`, `--strategy.reset_to_initial_position=false`, `eval/end_hold.py`), 판 최대 60 s, 과제 문장 `pick up the red cube and put it in the brown box`.
@@ -112,4 +112,4 @@ EXP-13 의 rft01 001000 (FT) 과 기준 d2 020000 (BL) 을 같은 자리·각도
 - 복사본: [`sources/rft01_real_pilot/`](sources/rft01_real_pilot/) — scripts, config (pilot_plan · series), results (`trials.csv`, `run_ledger.csv`, manifests, home_logs), reports (pilot_summary 2 개 + run 별 `report.md` · `trial_auto.*` · `events.csv` · `joints_window.csv` · `ticks_ep1.csv` 해제본), eval 코드 (`rollout_logged.py`, `fault_latch.py`, `end_hold.py`), run 별 작은 로그 (`command.txt`, `console.log`, `debug.log`, `results.*`, `end_state.json`, `r2_safety.csv`, `fault_latch.csv`, `filter_log.csv`, `start_images/`), 시험 코드·로그 (`tests/`, `logs/tests/`). `tools/sync_sources.py` MAPPINGS.
 - 축약·변환 ([DERIVED_MANIFEST.csv](../../DERIVED_MANIFEST.csv)): FT 세션 `debug.log` (3.2 MB) → `debug.log.condensed.log`, `ticks_ep1.csv.gz` → `.csv`, run 별 `dataset_state_action.csv` (parquet → csv).
 - Git 제외 (원본에만): rollout `dataset/` (parquet · AV1 영상), `diag/` (chunks · obs · replay · ticks.csv), report `frames/` · `obs/` · `viewer/`, `analysis.npz`, 가짜 장치 출력 `tests/_out/`, `backup/`, `config/models.env` (경로·SHA 만 있음 — 같은 값이 `logs/c01_verify_models.json`). 경로·크기·SHA-256 은 [`sources/ARCHIVE_EXCLUDED.csv`](sources/ARCHIVE_EXCLUDED.csv).
-- 원본 경로: `/home/user/so101_runs/main_k8/rft01_real_pilot` (911 MB).
+- 원본 경로: `/home/user/so101_runs/projects/04_r12_recovery/e03_r12_m11_pilot` (911 MB).

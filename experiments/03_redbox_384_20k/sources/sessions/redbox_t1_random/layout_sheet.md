@@ -1,4 +1,4 @@
-# 배치표 — main/redbox_t1_random (`t1_random`)
+# 배치표 — projects/02_rb_redbox/d05_rb_t1_random (`t1_random`)
 
 - 과제 문장: "pick up the red cube and put it in the brown box"
 - 그룹 `t1_random` · T1 · Random · 자유 배치 · 목표 유효 64편 · seed 1102 · 만든 시각 2026-10-14 10:47:53 · layout_plan.py v1

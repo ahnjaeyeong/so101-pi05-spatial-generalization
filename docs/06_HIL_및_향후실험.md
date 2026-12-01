@@ -4,7 +4,7 @@
 
 ## 1. "HIL" 은 파일에서 어떻게 정의돼 있나
 
-`~/so101_runs`, `~/so101_boxpick` 아래 `*.md`, `*.yaml`, `*.yml`, `*.py` 전체 검색 결과 (A):
+`~/so101_runs`, `~/code/so101_boxpick` 아래 `*.md`, `*.yaml`, `*.yml`, `*.py` 전체 검색 결과 (A):
 
 | 검색어 | 결과 |
 |---|---|
@@ -32,7 +32,7 @@
 | 필요한 장치 | 현재 r12 도구로 가능 (구현·시험 완료) | 정책 정지 → RTC/Action Queue 폐기 → 리더를 팔로워 자세에 동기화 → 단일 writer 전환 → 녹화. 새 구현 + 가짜 팔 harness 안전 검증 필요. 정책과 teleop 이 동시에 팔로워에 명령하는 구성은 만들지 않음 |
 | 안전 | 천천히 만든 자세에서 시작 | 전환 순간 리더–팔로워 차이로 급한 움직임 위험 (연습에서 34° 차로 28° 튄 사례) |
 | 수집 효율 | 판당 1번 확실 | A0·B1 형 실패는 20판 중 2판 |
-| 데이터 일관성 | d2 와 같은 녹화 경로 (action = 리더) | 정책 구간과 사람 구간이 한 판에 섞임 → 학습에 쓸 구간 결정 필요 |
+| 데이터 일관성 | d15(옛 d2) 와 같은 녹화 경로 (action = 리더) | 정책 구간과 사람 구간이 한 판에 섞임 → 학습에 쓸 구간 결정 필요 |
 
 ### 1-2. 05 문서 제안 [D]
 1. 1차는 방안 A. R1-B2 (지나침)·R1-B3 (손목 놓침, front 보임) 시작 단계에 **팔 접은 자세 (lift −95 … −103°)** 를 추가, 지나침 크기를 목표대 끝 기준 **15·25·40° 이상**으로 넓힘, 손목 상태를 '위 테두리로 빠짐' / '안 보임' 으로 나눔, 좌우 모두.
@@ -42,8 +42,8 @@
 5. RTC 영향 (index ≤ 19 목표 쪽 U 9.2% → G 0.5%) 은 따로 본다.
 
 ### 1-3. 그 밖에 HIL 에 가까운 기존 문장
-- `~/so101_runs/main_k8/d2/vision_probe/실험설계.md:173-176` Recovery 시연 항목: "정책 실패 직후 이어서 사람이 교정하는 판도 포함한다", 64–96편, 학습안 R1 (expert only + recovery) · R3 (VLM + recovery). 설계만 (D).
-- pan_inference_diagnostic 13 의 독립 안전 정지 후보 S4b / S5 (방안 B 의 전환 트리거로 쓸 수 있는 신호), 구현 안 함 (D).
+- `~/so101_runs/projects/03_k8_relayout/a08_k8_vision_probe/실험설계.md:173-176` Recovery 시연 항목: "정책 실패 직후 이어서 사람이 교정하는 판도 포함한다", 64–96편, 학습안 R1 (expert only + recovery) · R3 (VLM + recovery). 설계만 (D).
+- a11(옛 pan_inference_diagnostic) 13 의 독립 안전 정지 후보 S4b / S5 (방안 B 의 전환 트리거로 쓸 수 있는 신호), 구현 안 함 (D).
 
 보고서에 "HIL" 을 쓸 경우: **HIL 은 2차 방안으로 정의·제안만 됐고, 실행된 것은 R1/R2 '수동 복구 상태 시연' 수집 도구와 연습 녹화 (12편) 뿐**이라고 적어야 한다.
 
@@ -52,10 +52,10 @@
 ## 2. R1/R2 시연 수집 (10-30 ~ 11-02, 진행 중)
 
 ### 2-1. 목적과 근거
-- 목적: d2 020000 첫 파지 실패를 줄이기 위한 추가 시연. **R1** = 접촉 전 Pan 방향 재정렬 (복구), **R2** = 파지 직전 국소 정렬·접근 깊이·닫힘 타이밍 (A, 문서).
+- 목적: m06(옛 d2) 020000 첫 파지 실패를 줄이기 위한 추가 시연. **R1** = 접촉 전 Pan 방향 재정렬 (복구), **R2** = 파지 직전 국소 정렬·접근 깊이·닫힘 타이밍 (A, 문서).
 - 근거 (A/C): 실물 첫 파지 실패 12건 중 R2 형 10건, R1 형 2건 (−109° 이탈) (PD/13); 지나침·손목 놓침 상태가 사람 256편에 없음 (OFF/04).
-- 형식: d2 와 같은 features·fps 30·task 문장·캘리브레이션, action = 리더 값 (필터·clamp 없음). 잘못된 시작 자세는 녹화하지 않는 SETUP 단계에서 만들고, 녹화는 바로잡는 행동부터. R1/R2 만으로 학습하지 않고 d2 와 섞는 전제. **혼합 비율·학습 단계 수 미정** (D).
-- 도구: `~/so101_runs/main_k8/r1_r2_collection/tools/r12_collect.py` (record_ui 재사용, lerobot `record()` 그대로 + SETUP 단계·안전 게이트·Tk 뷰어). 로봇 미연결 시험: 단위 76, 오류 6, preview 13/11, 가짜 로봇 e2e 19 PASS (A).
+- 형식: d15 와 같은 features·fps 30·task 문장·캘리브레이션, action = 리더 값 (필터·clamp 없음). 잘못된 시작 자세는 녹화하지 않는 SETUP 단계에서 만들고, 녹화는 바로잡는 행동부터. R1/R2 만으로 학습하지 않고 d15 와 섞는 전제. **혼합 비율·학습 단계 수 미정** (D).
+- 도구: `~/code/so101_ui/tools/r12_collect.py` (record_ui 재사용, lerobot `record()` 그대로 + SETUP 단계·안전 게이트·Tk 뷰어). 로봇 미연결 시험: 단위 76, 오류 6, preview 13/11, 가짜 로봇 e2e 19 PASS (A).
 
 ### 2-2. 정의 변천 (A)
 | 시점 | R1 | R2 | 수량 |
@@ -72,14 +72,14 @@
 ### 2-3. 실제 저장 현황 (A, dataset/meta/info.json)
 | 세션 | 정의 세대 | 저장 편 | 결과 라벨 |
 |---|---|---|---|
-| `main_k8/r1_realign_pilot` (본, 16 계획) | 4차 | **dataset 없음** | — |
-| `main_k8/r2_pregrasp_pilot` (본, 32 계획) | | **dataset 없음** | — |
-| `practice/r1_trial_old_20261102` | 10-30 | 3 | 미입력 |
-| `practice/r1_trial` | §11 | 3 | 미입력 |
-| `practice/r1_try` | §12 | 4 (sidecar 0행) | 미입력 |
-| `practice/r1_try2` | §13 | 2 | 미입력 (ep1 리더−팔로워 34° 차로 시작해 0.3 s 에 28° 튐 → 이후 RESET 흐름 수정) |
-| `practice/r1_try3` | §14 | 0 (빈 dataset 3개, Esc 종료) | — |
-| `practice/r2_trial` | | 0 | — |
+| `projects/04_r12_recovery/_plans/r1_realign_pilot` (본, 16 계획) | 4차 | **dataset 없음** | — |
+| `projects/04_r12_recovery/_plans/r2_pregrasp_pilot` (본, 32 계획) | | **dataset 없음** | — |
+| `projects/04_r12_recovery/t05_r12_r1_old` | 10-30 | 3 | 미입력 |
+| `projects/04_r12_recovery/t06_r12_r1_trial` | §11 | 3 | 미입력 |
+| `projects/04_r12_recovery/t07_r12_r1_try1` | §12 | 4 (sidecar 0행) | 미입력 |
+| `projects/04_r12_recovery/t08_r12_r1_try2` | §13 | 2 | 미입력 (ep1 리더−팔로워 34° 차로 시작해 0.3 s 에 28° 튐 → 이후 RESET 흐름 수정) |
+| `projects/04_r12_recovery/_plans/r1_try3` | §14 | 0 (빈 dataset 3개, Esc 종료) | — |
+| `projects/04_r12_recovery/_plans/r2_trial` | | 0 | — |
 - 합계: R1 계열 연습 12편 (정의 세대 모두 다름), 결과 라벨 0, **R2 0편, 본 수집 0편.**
 
 ---
@@ -87,15 +87,15 @@
 ## 3. Held-out 평가 세트 H (계획, 녹화 안 됨)
 - 정의 (A): 평가 전용 32편 (`h_t1`, T1 Known), 지정 위치 U1 (−24.1, 32.0) · U2 (−26.1, −13.0) · U3 (−10.6, 9.5) · U4 (−11.1, −7.0) · U5 (−8.6, 30.0) · U6 (−22.6, −1.5) · U7 (−14.6, 20.0) · U8 (−5.6, 21.0) cm × 각도 4 (0 · ↺30 · ↻30 · 45). 학습 큐브에서 2.0–2.8 cm (볼록껍질 안에 ≥3 cm 지점 없음). 학습·가중·체크포인트 선택에 쓰지 않음 (`train_weighted.py` 가 경로 거부).
 - 상태: **녹화 안 됨.** `~/so101_runs/main_k8/heldout_h` 없음, config `redbox8_heldout_h.yaml` U1–U8 모두 `confirmed: false`.
-- 설계 충돌: sampling_ablation v2 는 "U 마다 각도 2개 × 2회", H_준비.md 는 "U 마다 각도 4개 × 1회".
+- 설계 충돌: a10(옛 sampling_ablation) v2 는 "U 마다 각도 2개 × 2회", H_준비.md 는 "U 마다 각도 4개 × 1회".
 - 주의: 10-29 파일럿의 "U1–U8" 은 이 좌표가 아니라 임의로 놓은 자리다.
 
 ---
 
 ## 4. 학습 큐 상태 (일시정지)
-- sampling_ablation 큐: A0 · A1 · A2 학습 완료, **A2 평가·A2r·A0′(A0_s2002) 미실행**. 10-29 11:25 사용자 작업지시 (pan_inference_diagnostic 우선) 로 `run_A2r_s2001.sh`·`eval_hook.sh` 실행 권한 제거, A2 가 004000 까지 끝난 뒤 13:58:41 QUEUE_STOPPED. 11-02 확인 시에도 정지 상태 (A).
-- 재개 절차 (D, `pan_inference_diagnostic/01_training_pause_status.md` 4절): `chmod +x runs/run_A2r_s2001.sh eval_hook.sh; ./eval_hook.sh A2_s2001` (GPU 약 2 h) → 남은 A2r·A0_s2002 는 RUNS 를 바꾼 큐 사본으로. 자동 재개하지 않음.
-- d4: 010000 에서 정지, 이어 학습 계획 없음 (A).
+- a10 큐: A0 · A1 · A2 학습 완료, **A2 평가·A2r·A0′(A0_s2002) 미실행**. 10-29 11:25 사용자 작업지시 (a11 우선) 로 `run_A2r_s2001.sh`·`eval_hook.sh` 실행 권한 제거, A2 가 004000 까지 끝난 뒤 13:58:41 QUEUE_STOPPED. 11-02 확인 시에도 정지 상태 (A).
+- 재개 절차 (D, `pan_inference_diagnostic/01_training_pause_status.md` 4절): `chmod +x runs/run_A2r_s2001.sh eval_hook.sh; ./eval_hook.sh m10(옛 A2_s2001)` (GPU 약 2 h) → 남은 A2r·A0_s2002 는 RUNS 를 바꾼 큐 사본으로. 자동 재개하지 않음.
+- m07(옛 d4): 010000 에서 정지, 이어 학습 계획 없음 (A).
 - 이 조사에서는 아무것도 재개·중단하지 않았다.
 
 ---
@@ -116,7 +116,7 @@
 | R1 실패 상태 맞춤 시연 (방안 A 수정안) | 팔 접은 자세 + 15/25/40°+ 지나침 + 손목 테두리/안 보임 + front 보임 | OFF/05 |
 | HIL (방안 B) 전환 장치 | 정책 정지 → queue 폐기 → 리더 동기화 → 단일 writer 전환, 가짜 팔 harness 검증 먼저 | OFF/05, handoff Q9 |
 | R1 학습 전후 오프라인 검증 | T4 상태 실행 구간 목표 쪽 비율 (기준 U 7.7% · G 4.3%) | OFF/05 |
-| R1/R2 혼합 재학습 | d2+R1 / d2+R2 / d2+R1+R2, 비율·step 미정 | 〃 §13 |
+| R1/R2 혼합 재학습 | d15+R1 / d15+R2 / d15+R1+R2, 비율·step 미정 | 〃 §13 |
 | 재학습 후 실물 평가 | **프로토콜 미정의** | — |
 | Held-out H 녹화 + H 기반 O1-H/O2-H | 32편 | sampling_ablation/H |
 | 로봇 평가 (sampling ablation) | 정책당 T1 16회 = KT 4 (K1·K3·K6·K8) + RT 4 + UF 4 (U3·0, U4·L30, U6·L30, U8·0) + UN 4 (U2·45, U1·45, U6·0, U7·0), RTC h20 EXP s5 q30, 필터 켬 | sampling_ablation/실험설계.md 6절 |
@@ -125,7 +125,7 @@
 | 안전 정지 S5/S4b 구현 + harness 검증 | 사용자 승인 필요 | PD/13 §6 |
 | A2 평가, A2r, A0′, (A3, A3c12) | 큐 재개 시 | 01_training_pause_status |
 | P0 정책 기준선 16–24판, P3 시작 pan 다양화 32편, P4 위치 밀도 32편 | 제안 | data_coverage_audit/08 |
-| grasp_pose ablation S0–S3, 레퍼런스 위치 민감도 프로브, vision_probe R0–R4 (VLM 학습·full FT 포함) | 설계 | 각 문서 |
+| grasp_pose ablation S0–S3, 레퍼런스 위치 민감도 프로브, a08(옛 vision_probe) R0–R4 (VLM 학습·full FT 포함) | 설계 | 각 문서 |
 | d1 · d3 (T2 포함) | T2 미녹화 | d1/d3 description |
 | VLM LoRA / full FT 비교 | peft 미설치; 메모리 기록 "VLM LoRA not first" (C) | checkpoint-offline-compare, action-bottleneck 메모리 |
 

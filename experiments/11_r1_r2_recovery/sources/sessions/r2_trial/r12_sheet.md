@@ -1,9 +1,9 @@
-# practice/r2_trial — R2 수집 계획 (3편)
+# projects/04_r12_recovery/_plans/r2_trial — R2 수집 계획 (3편)
 
-- repo_id `oxr/so101_r2_trial` · 과제 문장 "pick up the red cube and put it in the brown box" (d2 와 같음) · 판 45 초
-- 설정 `$HOME/so101_runs/main_k8/r1_r2_collection/config/r12_scenarios.yaml` (sha256 1ff48b47abd4) · 계획 sha256 fd6feef9561a
-- 좌우 = 로봇에서 상자를 볼 때. 각도 ↺ 반시계 · ↻ 시계 (위에서 볼 때, d2 와 같은 규칙).
-- Pan 목표 = K 기준(d2 에서 큐브를 쥔 순간 pan 중앙값) + 처음 어긋남. 로봇 왼쪽 = pan −. 준비 단계에서 이 pan 으로 먼저 옮긴 뒤 →.
+- repo_id `oxr/so101_r2_trial` · 과제 문장 "pick up the red cube and put it in the brown box" (d15(옛 d2) 와 같음) · 판 45 초
+- 설정 `$HOME/code/so101_ui/config/r12_scenarios.yaml` (sha256 1ff48b47abd4) · 계획 sha256 fd6feef9561a
+- 좌우 = 로봇에서 상자를 볼 때. 각도 ↺ 반시계 · ↻ 시계 (위에서 볼 때, d15 와 같은 규칙).
+- Pan 목표 = K 기준(d15 에서 큐브를 쥔 순간 pan 중앙값) + 처음 어긋남. 로봇 왼쪽 = pan −. 준비 단계에서 이 pan 으로 먼저 옮긴 뒤 →.
 
 | ep | 시나리오 | 내용 | 큐브 | 각도 | Pan 목표 (기준 + 어긋남) | 어긋남 설명 |
 |---:|---|---|---|---|---|---|

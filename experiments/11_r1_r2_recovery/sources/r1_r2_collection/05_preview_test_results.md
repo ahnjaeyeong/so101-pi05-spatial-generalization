@@ -6,9 +6,9 @@
 
 | 시험 | 방법 | 결과 |
 |---|---|---|
-| 단위 (`tests/test_units.py`) | 계획 균형·재현성, Pan 목표 (부호·범위·기준+어긋남·목표에서 안전 검사 통과·안내 문구), 안전 검사 규칙, 시도 기록 접기, d2 세션 보호 | PASS 37/37 |
+| 단위 (`tests/test_units.py`) | 계획 균형·재현성, Pan 목표 (부호·범위·기준+어긋남·목표에서 안전 검사 통과·안내 문구), 안전 검사 규칙, 시도 기록 접기, d15(옛 d2) 세션 보호 | PASS 37/37 |
 | 환경 확인 (`r12_collect.py check`) | 파일·장치 경로 존재, 캘리브레이션 한계, lerobot `record_loop` 인자 14개·`record()` 안 구문 4개가 진입점 가정과 같은지 (모듈만 불러옴) | 문제 없음 |
-| 오류 처리 (`tests/test_errors.py`) | d2 세션·d2 폴더 거부, 설정에 없는 세션 거부, 계획 없으면 거부, lerobot 옵션 직접 입력 거부, 연결 실패 흉내 → 종료 코드 1·저장 0·파이썬 오류 없음 | PASS 6/6 |
+| 오류 처리 (`tests/test_errors.py`) | d15 세션·d15 폴더 거부, 설정에 없는 세션 거부, 계획 없으면 거부, lerobot 옵션 직접 입력 거부, 연결 실패 흉내 → 종료 코드 1·저장 0·파이썬 오류 없음 | PASS 6/6 |
 | Preview 흐름 (`tests/test_preview_flow.py`) | 실제 `r12_collect.py preview` 를 pty 에서 실행, 키 바이트 전송 | PASS 13/13 |
 | 진입점 + 실제 lerobot `record()` (`tests/test_entry_stub.py`) | lerobot 0.6.2 `record()` 를 가짜 로봇·리더로 실행, dataset 은 임시 폴더 | PASS 13/13 |
 | 실제 화면 실행·스크린샷 (`tests/shot_session.py`) | xterm + 영상 창을 디스플레이 :1 에 띄워 R2 3판·R1 1판 Preview | 스크린샷 4장 (§4) |
@@ -46,12 +46,12 @@
 | ep1 첫 프레임 = 준비 때 자세 (pan −20°) | 같음 |
 | action = 리더 값 | 같음 |
 | timestamp 간격 1/30 | 같음 |
-| `features` 9개 (이름·dtype·shape·영상 코덱 설정) | d2 와 같음, 이름 집합 같음 |
-| fps · robot_type · codebase_version | 30 · so_follower · v3.0 = d2 |
-| 과제 문장 | d2 와 같음 (1개) |
+| `features` 9개 (이름·dtype·shape·영상 코덱 설정) | d15 와 같음, 이름 집합 같음 |
+| fps · robot_type · codebase_version | 30 · so_follower · v3.0 = d15 |
+| 과제 문장 | d15 와 같음 (1개) |
 | 첫 판 준비 중 Esc | 저장 0편, 오류 없음 |
 
-만든 dataset 의 `info.json`: `tests/results/stub_dataset_info.json`. (robot_type 은 가짜 로봇의 이름에서 오므로 실제 팔로워 클래스 이름은 d2 notes 의 같은 클래스로 확인: `so_follower`.)
+만든 dataset 의 `info.json`: `tests/results/stub_dataset_info.json`. (robot_type 은 가짜 로봇의 이름에서 오므로 실제 팔로워 클래스 이름은 d15 notes 의 같은 클래스로 확인: `so_follower`.)
 
 ## 4. 바탕화면 스크린샷 (실제 실행 화면)
 
@@ -68,7 +68,7 @@
 - 실제 `r12_collect.py preview` 가 디스플레이 :1 에서 실행됐고, Tk 영상 창과 xterm(터미널 UI)이 화면에 떴다. 키는 `tests/shot_session.py` 가 pty 로 자동 전송 (사람이 누르는 바이트와 같음).
 - 각 창을 `xwd -id <창>` 으로 따로 찍어 왼쪽(영상 창) · 오른쪽(xterm) 으로 붙인 한 장이다. 두 창의 실제 화면 위치 관계는 아니다. 다른 창·바탕화면은 찍히지 않는다.
   (GNOME 합성 화면에서 `xwd -root` 는 창 내용이 검게 나왔고, 창이 겹치면 xterm 이 검게 나와 창을 겹치지 않게 놓았다. xterm 은 굵은 검정 글자를 회색으로 그려서 `boldColors: false` 로 gnome-terminal 과 같게 했다.)
-- 영상·관절값 = `main_k8/redbox_t1_known` episode 5 의 review 영상·state/action 재생. 창 위 PREVIEW 띠와 각 영상 위 'PREVIEW · 기존 녹화 영상 재생 · 녹화 안 함' 표시가 있다. 큐브 위치는 계획 K 와 무관하다 (화면에 표시).
+- 영상·관절값 = `projects/03_k8_relayout/d11_k8_t1_known` episode 5 의 review 영상·state/action 재생. 창 위 PREVIEW 띠와 각 영상 위 'PREVIEW · 기존 녹화 영상 재생 · 녹화 안 함' 표시가 있다. 큐브 위치는 계획 K 와 무관하다 (화면에 표시).
 - 스크린샷의 이미지를 직접 열어 글자가 읽히는지 확인했다 (`Read` 로 4장 모두).
 
 ## 5. 시험하지 않은 것
@@ -76,7 +76,7 @@
 - 실제 리더·팔로워·카메라로 녹화 (사용자 승인 필요). 실물 30 Hz 루프에서 탭이 더하는 시간, 실제 카메라 프레임의 검출 결과, 실제 저장 시간 동안 리더 이동.
 - 녹화 프로세스가 1시간 넘게 준비 단계에 머무는 경우 (`setup_max_s` 반복 경로는 코드 검토만).
 - 접촉 후 시나리오 R1C (수량 0, 미구현 조건 있음).
-- QA 도구는 가짜 로봇 dataset 과 d2 구성 세션 `redbox_t1_known` (읽기만, 출력은 임시 폴더) 에서 실행됨. 후자의 형식 비교 결과 `tests/results/qa_format_check_on_redbox_t1_known.md` (features·fps·robot_type·codebase_version·tasks 모두 d2 와 같음). R1/R2 판정 항목은 R1/R2 데이터가 없어 실데이터로 검증되지 않았다.
+- QA 도구는 가짜 로봇 dataset 과 d15 구성 세션 `redbox_t1_known` (읽기만, 출력은 임시 폴더) 에서 실행됨. 후자의 형식 비교 결과 `tests/results/qa_format_check_on_redbox_t1_known.md` (features·fps·robot_type·codebase_version·tasks 모두 d15 와 같음). R1/R2 판정 항목은 R1/R2 데이터가 없어 실데이터로 검증되지 않았다.
 
 ## 6. 2026-11-02 (3차 지시서) 다시 실행한 결과
 
@@ -86,11 +86,11 @@
 | `tests/test_errors.py` | PASS 6/6 | 장치 없음 · 계획 없음 · 옵션 거부 · 연결 실패 처리 |
 | `tests/test_preview_flow.py` (R2) | PASS 13 | 준비 → 녹화 → 결과 · 버리기 → 다시 · 영상 창 키 · 기록 파일 · dataset 없음 · ~/so101_runs/main_k8 변화 없음 |
 | `tests/test_preview_r1.py` (R1, 새로) | PASS 8 | → 한 번으로는 녹화 안 함, 두 번째 → 로 녹화 (준비·결과 단계 모두) · p 이전 판 다시 보기 (축소 영상 파일·ui.replay) · 결과 4 · r12_episodes.csv R1 메타데이터 · dataset 없음 · Traceback 없음 · ~/so101_runs/main_k8 변화 없음 |
-| `tests/test_entry_stub.py` (실제 lerobot record() + 가짜 장치) | PASS 13/13 | features·fps·robot_type·codebase_version·과제 문장 d2 와 같음 · 준비 단계 미녹화 · action = 리더 값 · NaN BLOCK · 다시 보기 파일 (`last_episode.npy` 3장, 29.97 Hz) |
+| `tests/test_entry_stub.py` (실제 lerobot record() + 가짜 장치) | PASS 13/13 | features·fps·robot_type·codebase_version·과제 문장 d15 와 같음 · 준비 단계 미녹화 · action = 리더 값 · NaN BLOCK · 다시 보기 파일 (`last_episode.npy` 3장, 29.97 Hz) |
 | `r12_collect.py check` | 문제 없음 | lerobot 0.6.2 record_loop 인자·record() 구조 |
-| QA 저장 무결성 (새 항목) | 실데이터 `practice/r1_trial` 3편 (출력은 임시 폴더) | 판 번호 연속·중복 없음 · total_episodes · 판 길이 = 데이터 줄 수 · 전역 index 연속 · frame_index 연속 · 영상 파일 · 영상 구간 프레임 수 = 판 길이 · 녹화 중 센 프레임 = 저장 줄 수 — 모두 이상 없음 |
+| QA 저장 무결성 (새 항목) | 실데이터 `projects/04_r12_recovery/t06_r12_r1_trial` 3편 (출력은 임시 폴더) | 판 번호 연속·중복 없음 · total_episodes · 판 길이 = 데이터 줄 수 · 전역 index 연속 · frame_index 연속 · 영상 파일 · 영상 구간 프레임 수 = 판 길이 · 녹화 중 센 프레임 = 저장 줄 수 — 모두 이상 없음 |
 
-결과 원문: `tests/results/test_*.txt`, `check.txt`, `menu.txt`. d2 확인: `main_k8/d2/dataset`, `main_k8/d2/train`, `redbox_t1_known/dataset`, `redbox_t3_known/dataset` 에 2026-10-30 이후 바뀐 파일 0개.
+결과 원문: `tests/results/test_*.txt`, `check.txt`, `menu.txt`. d15 확인: `projects/03_k8_relayout/d15_k8_t1t3/dataset`, `projects/03_k8_relayout/d15_k8_t1t3/train`, `redbox_t1_known/dataset`, `redbox_t3_known/dataset` 에 2026-10-30 이후 바뀐 파일 0개.
 
 ### 스크린샷 (13:44, Preview 실제 실행, §4 와 같은 방법)
 
@@ -117,10 +117,10 @@
 | `tests/test_errors.py` | PASS 6/6 | |
 | `tests/test_preview_flow.py` (R2) | PASS 13 | 결과 단계 → = 저장 → 준비 단계 → → = 녹화 (새 흐름) 포함 |
 | `tests/test_preview_r1.py` (R1) | PASS 11 | A·B1·B2·B3 를 한 판씩 녹화 시작 → 저장 · → 한 번은 녹화 안 함 · 결과 단계 → 뒤 바로 녹화 안 함 · s×4 (수량 그대로) · d · k · x (front 검출) · p · 결과 4·1·3·2 · 판마다 recovery 사건 · r12_episodes.csv R1 열 · dataset 없음 · ~/so101_runs 변화 없음 |
-| `tests/test_entry_stub.py` (실제 lerobot record() + 가짜 장치) | PASS 19/19 | NaN·\|pan\| 96° BLOCK · 결과 단계 → = reset_end → 준비 (녹화 안 함) · 저장 중 리더 30° 이동 → 준비 시작 알림 + 녹화 시작 BLOCK (diff_shoulder_pan) · 팔 편 접근 자세 + Pan −20° 는 통과 · ep1 첫 프레임 리더−팔로워 0 · armed 에 준비 단계 pan 열 · 판 끝 pan·그리퍼 열 = 프레임 수 · features·fps·robot_type·codebase_version·과제 문장 d2 와 같음 |
+| `tests/test_entry_stub.py` (실제 lerobot record() + 가짜 장치) | PASS 19/19 | NaN·\|pan\| 96° BLOCK · 결과 단계 → = reset_end → 준비 (녹화 안 함) · 저장 중 리더 30° 이동 → 준비 시작 알림 + 녹화 시작 BLOCK (diff_shoulder_pan) · 팔 편 접근 자세 + Pan −20° 는 통과 · ep1 첫 프레임 리더−팔로워 0 · armed 에 준비 단계 pan 열 · 판 끝 pan·그리퍼 열 = 프레임 수 · features·fps·robot_type·codebase_version·과제 문장 d15 와 같음 |
 | `check` | 문제 없음 | |
 
-d2 dataset·train, redbox_t1/t3_known dataset: 2026-10-30 이후 바뀐 파일 0개.
+d15 dataset·train, redbox_t1/t3_known dataset: 2026-10-30 이후 바뀐 파일 0개.
 
 ### 스크린샷 (14:18, Preview 실제 실행)
 | 파일 | 화면 |
@@ -132,7 +132,7 @@ d2 dataset·train, redbox_t1/t3_known dataset: 2026-10-30 이후 바뀐 파일 0
 | `~/Desktop/SO101_R1_R2_Collection_UI.png` | R1 결과 단계 (결과 4 + 메모, R1 복구 측정 줄, 다음 판 R1-B1 안내, 48편 진행률) |
 | `~/Desktop/SO101_R1_R2_Collection_UI_R2.png` | R2-DEPTH 준비 단계 |
 
-영상·관절값은 d2 구성 세션 재생이라 화면의 Pan·큐브 위치·복구 측정 값은 계획과 무관하다. 6장 모두 열어 확인했다.
+영상·관절값은 d15 구성 세션 재생이라 화면의 Pan·큐브 위치·복구 측정 값은 계획과 무관하다. 6장 모두 열어 확인했다.
 
 ### 시험하지 않은 것 (추가)
 - 실물에서 B 시나리오 시작 자세 (팔 편 상태 + Pan 15–25°) 의 탁자·상자 여유. 지금 안전 조건은 관절값만 보며 충돌을 직접 재지 않는다 — 사람의 안전 확인 (→ 두 번) 이 그 몫.

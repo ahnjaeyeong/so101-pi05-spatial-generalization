@@ -1,4 +1,4 @@
-# 배치표 — main_k8/redbox_t1_known (`t1_known`)
+# 배치표 — projects/03_k8_relayout/d11_k8_t1_known (`t1_known`)
 
 - 과제 문장: "pick up the red cube and put it in the brown box"
 - 그룹 `t1_known` · T1 · Known · 목표 유효 64편 · seed 2101 · 만든 시각 2026-10-22 14:59:07 · layout_plan.py v1

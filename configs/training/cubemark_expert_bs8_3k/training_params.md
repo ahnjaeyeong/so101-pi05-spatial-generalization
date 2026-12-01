@@ -5,11 +5,11 @@
 | 구분 | 항목 | 값 | 설명 |
 |---|---|---|---|
 | 실행 | 학습 이름 | pi05_expert_bs8_3k |  |
-| 실행 | 학습 폴더 | $HOME/so101_runs/main/cubemark_v1/train/8_3000/pi05_expert_bs8_3k |  |
+| 실행 | 학습 폴더 | $HOME/so101_runs/projects/01_cm_cubemark/d03_cm_v1/train/m04_cm_v1_exp_3k/pi05_expert_bs8_3k |  |
 | 실행 | 시간 | 2026-10-13 11:29:43 → 2026-10-13 13:52:23 (2시간 22분, 종료 코드 0) | launch 스크립트의 .time 파일 |
 | 실행 | 속도 | 2.80 s/step | 마지막 진행 표시 기준 |
 | 데이터 | dataset repo_id | oxr/so101_cubemark_v1 |  |
-| 데이터 | dataset 위치 | $HOME/so101_runs/main/cubemark_v1/dataset |  |
+| 데이터 | dataset 위치 | $HOME/so101_runs/projects/01_cm_cubemark/d03_cm_v1/dataset |  |
 | 데이터 | 과제 문장 | Pick up the red cube and place it on the X mark. | rollout 때 이 문장을 그대로 써야 한다 |
 | 데이터 | 사용 에피소드 | 50 / 50 (전체) |  |
 | 데이터 | 전체 프레임 (=샘플) | 38816 | 30 fps 기준 프레임 하나가 학습 샘플 하나 |

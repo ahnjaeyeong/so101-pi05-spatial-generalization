@@ -50,4 +50,4 @@
 | archived · dir:dataset_empty_20261015_1449 | 1 | 0.0 |
 | archived · dir:ctrl | 2 | 0.0 |
 
-| 제외: 다른 세션이 작업 중인 폴더 `main_k8/r2_grasp_diagnostic` | 35035 | 261.5 |
+| 제외: 다른 세션이 작업 중인 폴더 `projects/04_r12_recovery/e02_r12_grasp_diag` | 35035 | 261.5 |

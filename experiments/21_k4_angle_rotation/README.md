@@ -2,7 +2,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 실험 ID | **EXP-21** (EXP-19 sgp01 020000 의 K4 0° 머묾 원인) |
+| 실험 ID | **EXP-21** (EXP-19 m15(옛 sgp01) 020000 의 K4 0° 머묾 원인) |
 | 날짜 | 2026-11-13 (대조 14:18 – 14:33) |
 | 상태 | `COMPLETED` (대조 6 판 · 전수조사 · UI) / 방해물 본 수집 64 편은 `PLANNED` |
 | 표기 | [사실] 파일 측정값 · [관찰] 연구자 실물 관찰 · [가설] 분석 해석 · [계획] 설계만 |
@@ -15,7 +15,7 @@ EXP-19 · EXP-20 에서 K4 0° 는 좌우가 맞아도 그리퍼를 연 채 오�
 - 사전 판정 기준 (결과 전에 정함): L30 3 판도 30 s 씩 머물면 각도 가설 기각.
 
 ## 데이터셋 · 모델
-학습 없음. 모델 = sgp01 020000 ([EXP-19](../19_clean96_sgp01/README.md)), 추론 설정 = EXP-19 와 같음 (기본).
+학습 없음. 모델 = m15 020000 ([EXP-19](../19_clean96_sgp01/README.md)), 추론 설정 = EXP-19 와 같음 (기본).
 
 ## 평가 방법
 - 실물 6 판: K4 L30 · K4 0° 번갈아 3 판씩 (시행 21–26), 판 최대 120 s, 사람 판정. run `20261113_141855…`.
@@ -84,5 +84,5 @@ K4 0° 3 판, 그리퍼를 열고 멈춘 구간 (계획 77–110 개씩):
 
 ## 원본 자료
 - 복사본: `sources/sg_pin_dis/` · `sources/sg_pin_dis_pilot/` · 실물 run = [`../19_clean96_sgp01/sources/sgp01_real_eval/eval/rollouts/20261113_141855…`](../19_clean96_sgp01/sources/sgp01_real_eval/)
-- 원본 경로: `/home/user/so101_runs/main_k8/sgp01_real_eval` · `/home/user/so101_runs/main_k8/sg_pin_dis` · `/home/user/so101_runs/practice/sg_pin_dis_pilot`
+- 원본 경로: `/home/user/so101_runs/projects/05_sg_spatial/e06_sg_m15` · `/home/user/so101_runs/projects/05_sg_spatial/_plans/sg_pin_dis` · `/home/user/so101_runs/projects/05_sg_spatial/t28_sg_pindis_p1`
 - 전수조사 · 머묾 측정 스크립트는 세션 임시 폴더에서 돌림 (프로젝트에 저장 안 함) — 방법은 위 정의와 같음.

@@ -6,20 +6,20 @@
   - **[추정]** 측정에서 끌어낸 해석
   - **[사용자 관찰]** 사람이 보고 말한 것(기록 파일 없음)
 - 시각: 사람 기준은 KST로 적었습니다. 실행기 기록 파일 이름(`trial_*.jsonl`)과 그 안의 `wall`은 컨테이너 UTC(= KST − 9 h)입니다.
-- 자세한 날짜순 기록: `~/so101_runs/e0_j0/experiment_log.md`. 시험별 표: `~/so101_runs/e0_j0/runs/index.md`.
+- 자세한 날짜순 기록: `~/so101_runs/projects/06_pl_place/e01_pl_e0j0_hybrid/experiment_log.md`. 시험별 표: `~/so101_runs/projects/06_pl_place/e01_pl_e0j0_hybrid/runs/index.md`.
 
 ---
 
 ## 1. 한 일 요약
 
-### 1-1. practice_50 수집과 π0.5 학습
+### 1-1. d02(옛 practice_50) 수집과 π0.5 학습
 
 | 항목 | 내용 | 근거 |
 |---|---|---|
 | 과제 | "pick up the red cube and put it in the brown box" — 빨간 종이 큐브(≈ 53 mm)를 갈색 종이박스에 넣기 | `dataset/meta/tasks.parquet`, `practice_50/notes.md` |
 | 수집 | 2026-10-06 14:02–15:0x, lerobot 0.6.2 `record_ui.py`, 리더–팔로워 원격 조작, 팔로워 P16(lerobot 기본) **[측정]** | `practice_50/notes.md` 녹화 기록 6회 |
 | 규모 | **50편, 30,884 프레임, 30 fps**, 편당 14.0–26.6 s, NaN 0. 40·41·42번은 의도한 빗잡기 **[측정]** | `dataset/meta/info.json`, notes.md "사전 점검" |
-| 카메라 | front(머리)·wrist 640×480 MJPG 30 fps, 자동 노출·자동 WB(3/1/0) **[측정]** | notes.md, `~/so101_runs/camera_settings.md` |
+| 카메라 | front(머리)·wrist 640×480 MJPG 30 fps, 자동 노출·자동 WB(3/1/0) **[측정]** | notes.md, `~/so101_runs/common/camera_settings/camera_settings.md` |
 | 학습 | `lerobot-train --policy.type=pi05 --policy.pretrained_path=lerobot/pi05_base --policy.dtype=bfloat16 --policy.gradient_checkpointing=true --batch_size=4 --steps=15000` (4.14B 전부 학습, lr warmup 500 / decay 15000, peak 2.5e-5) | notes.md "학습 기록", `train/run_pi05_15k.sh` |
 | 결과 | 정상 종료. loss 0.131(step 50) → 0.014(15000), 마지막 5회 평균 0.011. 9 h 51 m(2.36 s/step), 메모리 최대 약 65 GB(통합) **[측정]** | `train/pi05_15k.log`, notes.md |
 | 체크포인트 | `005000`·`010000`·`015000`(= `last`). 각 `pretrained_model` 8.8 GB + `training_state` 15 GB. 이후 모든 시험은 **015000** | `train/pi05_15k/checkpoints/` |
@@ -36,11 +36,11 @@
 
 ### 1-3. E0_J_0을 만든 이유와 구조
 
-- **이유**: arm-jetson(43d25ef)에는 정책으로 움직이는 실행기(E1)가 아직 없습니다 **[측정]** (2026-10-07 조사, `~/so101_runs/ros2_guide.md`). 학습한 π0.5를 트윈에서 돌려 보려고 **시제품**을 따로 만들었습니다. 잡기는 π0.5가, 옮기기·놓기는 E0-lite IK가 맡습니다.
-- **구조** (`~/so101_runs/e0_j0/design.md` §0, 커밋 605bd0c~):
+- **이유**: arm-jetson(43d25ef)에는 정책으로 움직이는 실행기(E1)가 아직 없습니다 **[측정]** (2026-10-07 조사, `~/so101_runs/common/docs/ros2_guide.md`). 학습한 π0.5를 트윈에서 돌려 보려고 **시제품**을 따로 만들었습니다. 잡기는 π0.5가, 옮기기·놓기는 E0-lite IK가 맡습니다.
+- **구조** (`~/so101_runs/projects/06_pl_place/e01_pl_e0j0_hybrid/design.md` §0, 커밋 605bd0c~):
   - `twin_e0j0` 패키지의 `e0_j0_executor` = **`GoalExecutorNode`를 상속**합니다. 노드 이름, `/twin/goal` action, `/robot/joint_cmd` 단일 writer는 그대로입니다.
     - 부모 내부 메서드 16개를 그대로 씁니다: `_command_and_wait`, `_stage_criterion`, `_serve_recovery`, `_publish_cmd`, `_sample`, `_seeds`, `_await_ik` 등. 부모 파일은 고치지 않았습니다.
-  - 정책 서버는 **호스트**(`~/so101_boxpick/e0_j0/policy_server.py`, so101-env, 설치 없음)에서 돕니다.
+  - 정책 서버는 **호스트**(`~/code/so101_boxpick/e0_j0/policy_server.py`, so101-env, 설치 없음)에서 돕니다.
     - lerobot `RTCInferenceEngine`을 rollout과 같은 순서로 조립했습니다.
     - 컨테이너와는 docker0 `172.17.0.1:5555` 표준 라이브러리 TCP(JSON 머리 + raw RGB, pickle 없음)로 연결합니다.
   - 매 틱(30 Hz): joint_states·카메라 2대 → rad→lerobot 도 변환 → 정책 → 집게만 [0,100] 묶기 → 측정 기준 ±8 클립 → 명령 벽 사전 검사(밖이면 그 틱 안 보냄, 클램프 없음) → `/robot/joint_cmd`.
@@ -125,7 +125,7 @@
 
 | 설정 | 원래 (arm-jetson) | 실험 | 이유 | 위험도 |
 |---|---|---|---|---|
-| 드라이버 명령 벽 | arm #1 하드스톱 표 ∩ EEPROM (wrist_flex 상한 89.7°) | pan = Thor 실측 하드스톱 [−1.278, 1.993] rad(arm #1 영점 좌표), lift·elbow·wrist_flex = Thor EEPROM 창 | practice_50 행동의 **61.8 %**가 wrist_flex 89.7° 밖 **[측정]** | 중 — EEPROM 창은 하드스톱 실측이 아님. 10-08 정책 단계에 wrist_flex 측정 1.5697 > 선언 1.5658 rad WARN 1회(드라이버는 측정을 자르지 않음) |
+| 드라이버 명령 벽 | arm #1 하드스톱 표 ∩ EEPROM (wrist_flex 상한 89.7°) | pan = Thor 실측 하드스톱 [−1.278, 1.993] rad(arm #1 영점 좌표), lift·elbow·wrist_flex = Thor EEPROM 창 | d02 행동의 **61.8 %**가 wrist_flex 89.7° 밖 **[측정]** | 중 — EEPROM 창은 하드스톱 실측이 아님. 10-08 정책 단계에 wrist_flex 측정 1.5697 > 선언 1.5658 rad WARN 1회(드라이버는 측정을 자르지 않음) |
 | 속도 천장 | 0.16 rad/s (0.2 × 0.8) | **0.5 rad/s** (1.0 × 0.5). 1.0은 사용자 지시 뒤 | 학습 관절 속도 p95 0.47–0.96 rad/s | 중 — 학습보다 느림(정책 목표에 팔이 뒤처짐) |
 | 가속 천장 | 2.0 rad/s² | **5.0** | 학습 가속 p99 4.1–4.7 | 낮음 |
 | 게인 P/I/D | 32/0/32 | **16/0/32** | 학습 조건(lerobot이 연결마다 씀) | 중 — 처짐·불감대 2배(3-2절). 토크 on 때 EEPROM 21–23에 다를 때만 씀 |
@@ -169,7 +169,7 @@
    - **[측정]** 기본 SHM 구간 549,408 B < 이미지 921,600 B입니다. 카메라는 30 fps로 발행했지만, 구독은 그림자 노드 17–25 Hz, 아무 처리 없는 구독자도 15.9 Hz, 공백 최대 2.3 s였습니다.
    - **[측정]** 같은 컨테이너 재현에서 16 MB 프로파일로 30.0/30.1 Hz(공백 36 ms)가 됐습니다(`runs/C_diag_20261008/`).
 3. **Thor 팔에 arm #1 값이 쓰임**
-   - **[측정]** 명령 벽이 arm #1 하드스톱 표라 wrist_flex 89.7°에서 막힙니다(practice_50 행동 61.8 % 거부).
+   - **[측정]** 명령 벽이 arm #1 하드스톱 표라 wrist_flex 89.7°에서 막힙니다(d02 행동 61.8 % 거부).
    - **[측정]** pan 영점은 1호 팔 값 +0.1381 rad입니다. Thor 실측 중앙(`measured.yaml` −0.2194)은 미반영입니다. **[추정]** 트윈 +x가 Thor 하드스톱 중앙과 약 20° 다릅니다.
 4. **`dev_down` 때 컨테이너 로그가 사라짐**: **[측정]** 10-08 14:47 자기 점검 실패 로그가 dev_down과 함께 없어져 원인을 코드로 추론해야 했습니다(우리는 `up_logs`로 보관).
 5. **Goal_Velocity(46) 잔류**: **[측정]** SRAM이라 `dev_down --real` 뒤에도 남고, 12 V 재투입 전에 lerobot을 쓰면 팔로워가 약 9°/s로 제한됩니다(2026-10-02 사례, `ros2_guide.md` §4). 우리는 `check_restored.py`로 재투입 뒤 46 = 0을 확인하는 절차를 둡니다.
@@ -234,18 +234,18 @@
 
 | 자료 | 경로 | 크기 | 주요 파일 sha256 |
 |---|---|---|---|
-| 데이터셋 (lerobot v3.0, 50편, 30,884 프레임) | `~/so101_runs/practice/practice_50/dataset/` | 274 MB | `meta/info.json` 69adab0f9939992fea8d3fb37924566e74d383bc60e868ed848dc037f78180e0 · `meta/stats.json` f9b44ffeafda50f2fe0dd70607705f0fae583f63ad2ceea0ce7ea6887f95e303 · `data/chunk-000/file-000.parquet` 138606d58f422cbecebc600e8b195dc8b06974184f95f6234c71ffdb23b745f3 · `file-001` 5b2ad8a0a0e4b4c154bc7baf9d03224a387e416820f1a6f643e790d27c74d6a5 · `file-002` ffe63c6512741ddf4dfaf8343f53dbc596ac9ce7e3c786416116047cb25396e7 |
+| 데이터셋 (lerobot v3.0, 50편, 30,884 프레임) | `~/so101_runs/projects/01_cm_cubemark/d02_cm_p50/dataset/` | 274 MB | `meta/info.json` 69adab0f9939992fea8d3fb37924566e74d383bc60e868ed848dc037f78180e0 · `meta/stats.json` f9b44ffeafda50f2fe0dd70607705f0fae583f63ad2ceea0ce7ea6887f95e303 · `data/chunk-000/file-000.parquet` 138606d58f422cbecebc600e8b195dc8b06974184f95f6234c71ffdb23b745f3 · `file-001` 5b2ad8a0a0e4b4c154bc7baf9d03224a387e416820f1a6f643e790d27c74d6a5 · `file-002` ffe63c6512741ddf4dfaf8343f53dbc596ac9ce7e3c786416116047cb25396e7 |
 | 셋업 사진·QA | `…/practice_50/setup_photos/`, `qa/`, `qa_report.md`, `review_videos/` | — | — |
 | 학습 체크포인트 015000 (추론용) | `…/practice_50/train/pi05_15k/checkpoints/015000/pretrained_model/` | 8.8 GB | `model.safetensors` 702eef6f69835e881706966de8febfffab6b42695494b3b55d7066f19a87eb81 · `config.json` d78da10af0f9b4c2ed2498222959d6e798c6581c2973b03804d34cc495a90d78 · `train_config.json` dfe8d128cc1ef5993543be019d605174b5c2f3250fa386e4c51ad31861f26716 · 전처리 normalizer fcf23a8b212b0a534916413ecb09c82f3206dfb16bae958377aee8de69323cfb · 후처리 unnormalizer 63f83cb368dc167815b2cd7017982fa7f0e19b104b1f5b586da0b9b643988df8 |
 | 체크포인트 전체 (005000·010000·015000, optimizer 포함) | `…/train/pi05_15k/checkpoints/` | 디렉터리별 8.8 + 15 GB × 3 (du 합계 46 GB) | — |
 | 학습 로그·명령 | `…/train/pi05_15k.log`, `run_pi05_15k.sh`, `pi05_15k.time` | — | — |
 | lerobot rollout 10-07 (3회) | `…/practice_50/eval/rollouts/` | 27 MB | 103612·104105·104451 순 — analysis.json 98fa79590fb8c5a61e68ad17a3e794521386876703b2ec8f8e1df6cc7bbb49f1 / ea1c15451ddeffe126af562dc320c239432f384f904c458232264ee3a109c85b / 51ca7cc56153321b9b96d163de243cff2b7498ae5507bf27c9c66208a77e6720 · dataset parquet b6aaba5032fea6c74b83d1b8e66b3355c1550c1c3c93329c025d130d21381a69 / 36272bb669fe89e4cb1024bb481aacd85e4c7b0e1ae4710f27a84997df160ffb / 480f0482f8e0b42a5ca08d5fb88d4b61da76aed50062ddd19583914747f7ce9f |
 | lerobot rollout 10-08 (4회, 녹화 없음) | `…/eval/rollout_today_20261008_102000.log` | 12 KB | 47873110bfc83dd117f61e5d03306f5cc7be339636fe9055b0fff9df25b8a816 |
-| E0_J_0 문서 | `~/so101_runs/e0_j0/{design.md, experiment_log.md, C_shadow_checklist.md, D_real_checklist.md, report_for_dr_lee.md}` | 12 MB(폴더 전체) | design.md aeb089ef5a9b9f5614abce8d953d2b46e0629108d924632153c0f58a4ca424d2 · experiment_log.md 60f8328752d0290c5416031751e78aa4140e04023364f16728440404e39dc020 |
-| E0_J_0 시험 기록 | `~/so101_runs/e0_j0/runs/`(trial jsonl 사본·shadow·진단 스크립트·`index.md`·`notes.md`) | (위 12 MB 안) | notes.md c868bff9851a515fe44a8a4e0b61845e0b7092a8581cebfd3af68d5fb2182261 |
+| E0_J_0 문서 | `~/so101_runs/projects/06_pl_place/e01_pl_e0j0_hybrid/{design.md, experiment_log.md, C_shadow_checklist.md, D_real_checklist.md, report_for_dr_lee.md}` | 12 MB(폴더 전체) | design.md aeb089ef5a9b9f5614abce8d953d2b46e0629108d924632153c0f58a4ca424d2 · experiment_log.md 60f8328752d0290c5416031751e78aa4140e04023364f16728440404e39dc020 |
+| E0_J_0 시험 기록 | `~/so101_runs/projects/06_pl_place/e01_pl_e0j0_hybrid/runs/`(trial jsonl 사본·shadow·진단 스크립트·`index.md`·`notes.md`) | (위 12 MB 안) | notes.md c868bff9851a515fe44a8a4e0b61845e0b7092a8581cebfd3af68d5fb2182261 |
 | 기동 로그 (자기 점검 표 포함) | `~/Ros2_e0j0/ros2_ws/e0j0_runs/up_logs/` (**runs/로 모으지 않음**) | e0j0_runs 전체 14 MB | — |
 | 트윈 코드 | `~/Ros2_e0j0` 브랜치 `e0j0/proto` (10 커밋, 아래) | — | 커밋 해시가 곧 식별자 |
-| 정책 서버·도구 | `~/so101_boxpick/e0_j0/` (policy_server.py, protocol.py, server_base.py, fake_policy_server.py, collect_runs.py, check_restored.py 등) | 72 KB | policy_server.py d4eb721a17c8dce334158a3db5f491d33eeafff63086bf739c125e284cab04f9 · protocol.py f98dc18a1bb36ecc60cdb1a1e8d26407a83a5147697233c8990a5451c8f39afa · server_base.py 976aa3e7a7083165cafbaae922effa531d2c3951a3d000061410731af9c6fa5c |
+| 정책 서버·도구 | `~/code/so101_boxpick/e0_j0/` (policy_server.py, protocol.py, server_base.py, fake_policy_server.py, collect_runs.py, check_restored.py 등) | 72 KB | policy_server.py d4eb721a17c8dce334158a3db5f491d33eeafff63086bf739c125e284cab04f9 · protocol.py f98dc18a1bb36ecc60cdb1a1e8d26407a83a5147697233c8990a5451c8f39afa · server_base.py 976aa3e7a7083165cafbaae922effa531d2c3951a3d000061410731af9c6fa5c |
 
 **커밋 목록** (`git -C ~/Ros2_e0j0 log 43d25ef..e0j0/proto`):
 
@@ -264,6 +264,6 @@
 
 **묶을 것 (의견)**
 - **트윈 코드**: 클론은 push가 막혀 있어 박사님 저장소에서 볼 수 없습니다. 같은 기계라 `~/Ros2_e0j0`를 직접 보셔도 되지만, 검토용으로 `git format-patch 43d25ef..e0j0/proto` 또는 `git bundle` 한 개로 드리는 편이 깔끔합니다(사용자 승인 뒤 만들겠습니다).
-- **`~/so101_boxpick/e0_j0/`**: `~/so101_boxpick` 저장소에서 **추적되지 않는(untracked)** 폴더입니다(`servo_dumps`, `record_ui.py`, `check_dataset.py`도 마찬가지). 커밋하거나 tar로 묶어야 버전이 고정됩니다.
+- **`~/code/so101_boxpick/e0_j0/`**: `~/code/so101_boxpick` 저장소에서 **추적되지 않는(untracked)** 폴더입니다(`servo_dumps`, `record_ui.py`, `check_dataset.py`도 마찬가지). 커밋하거나 tar로 묶어야 버전이 고정됩니다.
 - **기동 로그**: `up_logs/`는 `collect_runs.py`가 옮기지 않으므로 경로를 따로 알려 드리거나 함께 묶습니다.
 - **데이터셋·체크포인트**: 같은 기계라 경로로 충분합니다. 추론만 보시면 `015000/pretrained_model`(8.8 GB)만, 이어서 학습하시면 `015000/training_state`(15 GB)까지 필요합니다. 복사보다 위 sha256으로 같은 파일인지 확인하시는 것을 권합니다.

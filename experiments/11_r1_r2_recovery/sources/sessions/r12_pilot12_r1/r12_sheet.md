@@ -1,8 +1,8 @@
-# main_k8/r12_pilot12_r1 — R1 수집 계획 (4편)
+# projects/04_r12_recovery/t09_r12_p12_r1 — R1 수집 계획 (4편)
 
-- repo_id `oxr/so101_k8_r12_pilot12_r1` · 과제 문장 "pick up the red cube and put it in the brown box" (d2 와 같음) · 판 45 초
-- 설정 `$HOME/so101_runs/main_k8/r1_r2_collection/config/r12_pilot12.yaml` (sha256 15dbcbbf795c) · 계획 sha256 14cf0f1ac7b6
-- 좌우 = 로봇에서 상자를 볼 때. 각도 ↺ 반시계 · ↻ 시계 (위에서 볼 때, d2 와 같은 규칙).
+- repo_id `oxr/so101_k8_r12_pilot12_r1` · 과제 문장 "pick up the red cube and put it in the brown box" (d15(옛 d2) 와 같음) · 판 45 초
+- 설정 `$HOME/code/so101_ui/config/r12_pilot12.yaml` (sha256 15dbcbbf795c) · 계획 sha256 14cf0f1ac7b6
+- 좌우 = 로봇에서 상자를 볼 때. 각도 ↺ 반시계 · ↻ 시계 (위에서 볼 때, d15 와 같은 규칙).
 - R1 (4차 지시서) = Pan 재탐색·재정렬 A/B1/B2/B3: 오차 상태(Pan ≈ 큐브 기준 + 명목 오차, 주황 선)는 준비 단계(녹화 안 함)에서 만들고, 녹화는 되돌리는 동작부터.
 - 큐브 자리: K = 격자, F = 자유 점 (표시 없음, 대략), X(x,y) = front 검출. 명목 오차·단계·가시성은 후보이며 녹화를 막지 않음 (s/d/k/x 로 바꿔 기록).
 - R2 (11-02 정의) = 파지 직전 국소 오차: 준비 단계에서 큐브 근처 자세를 만듦, Pan 목표 없음 (손목 화면 시작 영역).

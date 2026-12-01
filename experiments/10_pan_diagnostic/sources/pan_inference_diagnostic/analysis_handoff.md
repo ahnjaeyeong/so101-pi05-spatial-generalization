@@ -1,4 +1,4 @@
-# analysis_handoff — SO-101 π₀.₅ d2 020000 Shoulder Pan 추론 진단 (2026-10-29)
+# analysis_handoff — SO-101 π₀.₅ m06(옛 d2) 020000 Shoulder Pan 추론 진단 (2026-10-29)
 
 다른 분석자 (ChatGPT 등) 에게 넘기는 요약이다. 숫자의 출처는 같은 폴더 문서 · `tables/` 다. 값 종류 표기:
 - [실측] = 실물 실행 기록.
@@ -8,7 +8,7 @@
 ## 1. 설정
 
 - **로봇 · 소프트웨어**: SO-101 팔로워, LeRobot 0.6.2.
-- **정책**: π₀.₅ (PI05Policy), d2 = 256 편 (T1 + T3) expert-only 파인튜닝 020000.
+- **정책**: π₀.₅ (PI05Policy), d15(옛 d2) = 256 편 (T1 + T3) expert-only 파인튜닝 020000.
   - 추론: num_inference_steps 5, chunk 50, fps 30.
 - **RTC**: guided, EXP, execution_horizon 20, max_guidance_weight 10, queue_threshold 30.
   - queue 가 30 이하가 되면 새 추론을 시작한다.
@@ -80,15 +80,15 @@
 - **가짜 팔 harness 결과** (diag 끔 3 · 켬 2): RTC 지연 · starved 수 같음, 루프 p50 +0.1 ms. 기록 입력으로 다시 계산한 22 chunk 가 기록과 차 0.0 이다. harness 에서 writer 종료 버그 1 건을 찾아 고쳤다.
 - **실물 파일럿 절차**: `07_evaluation_protocol.md`.
   - 12 판, 각도 0. 순서 U3, K1, U2, U5, K3, U6, U7, K6, U4, U1, K7, U8.
-  - 기존 d2 평가와 같은 설정이다.
+  - 기존 d15 평가와 같은 설정이다.
   - 사용자가 직접 실행한다. Claude 는 로봇을 연결하지 않는다.
 - **파일럿 뒤 분석**: `p05_replay_check.py` (재현 + RTC 끔 반사실, 오프라인), `p07_new_eval_analysis.py`.
 
 ## 6. 하지 않은 것 · 한계
 
 - 학습 · 파인튜닝 · 데이터 수집 · 로봇 연결 · RTC 설정 변경 실물 적용은 하지 않았다.
-- sampling_ablation:
-  - A2_s2001 은 004000 까지 정상 종료한 뒤 큐가 스스로 멈췄다 (2026-10-29 13:58).
+- a10(옛 sampling_ablation):
+  - m10(옛 A2_s2001) 은 004000 까지 정상 종료한 뒤 큐가 스스로 멈췄다 (2026-10-29 13:58).
   - A2r · A0′ 는 미시작, A2 eval_hook 은 미실행이다. 재개 절차는 01 문서 4 절에 있다.
 - 재구성은 AV1 재부호화 영상을 쓴다. 첫 chunk 의 실제 관측 틱 · noise 는 기록이 없다.
 - 기록값이 재구성 p10–p90 에 든 비율은 65–70 % 다 (기대 80 %).

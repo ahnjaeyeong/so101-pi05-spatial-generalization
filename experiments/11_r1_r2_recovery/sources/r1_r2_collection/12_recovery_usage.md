@@ -1,6 +1,6 @@
 # 12 · 회복 시연 수집 — 사용법 (2026-11-04)
 
-설계: `11_recovery_collection_design.md` (§0 원칙 · §1 실패 종류). 설정: `config/r12_recovery.yaml`. 그룹 `pilot12_rc` · 세션 `main_k8/r12_pilot12_rc` · repo_id `oxr/so101_k8_r12_pilot12_rc`.
+설계: `11_recovery_collection_design.md` (§0 원칙 · §1 실패 종류). 설정: `config/r12_recovery.yaml`. 그룹 `pilot12_rc` · 세션 `projects/04_r12_recovery/t11_r12_p12_rc` · repo_id `oxr/so101_k8_r12_pilot12_rc`.
 
 ## 1. 시나리오 (사용자 결정 11-04)
 
@@ -29,11 +29,11 @@
 ## 3. 명령
 
 ```bash
-C=~/so101_runs/main_k8/r1_r2_collection; P="--config $C/config/r12_recovery.yaml"; PY=~/so101-env/bin/python
+C=~/code/so101_ui; P="--config $C/config/r12_recovery.yaml"; PY=~/so101-env/bin/python
 $PY $C/tools/r12_collect.py preview --group pilot12_rc $P --episodes 2 --scale 0.8      # 로봇 없이 화면 (기존 녹화 재생)
-$PY $C/tools/r12_collect.py status  --session main_k8/r12_pilot12_rc $P                   # 계획 · 진행
-$PY $C/tools/r12_collect.py record  --session main_k8/r12_pilot12_rc $P --num 4 --scale 0.8   # 실물 (사용자만) — 계획 순서대로 4 판
-$PY $C/tools/r12_collect.py qa      --session main_k8/r12_pilot12_rc $P                   # 녹화 뒤 QA (dataset 읽기만, 보고서는 세션 qa/)
+$PY $C/tools/r12_collect.py status  --session projects/04_r12_recovery/t11_r12_p12_rc $P                   # 계획 · 진행
+$PY $C/tools/r12_collect.py record  --session projects/04_r12_recovery/t11_r12_p12_rc $P --num 4 --scale 0.8   # 실물 (사용자만) — 계획 순서대로 4 판
+$PY $C/tools/r12_collect.py qa      --session projects/04_r12_recovery/t11_r12_p12_rc $P                   # 녹화 뒤 QA (dataset 읽기만, 보고서는 세션 qa/)
 ```
 
 ## 4. QA 기준 (파일럿 QA 와 같은 틀)
@@ -55,7 +55,7 @@ $PY $C/tools/r12_collect.py qa      --session main_k8/r12_pilot12_rc $P         
 - **2026-11-04 사용자 결정 — 학습 판정을 지운다** ("학습 데이터에는 의미 없음"). g/e/v · 자동 학습 후보 분류 · 판정 열 삭제 (10 §8). 결과 입력 (1/2/3) 과 녹화 뒤 검토 표시는 그대로.
 - **2026-11-04 확인 — 손목 화면에서 로봇 좌우 빗김은 위 · 아래로 보인다 (화면 좌우가 아님).** F3 안내를 고침.
   - 사용자 확인: 회복 ep3 (RC-F3-R, K1) 은 큐브를 로봇 기준 왼쪽에 둠 (= 손가락이 큐브보다 로봇 오른쪽). 시작 pan −29.5° (K1 기준 −33.5° 보다 4° 로봇 오른쪽 ≈ 1.9 cm). 손목 화면 큐브는 닫힌 손가락 바로 아래 (u 0.54 · v 0.85).
-  - d2 사람 시연 (`d2/vision_probe/labels.csv`, 닫기 0.2–1.5 s 전 3096 프레임 · 253 판): 다른 관절 변화를 함께 넣은 회귀에서 pan +1° (집게가 로봇 오른쪽) → 손목 큐브 v +9.9 px (아래로) [판 bootstrap 90% +7.0 … +13.1], u −2.2 px. roll 구간 (−90…−15 · −15…15 · 15…90) 모두 v +9.5 … +13.4. 이전 exp2b (`diag_grasp_bias`) 의 'u ≈ 반지름 · v ≈ 접선' 과 같다.
+  - d15(옛 d2) 사람 시연 (`d2/vision_probe/labels.csv`, 닫기 0.2–1.5 s 전 3096 프레임 · 253 판): 다른 관절 변화를 함께 넣은 회귀에서 pan +1° (집게가 로봇 오른쪽) → 손목 큐브 v +9.9 px (아래로) [판 bootstrap 90% +7.0 … +13.1], u −2.2 px. roll 구간 (−90…−15 · −15…15 · 15…90) 모두 v +9.5 … +13.4. 이전 exp2b (`a05(옛 diag_grasp_bias)`) 의 'u ≈ 반지름 · v ≈ 접선' 과 같다.
   - 정리: 큐브가 집게보다 로봇 왼쪽 → 손목 화면 아래쪽, 로봇 오른쪽 → 위쪽. 화면 좌우 (u) 는 주로 로봇에서 멀고 가까움 (반지름 · 높이). v 는 높이 · 거리에도 바뀌므로 근사.
   - 바뀐 것: F3-L/R 시작 문구 · 손목 목표 그림 (L 큐브 위 · R 큐브 아래) · 시작 영역 (L v 0.30–0.66 · R v 0.72–1.0, 이전 R 영역 u 0.03–0.36 은 잘못된 가정) · F3-R ③ 칸 = 회복 ep3 시작 프레임 ('실제 예'). 앞에서 본 그림은 '로봇 뒤에서 봄' (그림 왼쪽 = 로봇 왼쪽) 표시.
   - ep2 (RC-F3-L, K5) 다시 봄: 시작 pan −17.0° (K5 기준 −2.6° 보다 14° 로봇 왼쪽, 반지름 약 14 cm ≈ 3.5 cm). 손목 큐브 v 0.31 (위쪽) 은 이 좌우 빗김과 맞다. 이전 검토의 '좌우가 아니라 멀리 · 높이 시작' 은 화면 좌우 = 로봇 좌우 가정에서 나온 잘못된 판단.

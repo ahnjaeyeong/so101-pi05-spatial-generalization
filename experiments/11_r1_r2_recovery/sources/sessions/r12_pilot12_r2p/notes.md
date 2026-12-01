@@ -1,7 +1,7 @@
-# r12_pilot12_r2p (main_k8)
+# t10(옛 r12_pilot12_r2p) (main_k8)
 
-- 세션 폴더: `$HOME/so101_runs/main_k8/r12_pilot12_r2p`
-- dataset: `$HOME/so101_runs/main_k8/r12_pilot12_r2p/dataset` (lerobot 원본 — 녹화 후 수정 금지)
+- 세션 폴더: `$HOME/so101_runs/projects/04_r12_recovery/t10_r12_p12_r2p`
+- dataset: `$HOME/so101_runs/projects/04_r12_recovery/t10_r12_p12_r2p/dataset` (lerobot 원본 — 녹화 후 수정 금지)
 - 만든 날: 2026-11-03
 
 ## 설정
@@ -23,23 +23,23 @@ record_ui.py 가 실행마다 아래에 기록을 추가한다. **판별 메모*
 - 체크리스트(팔로워 전원 재투입 / 카메라·박스 위치 / 리더 팔·손 안 보임): Enter 로 확인
 - 체크리스트 추가: 이 세션은 파일럿 R2-P = 열린 그리퍼 접근 교정 (AHEAD 2 · DEPTH 2) — Enter 로 확인
 - 체크리스트 추가: 준비 단계(녹화 안 함)에서 그리퍼를 열고 큐브 앞 파지 높이 근처에서 팔 정지 → → (손목 화면 주황 영역 · 대략) — Enter 로 확인
-- 체크리스트 추가: 녹화 중 그리퍼는 연 채, 닫기는 큐브가 손가락 사이에 왔을 때 한 번 (d2 방식 그대로) — Enter 로 확인
+- 체크리스트 추가: 녹화 중 그리퍼는 연 채, 닫기는 큐브가 손가락 사이에 왔을 때 한 번 (d15(옛 d2) 방식 그대로) — Enter 로 확인
 - 체크리스트 추가: 끝낼 때(Esc) 팔을 쉬는 자세에 두기 — 종료하면 토크가 꺼져요 — Enter 로 확인
 - 체크리스트 추가: 첫 판(episode 0) 큐브를 K3 에 각도 45° 로 놓았나요? — Enter 로 확인
 - 체크리스트 추가: 준비 단계(노란 배너)에서 리더로 시작 자세를 만든 뒤 → — 그 전 움직임은 녹화되지 않아요 — Enter 로 확인
 - 체크리스트 추가: → 뒤 '저장 중'(파란 배너) 동안 리더 팔을 그대로 두기 — 저장이 끝나면 그 자세에서 바로 녹화 시작 — Enter 로 확인
-- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d2 와 같음) — Enter 로 확인
+- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d15 와 같음) — Enter 로 확인
 
 **명령**
 ```bash
-$HOME/so101-env/bin/python $HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_collect.py record --session main_k8/r12_pilot12_r2p --config $HOME/so101_runs/main_k8/r1_r2_collection/config/r12_pilot12.yaml --num 2
+$HOME/so101-env/bin/python $HOME/code/so101_ui/tools/r12_collect.py record --session projects/04_r12_recovery/t10_r12_p12_r2p --config $HOME/code/so101_ui/config/r12_pilot12.yaml --num 2
 ```
 실제 실행 (lerobot-record 대신 r12_record_entry.py — lerobot record() 그대로 + 준비 단계·화면 탭):
 ```bash
-$HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_record_entry.py --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_k8_r12_pilot12_r2p '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=2 --dataset.root=$HOME/so101_runs/main_k8/r12_pilot12_r2p/dataset
+$HOME/code/so101_ui/tools/r12_record_entry.py --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_k8_r12_pilot12_r2p '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=2 --dataset.root=$HOME/so101_runs/projects/04_r12_recovery/t10_r12_p12_r2p/dataset
 ```
 - 원본 로그: `~/.local/state/record_ui/record_20261103_160410.log`
-- 계획: `~/so101_runs/main_k8/r12_pilot12_r2p/r12_plan.csv` · 이번 실행 episode 0–1
+- 계획: `~/so101_runs/projects/04_r12_recovery/t10_r12_p12_r2p/r12_plan.csv` · 이번 실행 episode 0–1
 
 **결과** <!-- results:20261103_160410 -->
 - 종료: 정상 (코드 0) · 후처리 2026-11-03 16:11
@@ -84,23 +84,23 @@ Cadence summary — whole run, 4 episodes · target 30 Hz (33.3 ms budget per ti
 - 체크리스트(팔로워 전원 재투입 / 카메라·박스 위치 / 리더 팔·손 안 보임): Enter 로 확인
 - 체크리스트 추가: 이 세션은 파일럿 R2-P = 열린 그리퍼 접근 교정 (AHEAD 2 · DEPTH 2) — Enter 로 확인
 - 체크리스트 추가: 준비 단계(녹화 안 함)에서 그리퍼를 열고 큐브 앞 파지 높이 근처에서 팔 정지 → → (손목 화면 주황 영역 · 대략) — Enter 로 확인
-- 체크리스트 추가: 녹화 중 그리퍼는 연 채, 닫기는 큐브가 손가락 사이에 왔을 때 한 번 (d2 방식 그대로) — Enter 로 확인
+- 체크리스트 추가: 녹화 중 그리퍼는 연 채, 닫기는 큐브가 손가락 사이에 왔을 때 한 번 (d15 방식 그대로) — Enter 로 확인
 - 체크리스트 추가: 끝낼 때(Esc) 팔을 쉬는 자세에 두기 — 종료하면 토크가 꺼져요 — Enter 로 확인
 - 체크리스트 추가: 첫 판(episode 2) 큐브를 K8 에 각도 0° 로 놓았나요? — Enter 로 확인
 - 체크리스트 추가: 준비 단계(노란 배너)에서 리더로 시작 자세를 만든 뒤 → — 그 전 움직임은 녹화되지 않아요 — Enter 로 확인
 - 체크리스트 추가: → 뒤 '저장 중'(파란 배너) 동안 리더 팔을 그대로 두기 — 저장이 끝나면 그 자세에서 바로 녹화 시작 — Enter 로 확인
-- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d2 와 같음) — Enter 로 확인
+- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d15 와 같음) — Enter 로 확인
 
 **명령**
 ```bash
-$HOME/so101-env/bin/python $HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_collect.py record --session main_k8/r12_pilot12_r2p --config $HOME/so101_runs/main_k8/r1_r2_collection/config/r12_pilot12.yaml --num 2 --scale 0.8
+$HOME/so101-env/bin/python $HOME/code/so101_ui/tools/r12_collect.py record --session projects/04_r12_recovery/t10_r12_p12_r2p --config $HOME/code/so101_ui/config/r12_pilot12.yaml --num 2 --scale 0.8
 ```
 실제 실행 (lerobot-record 대신 r12_record_entry.py — lerobot record() 그대로 + 준비 단계·화면 탭):
 ```bash
-$HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_record_entry.py --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_k8_r12_pilot12_r2p '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=2 --dataset.root=$HOME/so101_runs/main_k8/r12_pilot12_r2p/dataset
+$HOME/code/so101_ui/tools/r12_record_entry.py --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_k8_r12_pilot12_r2p '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=2 --dataset.root=$HOME/so101_runs/projects/04_r12_recovery/t10_r12_p12_r2p/dataset
 ```
 - 원본 로그: `~/.local/state/record_ui/record_20261103_164125.log`
-- 계획: `~/so101_runs/main_k8/r12_pilot12_r2p/r12_plan.csv` · 이번 실행 episode 2–3
+- 계획: `~/so101_runs/projects/04_r12_recovery/t10_r12_p12_r2p/r12_plan.csv` · 이번 실행 episode 2–3
 
 **결과** <!-- results:20261103_164125 -->
 - 종료: ⚠ 비정상 (코드 1) — 수동 후처리 · 후처리 2026-11-03 16:49
@@ -124,23 +124,23 @@ $HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_record_entry.py --resume=tru
 - 체크리스트(팔로워 전원 재투입 / 카메라·박스 위치 / 리더 팔·손 안 보임): Enter 로 확인
 - 체크리스트 추가: 이 세션은 파일럿 R2-P = 열린 그리퍼 접근 교정 (AHEAD 2 · DEPTH 2) — Enter 로 확인
 - 체크리스트 추가: 준비 단계(녹화 안 함)에서 그리퍼를 열고 큐브 앞 파지 높이 근처에서 팔 정지 → → (손목 화면 주황 영역 · 대략) — Enter 로 확인
-- 체크리스트 추가: 녹화 중 그리퍼는 연 채, 닫기는 큐브가 손가락 사이에 왔을 때 한 번 (d2 방식 그대로) — Enter 로 확인
+- 체크리스트 추가: 녹화 중 그리퍼는 연 채, 닫기는 큐브가 손가락 사이에 왔을 때 한 번 (d15 방식 그대로) — Enter 로 확인
 - 체크리스트 추가: 끝낼 때(Esc) 팔을 쉬는 자세에 두기 — 종료하면 토크가 꺼져요 — Enter 로 확인
 - 체크리스트 추가: 첫 판(episode 2) 큐브를 K8 에 각도 0° 로 놓았나요? — Enter 로 확인
 - 체크리스트 추가: 준비 단계(노란 배너)에서 리더로 시작 자세를 만든 뒤 → — 그 전 움직임은 녹화되지 않아요 — Enter 로 확인
 - 체크리스트 추가: → 뒤 '저장 중'(파란 배너) 동안 리더 팔을 그대로 두기 — 저장이 끝나면 그 자세에서 바로 녹화 시작 — Enter 로 확인
-- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d2 와 같음) — Enter 로 확인
+- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d15 와 같음) — Enter 로 확인
 
 **명령**
 ```bash
-$HOME/so101-env/bin/python $HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_collect.py record --session main_k8/r12_pilot12_r2p --config $HOME/so101_runs/main_k8/r1_r2_collection/config/r12_pilot12.yaml --num 2 --scale 0.8
+$HOME/so101-env/bin/python $HOME/code/so101_ui/tools/r12_collect.py record --session projects/04_r12_recovery/t10_r12_p12_r2p --config $HOME/code/so101_ui/config/r12_pilot12.yaml --num 2 --scale 0.8
 ```
 실제 실행 (lerobot-record 대신 r12_record_entry.py — lerobot record() 그대로 + 준비 단계·화면 탭):
 ```bash
-$HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_record_entry.py --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_k8_r12_pilot12_r2p '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=2 --dataset.root=$HOME/so101_runs/main_k8/r12_pilot12_r2p/dataset
+$HOME/code/so101_ui/tools/r12_record_entry.py --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_k8_r12_pilot12_r2p '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=2 --dataset.root=$HOME/so101_runs/projects/04_r12_recovery/t10_r12_p12_r2p/dataset
 ```
 - 원본 로그: `~/.local/state/record_ui/record_20261103_164216.log`
-- 계획: `~/so101_runs/main_k8/r12_pilot12_r2p/r12_plan.csv` · 이번 실행 episode 2–3
+- 계획: `~/so101_runs/projects/04_r12_recovery/t10_r12_p12_r2p/r12_plan.csv` · 이번 실행 episode 2–3
 
 **결과** <!-- results:20261103_164216 -->
 - 종료: ⚠ 비정상 (코드 1) — 수동 후처리 · 후처리 2026-11-03 16:49
@@ -164,23 +164,23 @@ $HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_record_entry.py --resume=tru
 - 체크리스트(팔로워 전원 재투입 / 카메라·박스 위치 / 리더 팔·손 안 보임): Enter 로 확인
 - 체크리스트 추가: 이 세션은 파일럿 R2-P = 열린 그리퍼 접근 교정 (AHEAD 2 · DEPTH 2) — Enter 로 확인
 - 체크리스트 추가: 준비 단계(녹화 안 함)에서 그리퍼를 열고 큐브 앞 파지 높이 근처에서 팔 정지 → → (손목 화면 주황 영역 · 대략) — Enter 로 확인
-- 체크리스트 추가: 녹화 중 그리퍼는 연 채, 닫기는 큐브가 손가락 사이에 왔을 때 한 번 (d2 방식 그대로) — Enter 로 확인
+- 체크리스트 추가: 녹화 중 그리퍼는 연 채, 닫기는 큐브가 손가락 사이에 왔을 때 한 번 (d15 방식 그대로) — Enter 로 확인
 - 체크리스트 추가: 끝낼 때(Esc) 팔을 쉬는 자세에 두기 — 종료하면 토크가 꺼져요 — Enter 로 확인
 - 체크리스트 추가: 첫 판(episode 2) 큐브를 K8 에 각도 0° 로 놓았나요? — Enter 로 확인
 - 체크리스트 추가: 준비 단계(노란 배너)에서 리더로 시작 자세를 만든 뒤 → — 그 전 움직임은 녹화되지 않아요 — Enter 로 확인
 - 체크리스트 추가: → 뒤 '저장 중'(파란 배너) 동안 리더 팔을 그대로 두기 — 저장이 끝나면 그 자세에서 바로 녹화 시작 — Enter 로 확인
-- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d2 와 같음) — Enter 로 확인
+- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d15 와 같음) — Enter 로 확인
 
 **명령**
 ```bash
-$HOME/so101-env/bin/python $HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_collect.py record --session main_k8/r12_pilot12_r2p --config $HOME/so101_runs/main_k8/r1_r2_collection/config/r12_pilot12.yaml --num 2 --scale 0.8
+$HOME/so101-env/bin/python $HOME/code/so101_ui/tools/r12_collect.py record --session projects/04_r12_recovery/t10_r12_p12_r2p --config $HOME/code/so101_ui/config/r12_pilot12.yaml --num 2 --scale 0.8
 ```
 실제 실행 (lerobot-record 대신 r12_record_entry.py — lerobot record() 그대로 + 준비 단계·화면 탭):
 ```bash
-$HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_record_entry.py --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_k8_r12_pilot12_r2p '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=2 --dataset.root=$HOME/so101_runs/main_k8/r12_pilot12_r2p/dataset
+$HOME/code/so101_ui/tools/r12_record_entry.py --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_k8_r12_pilot12_r2p '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=2 --dataset.root=$HOME/so101_runs/projects/04_r12_recovery/t10_r12_p12_r2p/dataset
 ```
 - 원본 로그: `~/.local/state/record_ui/record_20261103_164442.log`
-- 계획: `~/so101_runs/main_k8/r12_pilot12_r2p/r12_plan.csv` · 이번 실행 episode 2–3
+- 계획: `~/so101_runs/projects/04_r12_recovery/t10_r12_p12_r2p/r12_plan.csv` · 이번 실행 episode 2–3
 
 **결과** <!-- results:20261103_164442 -->
 - 종료: 정상 (코드 0) · 후처리 2026-11-03 16:49
@@ -225,23 +225,23 @@ Cadence summary — whole run, 3 episodes · target 30 Hz (33.3 ms budget per ti
 - 체크리스트(팔로워 전원 재투입 / 카메라·박스 위치 / 리더 팔·손 안 보임): Enter 로 확인
 - 체크리스트 추가: 이 세션은 파일럿 R2-P = 열린 그리퍼 접근 교정 (AHEAD 2 · DEPTH 2) — Enter 로 확인
 - 체크리스트 추가: 준비 단계(녹화 안 함)에서 그리퍼를 열고 큐브 앞 파지 높이 근처에서 팔 정지 → → (손목 화면 주황 영역 · 대략) — Enter 로 확인
-- 체크리스트 추가: 녹화 중 그리퍼는 연 채, 닫기는 큐브가 손가락 사이에 왔을 때 한 번 (d2 방식 그대로) — Enter 로 확인
+- 체크리스트 추가: 녹화 중 그리퍼는 연 채, 닫기는 큐브가 손가락 사이에 왔을 때 한 번 (d15 방식 그대로) — Enter 로 확인
 - 체크리스트 추가: 끝낼 때(Esc) 팔을 쉬는 자세에 두기 — 종료하면 토크가 꺼져요 — Enter 로 확인
 - 체크리스트 추가: 첫 판(episode 4) 큐브를 K3 에 각도 45° 로 놓았나요? — Enter 로 확인
 - 체크리스트 추가: 준비 단계(노란 배너)에서 리더로 시작 자세를 만든 뒤 → — 그 전 움직임은 녹화되지 않아요 — Enter 로 확인
 - 체크리스트 추가: → 뒤 '저장 중'(파란 배너) 동안 리더 팔을 그대로 두기 — 저장이 끝나면 그 자세에서 바로 녹화 시작 — Enter 로 확인
-- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d2 와 같음) — Enter 로 확인
+- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d15 와 같음) — Enter 로 확인
 
 **명령**
 ```bash
-$HOME/so101-env/bin/python $HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_collect.py record --session main_k8/r12_pilot12_r2p --config $HOME/so101_runs/main_k8/r1_r2_collection/config/r12_pilot12.yaml --num 2 --scale 0.8
+$HOME/so101-env/bin/python $HOME/code/so101_ui/tools/r12_collect.py record --session projects/04_r12_recovery/t10_r12_p12_r2p --config $HOME/code/so101_ui/config/r12_pilot12.yaml --num 2 --scale 0.8
 ```
 실제 실행 (lerobot-record 대신 r12_record_entry.py — lerobot record() 그대로 + 준비 단계·화면 탭):
 ```bash
-$HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_record_entry.py --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_k8_r12_pilot12_r2p '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=2 --dataset.root=$HOME/so101_runs/main_k8/r12_pilot12_r2p/dataset
+$HOME/code/so101_ui/tools/r12_record_entry.py --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_k8_r12_pilot12_r2p '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=2 --dataset.root=$HOME/so101_runs/projects/04_r12_recovery/t10_r12_p12_r2p/dataset
 ```
 - 원본 로그: `~/.local/state/record_ui/record_20261104_095039.log`
-- 계획: `~/so101_runs/main_k8/r12_pilot12_r2p/r12_plan.csv` · 이번 실행 episode 4–5
+- 계획: `~/so101_runs/projects/04_r12_recovery/t10_r12_p12_r2p/r12_plan.csv` · 이번 실행 episode 4–5
 
 **결과** <!-- results:20261104_095039 -->
 - 종료: 정상 (코드 0) · 후처리 2026-11-04 10:08

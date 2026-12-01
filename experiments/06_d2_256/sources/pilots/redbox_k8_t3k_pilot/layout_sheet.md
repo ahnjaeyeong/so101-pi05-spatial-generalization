@@ -1,4 +1,4 @@
-# 배치표 — practice/redbox_k8_t3k_pilot (`t3_known`)
+# 배치표 — projects/03_k8_relayout/t04_k8_t3k (`t3_known`)
 
 - 과제 문장: "pick up the red cube and put it in the brown box"
 - 그룹 `t3_known` · T3 · Known · 목표 유효 4편 · seed 2301 · 만든 시각 2026-10-22 15:03:03 · layout_plan.py v1

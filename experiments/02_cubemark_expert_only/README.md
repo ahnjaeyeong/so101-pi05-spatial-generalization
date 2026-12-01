@@ -1,4 +1,4 @@
-# EXP-02 · cubemark_v1 및 첫 Expert-only 학습
+# EXP-02 · d03(옛 cubemark_v1) 및 첫 Expert-only 학습
 
 | 항목 | 내용 |
 |---|---|
@@ -14,7 +14,7 @@
 - 명시된 가설 없음.
 
 ## 데이터셋
-- cubemark_v1 (`oxr/so101_cubemark_v1`): 50편 38,816 프레임, X 표시 매판 이동, 상자 없음. 화면상 작은 빨간 큐브 [가설, 사진] (크기 기록 없음). ep40·41 놓침→재파지, ep42·43 잘못 둠→교정 (의도).
+- d03 (`oxr/so101_cubemark_v1`): 50편 38,816 프레임, X 표시 매판 이동, 상자 없음. 화면상 작은 빨간 큐브 [가설, 사진] (크기 기록 없음). ep40·41 놓침→재파지, ep42·43 잘못 둠→교정 (의도).
 
 ## 모델·학습
 | run_id | 시작 | 학습 범위 | batch | steps (epoch) | LR | loss |
@@ -47,4 +47,4 @@ cubemark 목적·큐브 크기, expert-only 선택 이유, 15k 실물 판정 (�
 redbox 과제·2.5 cm 큐브로 위치 일반화 비교용 본 수집 (EXP-03) 으로 이동.
 
 ## 원본 자료
-[`sources/cubemark_v1/`](sources/cubemark_v1/), 원본 `/home/user/so101_runs/main/cubemark_v1/`, 상세 [`docs/09`](../../docs/09_ChatGPT_전달용_종합자료.md) S1-07·S1-08.
+[`sources/cubemark_v1/`](sources/cubemark_v1/), 원본 `/home/user/so101_runs/projects/01_cm_cubemark/d03_cm_v1/`, 상세 [`docs/09`](../../docs/09_ChatGPT_전달용_종합자료.md) S1-07·S1-08.

@@ -1,7 +1,7 @@
-# QA 보고서 — main/redbox_t2_known
+# QA 보고서 — projects/02_rb_redbox/d06_rb_t2_known
 
-- 생성: 2026-10-15 16:57 · `python3 $HOME/so101_boxpick/scripts/check_dataset.py main/redbox_t2_known`
-- dataset: `$HOME/so101_runs/main/redbox_t2_known/dataset` (읽기만 함) · 확인 이미지: `qa/`
+- 생성: 2026-10-15 16:57 · `python3 $HOME/code/so101_boxpick/scripts/check_dataset.py projects/02_rb_redbox/d06_rb_t2_known`
+- dataset: `$HOME/so101_runs/projects/02_rb_redbox/d06_rb_t2_known/dataset` (읽기만 함) · 확인 이미지: `qa/`
 - 기준 에피소드 시간: 75초 (record_ui 실행 정보)
 
 ## 1. 형식
@@ -308,8 +308,8 @@
 ## 3-2. 과제·배치 (redbox)
 
 - 과제 `t2`: "put all the red cubes in the brown box" · 처음 상자 밖 물체 계획: red 2·3·4개 (판마다 layout 의 개수)
-- layout: `$HOME/so101_runs/main/redbox_t2_known/layout.csv` · 그룹 `t2_known` · seed 1201 · 목표 64편
-- 탁자 좌표(cm) ↔ front 화면 변환: 설정의 고정 카메라 보정 (camera.front_640x480, $HOME/so101_boxpick/config/redbox_layouts.yaml)
+- layout: `$HOME/so101_runs/projects/02_rb_redbox/d06_rb_t2_known/layout.csv` · 그룹 `t2_known` · seed 1201 · 목표 64편
+- 탁자 좌표(cm) ↔ front 화면 변환: 설정의 고정 카메라 보정 (camera.front_640x480, $HOME/code/so101_boxpick/config/redbox_layouts.yaml)
 - 기준: 상자 사각형 ±10px 안/밖 · 계획 위치 허용 25px · 방해 물체 움직임 20px · 덩어리 최소 100px. 끝 화면의 상자 안 빨강은 겹치면 덜 셀 수 있다.
 - 확인 이미지: `qa/plan_first.jpg` (○ 계획 · + 검출), `qa/layout_<배치>.jpg`
 - 처음 위치 (cm) = 처음 화면 덩어리를 탁자 좌표로 역산 (`qa/positions.csv`). 큐브 중심이 바닥보다 높아 ≲1 cm 치우칠 수 있다. 붙은 덩어리는 넓이로 큐브 개수를 세어 나눈다 (설정 detection.cube_area_px) — 그 안의 간격은 검사하지 않는다.

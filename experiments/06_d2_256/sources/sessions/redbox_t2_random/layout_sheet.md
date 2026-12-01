@@ -1,4 +1,4 @@
-# 배치표 — main_k8/redbox_t2_random (`t2_random`)
+# 배치표 — projects/03_k8_relayout/_plans/redbox_t2_random (`t2_random`)
 
 - 과제 문장: "put all the red cubes in the brown box"
 - 그룹 `t2_random` · T2 · Random · 자유 배치 · 목표 유효 64편 · seed 2202 · 만든 시각 2026-10-22 16:27:15 · layout_plan.py v1

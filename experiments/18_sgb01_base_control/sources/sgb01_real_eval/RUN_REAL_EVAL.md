@@ -1,9 +1,9 @@
-# sgb01 실물 평가 — 사용자 실행 순서
+# m13(옛 sgb01) 실물 평가 — 사용자 실행 순서
 
-작성 2026-11-12. sgft01 실물 평가 (11-09, `main_k8/sgft01_real_eval`, P 2 / F 6) 와 같은 도구 · 같은 시행표 · 같은 순서. 모델만 다름.
+작성 2026-11-12. m12(옛 sgft01) 실물 평가 (11-09, `projects/05_sg_spatial/e04_sg_m12`, P 2 / F 6) 와 같은 도구 · 같은 시행표 · 같은 순서. 모델만 다름.
 - **3 단계 명령은 팔에 토크를 걸고 정책이 팔을 움직인다. 사용자가 직접 터미널에서 실행한다.** Claude 는 로봇 · 카메라에 연결하지 않았다.
-- 도구는 rft01 실물 파일럿 (`main_k8/rft01_real_pilot`, 11-05) 을 그대로 복사해 경로 · 모델 · 시행표만 바꿨다 (eval_ui · R2 안전 정지 r2_safety · fault_latch · end_hold · safe_home · run_series v3.1).
-- 모델: **sgb01 010000** = pi05_base → 예비3 (practice/sg50_pilot3 ep3–42) 10000 스텝 (sgft01 과 시작 가중치만 다름). SHA-256 01b22017…3d62eed4 (`config/models.env`, 검증 `logs/c01_verify_models.json` M1–M6 PASS).
+- 도구는 m11(옛 rft01) 실물 파일럿 (`projects/04_r12_recovery/e03_r12_m11_pilot`, 11-05) 을 그대로 복사해 경로 · 모델 · 시행표만 바꿨다 (eval_ui · R2 안전 정지 r2_safety · fault_latch · end_hold · safe_home · run_series v3.1).
+- 모델: **m13 010000** = pi05_base → 예비3 (projects/05_sg_spatial/d18_sg_p3 ep3–42) 10000 스텝 (m12 과 시작 가중치만 다름). SHA-256 01b22017…3d62eed4 (`config/models.env`, 검증 `logs/c01_verify_models.json` M1–M6 PASS).
 
 ## 0. 시행표 (`config/pilot_plan.csv`, 8 판, 모두 각도 0°)
 
@@ -34,14 +34,14 @@
 ## 2. 옵션 확인 (팔 · 카메라 연결 없음)
 
 ```bash
-CHECK=1 ~/so101_runs/main_k8/sgb01_real_eval/scripts/run_trial.sh 1
+CHECK=1 ~/so101_runs/projects/05_sg_spatial/e05_sg_m13/scripts/run_trial.sh 1
 ```
 `CHECK_OK ... RTCConfig(... EXP ... execution_horizon=20) ... max_relative_target=8.0 ... arm_filter=False ... guard=warn` 가 나오면 된다.
 
 ## 3. 실행 (8 판 연속, 모델 1 회 로딩)
 
 ```bash
-~/so101_runs/main_k8/sgb01_real_eval/scripts/run_series.sh
+~/so101_runs/projects/05_sg_spatial/e05_sg_m13/scripts/run_series.sh
 ```
 
 - eval_ui 가 `Enter = 시작` 을 물으면 Enter → 모델 로딩 2–3 분 (그 동안 '큐브 배치' 창이 뜨고 이번 판 자리 윤곽이 보임).

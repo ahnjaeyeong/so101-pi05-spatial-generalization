@@ -1,4 +1,4 @@
-# EXP-19 · clean96 (sg_pin) 수집 + sgp01 학습 + 실물 16 판 (0° 8 · 회전 8)
+# EXP-19 · clean96 (d19(옛 sg_pin)) 수집 + m15(옛 sgp01) 학습 + 실물 16 판 (0° 8 · 회전 8)
 
 | 항목 | 내용 |
 |---|---|
@@ -19,11 +19,11 @@
 ## 데이터셋
 | 이름 (repo_id) | 경로 | 편 / 프레임 | 구성 |
 |---|---|---|---|
-| sg_pin (`oxr/so101_k8_sg_pin`, 공개 이름 `so101-cube-spatial-clean96`) | `/home/user/so101_runs/main_k8/sg_pin/dataset` | 녹화 101 편 104,747 프레임 · **학습 96 편 99,977 프레임** | K1–K8 × 각도 4 (0° · L30 · R30 · 45°) = 32 편 + 영역 무작위 64 편 (8 영역 × 8 자리, 각도 16 편씩). 서로 다른 자리 72 곳 |
+| d19 (`oxr/so101_k8_sg_pin`, 공개 이름 `so101-cube-spatial-clean96`) | `/home/user/so101_runs/projects/05_sg_spatial/d19_sg_pin/dataset` | 녹화 101 편 104,747 프레임 · **학습 96 편 99,977 프레임** | K1–K8 × 각도 4 (0° · L30 · R30 · 45°) = 32 편 + 영역 무작위 64 편 (8 영역 × 8 자리, 각도 16 편씩). 서로 다른 자리 72 곳 |
 - [사실] 제외 5 편 = ep 2 · 5 · 39 · 57 · 77 (닫을 때 큐브가 손목 화면 닫기 자리에서 벗어남, `sources/sg_pin/r12_plan.csv` note). 같은 자리 · 각도로 다시 찍음 = ep 96–100.
 - [사실] 닫기 시작 순간 손목 화면 (96 편, 닫기 자리 ref-v8 기준): 좌우 du −0.003 ± 0.016 · 세로 dv +0.002 ± 0.019 · 크기 0.997 ± 0.016.
-- 수집 절차 (그룹 `sg_pin`): 계획 시작 자세 → 숄더팬 → 그리퍼 열기 → 노란 프레임 (큐브 위) → 주황 프레임 (닫기 자리) → 닫기 → 상자 → 쉬는 자세. 도구 기록 `../11_r1_r2_recovery/sources/r1_r2_collection/13_sg50_sticker.md` §46.
-- 연습 세션: `sources/sg_pin_pilot` (단계 절차 8 단계 — 사용자 "조정을 덜 한 것 같다" 로 폐기) · `sg_pin_pilot2` · `sg_pin_pilot3`.
+- 수집 절차 (그룹 `d19`): 계획 시작 자세 → 숄더팬 → 그리퍼 열기 → 노란 프레임 (큐브 위) → 주황 프레임 (닫기 자리) → 닫기 → 상자 → 쉬는 자세. 도구 기록 `../11_r1_r2_recovery/sources/r1_r2_collection/13_sg50_sticker.md` §46.
+- 연습 세션: `sources/sg_pin_pilot` (단계 절차 8 단계 — 사용자 "조정을 덜 한 것 같다" 로 폐기) · `t26(옛 sg_pin_pilot2)` · `t27(옛 sg_pin_pilot3)`.
 - held-out 여부: 사람 시연 held-out 없음. 실물 평가의 U7 · HU3 · HU7 · U1 = 학습에 없는 자리.
 
 ## 모델·학습
@@ -34,11 +34,11 @@
 | batch / steps | 32 / 20,000 (저장 5,000 마다) |
 | LR | 1e-5, warmup 50, cosine → 2.5e-6 (decay 20,000) |
 | seed | 2001 |
-| 정규화 | STATE · ACTION quantiles (sg_pin stats), VISUAL identity |
+| 정규화 | STATE · ACTION quantiles (d19 stats), VISUAL identity |
 | 장비 | KISTI 국가슈퍼컴퓨터 6 호기 '한강' H200 1 장 (학습 동등성 = EXP-18) |
 | 체크포인트 | 020000 `model.safetensors` SHA-256 `3548d66d6136ad021e9531c9183278595faaa99c0d1d42abfdda753fcb2b2492` |
 | 최종 loss | 0.014 |
-- 학습 run 폴더 (args · log) 는 클러스터 계정 경로가 들어 있어 복사하지 않음. `tokenizer/` 는 받은 파일에 빠져 있어 sgb01h 의 같은 폴더 (바이트 동일) 를 복사해 넣음.
+- 학습 run 폴더 (args · log) 는 클러스터 계정 경로가 들어 있어 복사하지 않음. `tokenizer/` 는 받은 파일에 빠져 있어 m14(옛 sgb01h) 의 같은 폴더 (바이트 동일) 를 복사해 넣음.
 - [사실] `logs/c01_verify_models.json` M1–M6 PASS (M7 오프라인 raw 비교는 건너뜀).
 
 ## 추론 설정
@@ -61,7 +61,7 @@ num_inference_steps 5 · RTC EXP execution_horizon 20 · queue_threshold 30 · m
 | 6 | HU7 | 학습에 없는 자리 | P | 33.5 | 11.4 |
 | 7 | K4 | 학습 자리 | F | 59.3 | 43.6 |
 | 8 | U1 | 학습에 없는 자리 | P | 26.5 | 5.6 |
-- **6/8** — 학습 자리 2/4, 학습에 없는 자리 4/4. 같은 시행표의 sgb01 (EXP-18) 3/8, sgft01 (EXP-16) 2/8. Fisher 정확 검정 6/8 대 3/8 p ≈ 0.31 (조건 차이: 학습 데이터 · 편수 · 스텝이 모두 다름 → 단순 비교로 '개선' 이라 쓰지 않음).
+- **6/8** — 학습 자리 2/4, 학습에 없는 자리 4/4. 같은 시행표의 m13(옛 sgb01) (EXP-18) 3/8, m12(옛 sgft01) (EXP-16) 2/8. Fisher 정확 검정 6/8 대 3/8 p ≈ 0.31 (조건 차이: 학습 데이터 · 편수 · 스텝이 모두 다름 → 단순 비교로 '개선' 이라 쓰지 않음).
 
 ### 세션 3 — 회전 큐브 (run `20261113_133206…`)
 | 시행 | 자리 · 각도 | 판정 | 길이 s | 가까이서 머문 시간 s | 큐브–프레임 각도 차 (처음 → 닫기 직전) |
@@ -85,8 +85,8 @@ num_inference_steps 5 · RTC EXP execution_horizon 20 · queue_threshold 30 · m
 - [관찰] "손목카메라에 그렇게 걸쳐서 큐브가 있을 때 그것을 안 배워서 그런 것 같다." (시행 10, 사용자)
 
 ## 분석 결과
-- [사실] 접근 중 큐브가 화면 가장자리에 걸린 비율: 판마다 0–9% (sgb01 실패 판 52–69%).
-- [사실 · 재추론] 접근 구간 반응 (큐브만 옮긴 probe) 은 sgb01 과 같은 수준. 가장자리에 걸린 장면에서 명령이 큐브 위치를 따르는 정도: 상관 0.00 (sgb01) → −0.63 (sgp01).
+- [사실] 접근 중 큐브가 화면 가장자리에 걸린 비율: 판마다 0–9% (m13 실패 판 52–69%).
+- [사실 · 재추론] 접근 구간 반응 (큐브만 옮긴 probe) 은 m13 과 같은 수준. 가장자리에 걸린 장면에서 명령이 큐브 위치를 따르는 정도: 상관 0.00 (m13) → −0.63 (m15).
 - [사실 · 재추론] K4 0° 멈춘 장면: pan 교정이 계획 끝 (49 번째) 에서 −1.2°, 실행 구간에서는 명령 − 실제 ≈ +0.06° → [EXP-20](../20_inference_setting_test/README.md).
 - [사실] 정책은 손목을 돌려 큐브 각도를 맞춘다 (시행 9: 각도 차 39° → 3°, wrist_roll 99 → 125).
 - [가설] 닫기 직전 각도 차가 남으면 오래 머문다 → [EXP-21](../21_k4_angle_rotation/README.md).
@@ -101,5 +101,5 @@ num_inference_steps 5 · RTC EXP execution_horizon 20 · queue_threshold 30 · m
 
 ## 원본 자료
 - 복사본: `sources/sg_pin/` (계획 · 편 목록 · 시도 기록) · `sources/sg_pin_pilot{,2,3}/` · `sources/sgp01_real_eval/` (도구 · 설정 · 세션 5 개의 로그 · 결과; rollout dataset · 영상 · diag chunk 제외)
-- 원본 경로: `/home/user/so101_runs/main_k8/sg_pin` · `/home/user/so101_runs/main_k8/sgp01_real_eval`
+- 원본 경로: `/home/user/so101_runs/projects/05_sg_spatial/d19_sg_pin` · `/home/user/so101_runs/projects/05_sg_spatial/e06_sg_m15`
 - 공개 rollout 의 판 표: Hugging Face `so101-cube-spatial-eval-rollouts/eval_episodes.csv` (세션 1 = episode 0–7, 세션 3 = 8–15, EXP-21 대조 = 16–21)

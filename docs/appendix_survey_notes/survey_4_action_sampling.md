@@ -1,32 +1,32 @@
 # 조사 4 — Action Expert 병목 · 표본 강화 ablation · 데이터 커버리지 감사 (2026-10-27 … 10-29)
 
-조사 범위: `~/so101_runs/main_k8/d2/{action_bottleneck, sampling_ablation, data_coverage_audit}` + `~/so101_runs/main_k8/d4/train/32_20000/STOP_NOTE_sampling_ablation.txt`.
+조사 범위: `~/so101_runs/projects/03_k8_relayout/d15_k8_t1t3/{a09(옛 action_bottleneck), a10(옛 sampling_ablation), a12(옛 data_coverage_audit)}` + `~/so101_runs/projects/03_k8_relayout/d16_k8_t1t3r/train/m07_k8_t1t3r_exp_10k/STOP_NOTE_sampling_ablation.txt`.
 조사 방식: 읽기만 (cat/grep/ls/stat, 작은 읽기 전용 python). 아무 파일도 고치지 않음.
 
 신뢰도 표기: **A** = 측정값 (스크립트 출력) · **B** = 연구자 실물 로봇 관찰 · **C** = 분석에 근거한 가설/해석 · **D** = 계획.
-데이터 구분 표기: **[in-sample]** = d2 학습 256편 프레임 · **[반사실]** = in-sample 프레임을 편집한 관측 · **[평가 롤아웃]** = 10-26 d2 실물 실행 프레임 (정책이 만든 상태, 사람 정답 없음) · **[합성]** = front 영상에 큐브를 합성한 시작 관측 · **[held-out]** = 진짜 held-out (이 기간에는 **존재하지 않음**).
+데이터 구분 표기: **[in-sample]** = d15(옛 d2) 학습 256편 프레임 · **[반사실]** = in-sample 프레임을 편집한 관측 · **[평가 롤아웃]** = 10-26 d15 실물 실행 프레임 (정책이 만든 상태, 사람 정답 없음) · **[합성]** = front 영상에 큐브를 합성한 시작 관측 · **[held-out]** = 진짜 held-out (이 기간에는 **존재하지 않음**).
 
 중요 전제 (모든 실험 공통):
-- 이 기간 (10-27 … 10-29) 의 모든 실험은 **오프라인/CPU·GPU 분석**이다. 로봇 성공률 측정은 **하나도 없다**. 로봇 관련 근거는 10-26 d2 실물 실행 2회 · 5판 (성공 판정 기록 없음) 뿐이다.
-- 모델: d2 = π0.5 expert-only (Gemma/PaliGemma · SigLIP 동결, `train_expert_only: True`, `freeze_vision_encoder: True`), 학습 데이터 256편 (T1-K 64 · T1-R 64 · T3-K 64 · T3-R 64; 123,342 프레임, 30 fps), 체크포인트 `d2/train/32_20000/pi05_expert_bs32_20k/checkpoints/020000`.
+- 이 기간 (10-27 … 10-29) 의 모든 실험은 **오프라인/CPU·GPU 분석**이다. 로봇 성공률 측정은 **하나도 없다**. 로봇 관련 근거는 10-26 d15 실물 실행 2회 · 5판 (성공 판정 기록 없음) 뿐이다.
+- 모델: m06(옛 d2) = π0.5 expert-only (Gemma/PaliGemma · SigLIP 동결, `train_expert_only: True`, `freeze_vision_encoder: True`), 학습 데이터 256편 (T1-K 64 · T1-R 64 · T3-K 64 · T3-R 64; 123,342 프레임, 30 fps), 체크포인트 `d2/train/32_20000/pi05_expert_bs32_20k/checkpoints/020000`.
 - 연구자 문제 설정과의 연결: "초기 shoulder-pan 정렬이 틀리면 치우친 위치로 계속 접근, 새 위치에서 초기 접근 방향이 부정확하고 이후 행동이 충분히 고치지 못함".
 
 ---
 
-## 실험 1. Action Expert 병목 분석 (action_bottleneck) — G1 · G2 · C2 · C3 · C5
+## 실험 1. Action Expert 병목 분석 (a09) — G1 · G2 · C2 · C3 · C5
 
 ### 1.0 공통 정보
 | 필드 | 내용 |
 |---|---|
-| 실험 ID/이름 | action_bottleneck (G1-F/G1-C roll×영상 요인, G1-RC/RI, G1-KR/KS 가리기, G2 정책 on F1 프레임, C2 영상 회전 규약, C3 state 경로, C5 roll×위치 커버리지) |
-| 날짜(시각) | 2026-10-27. 설계 13:27 (`실험설계.md` mtime), G1 ep 0–31 13:22–14:03 (d4 와 동시), d4 SIGSTOP 14:04:22, G1c ep 32–127 14:04–14:41 (GPU 1921 s), G2 14:41–15:04 (GPU 1120 s), d4 SIGCONT 15:04:04, 결과 문서 16:51 |
+| 실험 ID/이름 | a09 (G1-F/G1-C roll×영상 요인, G1-RC/RI, G1-KR/KS 가리기, G2 정책 on F1 프레임, C2 영상 회전 규약, C3 state 경로, C5 roll×위치 커버리지) |
+| 날짜(시각) | 2026-10-27. 설계 13:27 (`실험설계.md` mtime), G1 ep 0–31 13:22–14:03 (d16(옛 d4) 와 동시), d16 SIGSTOP 14:04:22, G1c ep 32–127 14:04–14:41 (GPU 1921 s), G2 14:41–15:04 (GPU 1120 s), d16 SIGCONT 15:04:04, 결과 문서 16:51 |
 | 목적 | F1 (vision/VLM 특징이 wrist 큐브 상대 위치를 정확히 담음) 다음 단계로 '시각 위치 추정 정확도' 와 'Action Expert 행동 정확도' 를 분리하고, Action Expert 의 roll 조건부 공간 매핑이 실제로 부족한지 검증 |
-| 당시 문제/가설 | F1 결과 (인용, 이 범위 밖 `vision_probe`): SigLIP L26 MAE 0.079 cm, Gemma L11 V 0.091 cm, g_rep 0.65–0.73 vs 정책 출력 이득 G_tt 0.10 → "action expert 가 병목" 가설. 정책이 wrist_roll state 를 반영해 영상→탁자 좌표 회전을 하지 않는다는 가설 (C) |
-| 데이터셋 | d2 dataset (256편). G1 = T1 128판 × 닫힘 2.5·1.5·1.0 s 전 프레임 (375 프레임, 13,788 관측). G2 = F1 과 같은 프레임 (학습 probe 7,810 [in-sample] + 평가 558 [평가 롤아웃], 분석 통과 303) |
-| 모델/체크포인트 | d2 `checkpoints/020000` 하나만 (d4 · 다른 step 측정 안 함) |
+| 당시 문제/가설 | F1 결과 (인용, 이 범위 밖 `a08(옛 vision_probe)`): SigLIP L26 MAE 0.079 cm, Gemma L11 V 0.091 cm, g_rep 0.65–0.73 vs 정책 출력 이득 G_tt 0.10 → "action expert 가 병목" 가설. 정책이 wrist_roll state 를 반영해 영상→탁자 좌표 회전을 하지 않는다는 가설 (C) |
+| 데이터셋 | d15 dataset (256편). G1 = T1 128판 × 닫힘 2.5·1.5·1.0 s 전 프레임 (375 프레임, 13,788 관측). G2 = F1 과 같은 프레임 (학습 probe 7,810 [in-sample] + 평가 558 [평가 롤아웃], 분석 통과 303) |
+| 모델/체크포인트 | m06 `checkpoints/020000` 하나만 (d16 · 다른 step 측정 안 함) |
 | 학습 설정 | 학습 없음 (추론만). noise 4개 고정 (조건끼리 같은 noise), denoise 5 step |
-| 평가 환경 | Jetson Thor GPU, 로봇 연결 없음. G1 일부는 d4 학습과 동시 실행 (d4 16–21 s/step 로 느려짐, 단독 10.1) → 이후 d4 SIGSTOP. 결정적 계산 (smoke 에서 predict_action_chunk 와 차이 0.0) |
-| 근거 파일 | `/home/user/so101_runs/main_k8/d2/action_bottleneck/실험설계.md`, `/home/user/so101_runs/main_k8/d2/action_bottleneck/분석결과.md`, `.../a1_g1.json`, `.../a2_g2.json`, `.../a2_s2s3_fromlog.json`, `.../c3_state_path.json`, `.../c5_coverage.json`, `.../c2_roll_rotation_check.json`, `.../c2b_pivot_fit.json`, `.../c2c_cube_angle.json`, `.../smoke/smoke.json`, `.../g1/`, `.../g1c/`, `.../g2/` |
+| 평가 환경 | Jetson Thor GPU, 로봇 연결 없음. G1 일부는 d16 학습과 동시 실행 (d16 16–21 s/step 로 느려짐, 단독 10.1) → 이후 d16 SIGSTOP. 결정적 계산 (smoke 에서 predict_action_chunk 와 차이 0.0) |
+| 근거 파일 | `/home/user/so101_runs/projects/03_k8_relayout/a09_k8_action_bottleneck/실험설계.md`, `/home/user/so101_runs/projects/03_k8_relayout/a09_k8_action_bottleneck/분석결과.md`, `.../a1_g1.json`, `.../a2_g2.json`, `.../a2_s2s3_fromlog.json`, `.../c3_state_path.json`, `.../c5_coverage.json`, `.../c2_roll_rotation_check.json`, `.../c2b_pivot_fit.json`, `.../c2c_cube_angle.json`, `.../smoke/smoke.json`, `.../g1/`, `.../g1c/`, `.../g2/` |
 
 ### 1.1 C3 — wrist_roll state 입력 경로 · 토큰화 (CPU) [A]
 | 항목 | 값 |
@@ -48,7 +48,7 @@
 - 집게 끝 정지 (≤ 0.4 cm) · |Δroll| ≥ 6° 쌍: 기준점 (u*, v*) 중심 기울기 −0.64 [−1.45, 0.04], 영상 중심 기준 1.49 [0.53, 2.51].
 - 회전 중심 맞춤 (795 쌍): 회전 없음 모형 잔차 24.6 px < 회전 모형 최소 27.5 px; 기준점 고정 58.1 px, 영상 중심 고정 55.1 px → **roll 축의 영상 투영점은 정해지지 않음** (한계: w_state · w_RC 기대값은 '기준점 = 회전 중심' 가정에 의존; w_rot 은 무관).
 
-### 1.3 C5 — 학습 데이터 roll × 큐브 위치 커버리지 (CPU, d2 256판, 닫힘 3 s 안 probe_ok 7,810 프레임) [A, in-sample]
+### 1.3 C5 — 학습 데이터 roll × 큐브 위치 커버리지 (CPU, d15 256판, 닫힘 3 s 안 probe_ok 7,810 프레임) [A, in-sample]
 - 닫힘 1 s 전 roll (판 단위): 평균 2.45, SD 26.85, 중앙값 4.0, IQR −19.2…24.3, 범위 −55.2…55.2°. 그룹별 SD: T1K 28.0, T1R 24.4, T3K 29.0, T3R 25.7.
 - 닫힘 3 s 전→닫힘 |Δroll| 중앙값 2.46°, 75% 5.27°, 최대 33.67°.
 - roll ← 큐브 위치 CV R²: 선형 −0.02, kNN5 −0.26, 위치+그룹 −0.04; ← 계획 큐브 각도 −0.02 (roll 은 위치 · 계획 각도로 예측 안 됨).
@@ -148,34 +148,34 @@ K / R 위치별 (중앙값):
 ### 1.7 결과 해석 (문서에 적힌 대로) · 판정 규칙 대비
 - `분석결과.md` 는 사실 · 측정값만 적고 판정 문장은 없다. 메모리 (action-bottleneck.md) 요약: "action ignores roll state (w_rot≈0) though expert hidden encodes roll-conditioned position; roll token mask no effect" [C].
 - 설계 7절 판정 규칙 (결과 전 고정) 과 수치 대조 (조사자 대조, C): ① F1 no-roll tab R² 0.59–0.87 (규칙 ≥ 0.8 경계 걸침), Expert hidden tab MAE 0.19–0.28 cm (규칙 '≤ 0.15 cm = 해독 가능' 과 '≥ 0.30 cm = 크게 나쁨' 사이), KR 효과 ≈ 0 이면서 w_rot ≈ 0 → 규칙표 2행 ("Expert 가 prefix 를 읽는 부분") 조건 일부 충족. ② S1 0–1 s 정책 0.10 vs 사람 0.21, 1–2 s 정책 ≈ 사람 → 규칙표 4행 ("정책 기울기 ≈ 사람 → 데이터") 은 1–2 s 구간에서만 해당. **문서 안에서 어느 행으로 판정했는지 명시 없음 → 미확인.**
-- 이 결과에서 다음 실험 (sampling_ablation) 의 질문이 나옴: "roll 조건부 부족 (w_rot ≈ 0, 1 s 전 G_tt 0.10) 과 초기 접근 오차가 학습 표본의 비율 · 희소성 때문인가?" (sampling_ablation/실험설계.md 서두).
+- 이 결과에서 다음 실험 (a10) 의 질문이 나옴: "roll 조건부 부족 (w_rot ≈ 0, 1 s 전 G_tt 0.10) 과 초기 접근 오차가 학습 표본의 비율 · 희소성 때문인가?" (sampling_ablation/실험설계.md 서두).
 
 ### 1.8 한계 (문서 6절)
 - C·D 기대값은 회전 중심 = 라벨 기준점 가정. B (w_rot) 는 무관.
 - 편집은 큐브만 옮기거나 돌림 (배경 · 그림자 그대로) → state roll 과 영상 방향 단서가 불일치하는 관측. 정책이 state 대신 영상 방향 단서를 쓰는지는 분리 안 됨.
 - S1 · S5 는 [in-sample] 관측 회귀 (라벨 잡음만큼 기울기 감소, 사람 · 정책 같은 조건). G1 의 G 는 반사실 반응 — 정의가 다름.
 - Expert hidden 은 첫 denoise step 하나 · 행동 토큰 평균만.
-- d2 020000 하나만.
+- m06 020000 하나만.
 
 ### 1.9 설계 6절 '표본 강화 ablation' 초안 (설계만) [D]
-- A0 = d4 20k 에서 이어 4k step, A1 = 원본 + 접근 구간 사본 2회 (닫힘 3 s 전~닫힘 비율 약 35–40%), A2 = Random 2회 + 희소 칸 판 2회, A3 = A1+A2. 방식: d4 020000 에서 이어 학습 4k step, bs32, **lr 2.5e-5 → 일정**, 파생 데이터셋 merge. → 이후 sampling_ablation v1/v2 에서 **전부 바뀜** (아래 '충돌' 참조).
+- A0 = m07(옛 d4) 20k 에서 이어 4k step, A1 = 원본 + 접근 구간 사본 2회 (닫힘 3 s 전~닫힘 비율 약 35–40%), A2 = Random 2회 + 희소 칸 판 2회, A3 = A1+A2. 방식: m07 020000 에서 이어 학습 4k step, bs32, **lr 2.5e-5 → 일정**, 파생 데이터셋 merge. → 이후 a10 v1/v2 에서 **전부 바뀜** (아래 '충돌' 참조).
 
 ---
 
-## 실험 2. Expert-only 표본 강화 ablation (sampling_ablation) — A0 · A1 · A2 (A2r · A0′ · A3 · A3c12 미실행)
+## 실험 2. Expert-only 표본 강화 ablation (a10) — A0 · A1 · A2 (A2r · A0′ · A3 · A3c12 미실행)
 
 ### 2.0 공통 정보
 | 필드 | 내용 |
 |---|---|
-| 실험 ID/이름 | sampling_ablation: A0_s2001, A1_s2001, A2_s2001 (학습됨); A2r_s2001, A0_s2002 (=A0′) (스크립트만, 미실행); A3, A3c12 (보류, 스크립트 없음) |
-| 날짜(시각) | 설계 v1 · v2 10-27 17:15–17:17; 구현 · CPU 검증 10-27 17:20–17:50; 큐 시작 10-27 17:30:19 (pid 1407380); d4 종료 10-27 22:26:42–22:28:49; A0 학습 10-27 22:29:45 → 10-28 09:46:38; d2 기준선 평가 10-28 09:46–11:25; A0 평가 11:25–13:20; A1 학습 10-28 13:20:00 → 10-29 00:34:54; A1 평가 00:35–02:28; A2 학습 10-29 02:28:37 → 13:58:31; 일시정지 지시 10-29 11:25:47; QUEUE_STOPPED 10-29 13:58:41 |
-| 목적 | 최종 목표 (사용자): "기존 위치 성공률이 아니라 **새 큐브 위치에서 처음부터 정확한 접근 행동**". 질문: d2 Expert 의 roll 조건부 부족 · 초기 접근 오차가 학습 표본 비율 · 희소성 때문인가? 같은 데이터 · step · LR 에서 표본 비율만 바꿔 검증. d4 개선 실험 아님 |
+| 실험 ID/이름 | a10: m08(옛 A0_s2001), m09(옛 A1_s2001), m10(옛 A2_s2001) (학습됨); A2r_s2001, A0_s2002 (=A0′) (스크립트만, 미실행); A3, A3c12 (보류, 스크립트 없음) |
+| 날짜(시각) | 설계 v1 · v2 10-27 17:15–17:17; 구현 · CPU 검증 10-27 17:20–17:50; 큐 시작 10-27 17:30:19 (pid 1407380); d16 종료 10-27 22:26:42–22:28:49; A0 학습 10-27 22:29:45 → 10-28 09:46:38; d15 기준선 평가 10-28 09:46–11:25; A0 평가 11:25–13:20; A1 학습 10-28 13:20:00 → 10-29 00:34:54; A1 평가 00:35–02:28; A2 학습 10-29 02:28:37 → 13:58:31; 일시정지 지시 10-29 11:25:47; QUEUE_STOPPED 10-29 13:58:41 |
+| 목적 | 최종 목표 (사용자): "기존 위치 성공률이 아니라 **새 큐브 위치에서 처음부터 정확한 접근 행동**". 질문: d15 Expert 의 roll 조건부 부족 · 초기 접근 오차가 학습 표본 비율 · 희소성 때문인가? 같은 데이터 · step · LR 에서 표본 비율만 바꿔 검증. d16 개선 실험 아님 |
 | 당시 문제/가설 | (C) 희소 roll × tan 칸 / 접근 · 정렬 구간 비중 / K 몰림 (K 판 50%) 이 원인일 수 있다. A2 는 Random 비중 + 희소 칸 두 요인이 섞여 A2r 로 분리 |
-| 데이터셋 | d2 dataset 그대로 (256편, 123,342 프레임). 가중은 별도 launcher (`train_weighted.py`) 의 정수 가중 sampler. LeRobot · 데이터셋 수정 없음. 칸 = `vision_probe/labels_v2.csv` roll 15° × tan 0.5 cm (정렬 구간 26,880 프레임 중 23,069 = 86% 에 칸) |
-| 모델/체크포인트 | 시작 = d2 `checkpoints/020000/pretrained_model` (가중치 + 정규화 통계). 출력 `sampling_ablation/runs/<실험>_s<seed>/checkpoints/{002000,004000}` |
-| 학습 설정 | 새 fine-tune (optimizer · scheduler 새로, resume 금지). LR peak 1e-5 (lerobot 식상 최대 9.954e-6, 정확히 1e-5 에 닿지 않음), warmup 200, cosine 4000 step 에 2.5e-6 까지. bs 32 × 4000 step = 128,000 표본 (≈ d2 1.04 epoch). LR 적분 0.024 = d2 20k 의 9%. AdamW β (0.9, 0.95), wd 0.01, grad clip 1.0. expert-only, vision 동결, bf16, gradient checkpointing, chunk 50, num_workers 4, image_transforms 끔. seed 2001 (A0′ = 2002). 저장 2000 · 4000, **판정은 4000 고정** |
+| 데이터셋 | d15 dataset 그대로 (256편, 123,342 프레임). 가중은 별도 launcher (`train_weighted.py`) 의 정수 가중 sampler. LeRobot · 데이터셋 수정 없음. 칸 = `vision_probe/labels_v2.csv` roll 15° × tan 0.5 cm (정렬 구간 26,880 프레임 중 23,069 = 86% 에 칸) |
+| 모델/체크포인트 | 시작 = m06 `checkpoints/020000/pretrained_model` (가중치 + 정규화 통계). 출력 `sampling_ablation/runs/<실험>_s<seed>/checkpoints/{002000,004000}` |
+| 학습 설정 | 새 fine-tune (optimizer · scheduler 새로, resume 금지). LR peak 1e-5 (lerobot 식상 최대 9.954e-6, 정확히 1e-5 에 닿지 않음), warmup 200, cosine 4000 step 에 2.5e-6 까지. bs 32 × 4000 step = 128,000 표본 (≈ d15 1.04 epoch). LR 적분 0.024 = m06 20k 의 9%. AdamW β (0.9, 0.95), wd 0.01, grad clip 1.0. expert-only, vision 동결, bf16, gradient checkpointing, chunk 50, num_workers 4, image_transforms 끔. seed 2001 (A0′ = 2002). 저장 2000 · 4000, **판정은 4000 고정** |
 | 평가 환경 | 오프라인 GPU 평가 (`eval_run.py`: o3 · o1 · g1 · g2) + `report.py`. **로봇 평가 없음, H 없음** |
-| 근거 파일 | `/home/user/so101_runs/main_k8/d2/sampling_ablation/실험설계.md` (v2), `.../실험설계_v1.md`, `.../실험설계_본문.md`, `.../s2_tables.md`, `.../s1_design_numbers.json`, `.../실행기록.md`, `.../eval/결과표.md`, `.../eval/report.json`, `.../eval/<run>_<step>/eval_log.json`, `.../runs/*.time`, `.../runs/*.log`, `.../runs/queue.log`, `.../runs/QUEUE_STOPPED`, `.../runs/PAUSE_NOTE_pan_diag.txt`, `.../checks/check_cpu.json`, `.../weights/`, `.../H/H_준비.md`, `.../ops/d4_stop.log`, `/home/user/so101_runs/main_k8/d4/train/32_20000/STOP_NOTE_sampling_ablation.txt`, `/home/user/so101_runs/main_k8/d2/pan_inference_diagnostic/01_training_pause_status.md` |
+| 근거 파일 | `/home/user/so101_runs/projects/03_k8_relayout/a10_k8_sampling_ablation/실험설계.md` (v2), `.../실험설계_v1.md`, `.../실험설계_본문.md`, `.../s2_tables.md`, `.../s1_design_numbers.json`, `.../실행기록.md`, `.../eval/결과표.md`, `.../eval/report.json`, `.../eval/<run>_<step>/eval_log.json`, `.../runs/*.time`, `.../runs/*.log`, `.../runs/queue.log`, `.../runs/QUEUE_STOPPED`, `.../runs/PAUSE_NOTE_pan_diag.txt`, `.../checks/check_cpu.json`, `.../weights/`, `.../H/H_준비.md`, `.../ops/d4_stop.log`, `/home/user/so101_runs/projects/03_k8_relayout/d16_k8_t1t3r/train/m07_k8_t1t3r_exp_10k/STOP_NOTE_sampling_ablation.txt`, `/home/user/so101_runs/projects/03_k8_relayout/a11_k8_pan_inference/01_training_pause_status.md` |
 
 ### 2.1 실험 정의 · 표본 비율 (설계 v2 표 1) [D, 수치는 A]
 구간: 정지 [0, 움직임 시작) · 접근 [움직임 시작, 닫힘 − 3 s) · 정렬 [닫힘 − 3 s, 닫힘 + 0.5 s) · 닫힘 뒤. 움직임 시작 = 관절 0–4 중 하나가 첫 값에서 3° 넘게 벗어난 첫 프레임. 닫힘 = `grasp_train.csv` grasp_f.
@@ -199,34 +199,34 @@ K / R 위치별 (중앙값):
 | 유효 판 수 | 248 | 246 | 218 | 224 | 210 | 222 |
 | 4k step 노출 (중앙/99%/최대) | 1.04/1.04/1.04 | 1.48/1.48/1.48 | 1.26/4.4/10.05 | 0.69/1.39/1.39 | 0.86/6.02/13.76 | 0.92/3.68/3.68 |
 | 희소 칸 프레임 평균 노출 | 1.04 | 1.48 | 8.72 | 1.2 | 11.94 | 3.68 |
-| d2 5.19 epoch 포함 누적 최대 노출 | 6.23 | 6.67 | 15.24 | 6.58 | 18.95 | 8.87 |
+| d15 5.19 epoch 포함 누적 최대 노출 | 6.23 | 6.67 | 15.24 | 6.58 | 18.95 | 8.87 |
 
 - 실제 가중 파일 (`make_weights.py`): 가중 합 A0 123,342 · A1 259,534 · A2 203,776 · A2r 184,460; 최대 가중 1 · 3 · 16 · 2. (주: A2 최대 16 = Random ×2 × 칸 ×8.)
 - roll × tan 칸 (닫힘 3 s 안, 표 2): 72칸 중 없음 25, 희소 (1–4판) 13, 얇음 (5–14) 11, 보통 (≥15) 23. 얇음+희소 칸 프레임 2,511 (71판), 균일 표집 몫 2.0%. 없음 칸은 (roll 음수, tan ≤ −1) 와 (roll 양수, tan ≥ +1) 쪽에 몰림 (프레임 roll~tan r = −0.47).
 - [평가 롤아웃] 303 프레임 칸 분포: 보통 146, 얇음 3, 희소 52, 없음 17, 표 밖 85 → **없음 + 표 밖 102 (34%) 는 재표집으로 만들 수 없음** (새 시연 필요, 설계 범위 밖).
 
 ### 2.2 held-out 상태 (설계 3절) [A/D]
-- "d2 020000 이 256판을 모두 학습했다. 네 실험 모두 이 가중치에서 시작하므로 현재 사람 시연 데이터 중 정책 기준 held-out 은 없다." d4 ⊂ d2. 이전 redbox 384판은 카메라 · 위치가 달라 쓸 수 없음.
+- "m06 020000 이 256판을 모두 학습했다. 네 실험 모두 이 가중치에서 시작하므로 현재 사람 시연 데이터 중 정책 기준 held-out 은 없다." d16 ⊂ d15. 이전 redbox 384판은 카메라 · 위치가 달라 쓸 수 없음.
 - 미학습 위치 후보 (표 4): 0.5 cm 격자 2,806점 중 최근접 학습 큐브까지 중앙값 1.12, 90% 1.87, 99% 2.4, **최대 2.85 cm** (≥ 3 cm 0%, ≥ 2 cm 6.2%). 2 cm ≈ front 224 px 에서 약 7 px (패치 14 px 의 절반).
 - U1–U8 (최근접 학습 큐브 2.0–2.8 cm): U1 (−24.1, 32.0) 2.8 cm / K7 5.7; U2 (−26.1, −13.0) 2.3 / K8 9.5; U3 (−10.6, 9.5) 2.1 / K2 2.9; U4 (−11.1, −7.0) 2.0 / K3 4.4; U5 (−8.6, 30.0) 2.1 / K1 3.5; U6 (−22.6, −1.5) 2.3 / K8 3.5; U7 (−14.6, 20.0) 2.3 / K4 6.9; U8 (−5.6, 21.0) 2.1 / K1 6.2.
-- **H (평가 전용 사람 시연, 진짜 held-out) — 녹화 안 됨.** config `~/so101_boxpick/config/redbox8_heldout_h.yaml` (10-27 17:28 생성, 모든 U `confirmed: false`), 미리보기 계획 `H/plan_preview/`, 명령 시트 `H/H_준비.md` 만 있음. `~/so101_runs/main_k8/heldout_h` 폴더 **없음** (11-02 확인). O1-H · O2-H 는 '보류'.
+- **H (평가 전용 사람 시연, 진짜 held-out) — 녹화 안 됨.** config `~/code/so101_boxpick/config/redbox8_heldout_h.yaml` (10-27 17:28 생성, 모든 U `confirmed: false`), 미리보기 계획 `H/plan_preview/`, 명령 시트 `H/H_준비.md` 만 있음. `~/so101_runs/main_k8/heldout_h` 폴더 **없음** (11-02 확인). O1-H · O2-H 는 '보류'.
 
 ### 2.3 CPU 검증 (check_cpu.py → ALL PASS, 10-27 17:46 재실행도 통과) [A]
-- T1 A0 순서 = 원래 sampler (seed 2001·2002 × epoch 0·1, 123,342개 모두 같음). T2 128,000 draw 의 구간 · K/R · 칸 몫 vs 설계 최대 차 0.03 (A0) · 0.15 (A1) · 0.14 (A2) · 0.12 (A2r) %p. T3 action chunk 50×6 = parquet f..f+49 (차 0.0), padding 위치 일치. T4 정규화 통계 d2 와 180 텐서 차 0. T5 출력 경로 가드. T6 H 격리 (가중 · launcher 에 H 경로 없음). T7 LR: step 0 5.0e-8, 100 5.0e-6, 199 9.95e-6, 200 9.954e-6 (최대), 2000 6.25e-6, 3999 2.50e-6. T8 d2 sha256 25개 그대로.
+- T1 A0 순서 = 원래 sampler (seed 2001·2002 × epoch 0·1, 123,342개 모두 같음). T2 128,000 draw 의 구간 · K/R · 칸 몫 vs 설계 최대 차 0.03 (A0) · 0.15 (A1) · 0.14 (A2) · 0.12 (A2r) %p. T3 action chunk 50×6 = parquet f..f+49 (차 0.0), padding 위치 일치. T4 정규화 통계 d15 와 180 텐서 차 0. T5 출력 경로 가드. T6 H 격리 (가중 · launcher 에 H 경로 없음). T7 LR: step 0 5.0e-8, 100 5.0e-6, 199 9.95e-6, 200 9.954e-6 (최대), 2000 6.25e-6, 3999 2.50e-6. T8 d15 sha256 25개 그대로.
 
 ### 2.4 학습 실행 기록 (실제로 학습된 run) [A]
 | run | 시작 | 끝 | rc | 소요 | 속도 | 체크포인트 | 마지막 loss (큐 점검) | 가중 목록 길이 |
 |---|---|---|---|---|---|---|---|---|
-| A0_s2001 | 10-27 22:29:45 | 10-28 09:46:38 | 0 | 11 h 17 m | 10.07–10.1 s/step | 002000, 004000 (last→004000) | 0.019 | 123,342 |
-| A1_s2001 | 10-28 13:20:00 | 10-29 00:34:54 | 0 | 11 h 15 m | ≈10.1 s/step | 002000, 004000 | 0.019 | 259,534 |
-| A2_s2001 | 10-29 02:28:37 | 10-29 13:58:31 | 0 | 11 h 30 m | 10.9–11.2 s/step (pan_diag 동시) | 002000, 004000 | 0.019 | 203,776 |
+| m08 | 10-27 22:29:45 | 10-28 09:46:38 | 0 | 11 h 17 m | 10.07–10.1 s/step | 002000, 004000 (last→004000) | 0.019 | 123,342 |
+| m09 | 10-28 13:20:00 | 10-29 00:34:54 | 0 | 11 h 15 m | ≈10.1 s/step | 002000, 004000 | 0.019 | 259,534 |
+| m10 | 10-29 02:28:37 | 10-29 13:58:31 | 0 | 11 h 30 m | 10.9–11.2 s/step (pan_diag 동시) | 002000, 004000 | 0.019 | 203,776 |
 | A2r_s2001 | — | — | — | 미실행 | | | | |
 | A0_s2002 (A0′) | — | — | — | 미실행 | | | | |
 
 - 로그 loss 궤적 (200 step 간격 표본): 세 run 모두 0.019–0.022 사이에서 평탄 (step 50 loss 0.020–0.021 → step 4K 0.019–0.020). LR 로그: step 50 1.3e-6, 250 9.9e-6, 1K 8.8e-6, 2K 7.3e-6→5.0e-6, 3K 4.5e-6→2.9e-6, 4K 2.5e-6. 학습 loss 로는 run 간 차이 구분 안 됨.
-- 각 run 뒤 d2 sha256 변화 없음.
-- d4 정지: 10-27 22:25 010000 저장 확인 → 22:26:42 SIGINT (step 10,003) → 120 s 무응답 → 22:28:42 SIGTERM → 22:28:48/49 종료 rc 143, SIGKILL 안 씀. 잃은 step 15 (≈2.6 분). 010000: model.safetensors 9,354,050,784 B, optimizer 2,195,136,504 B, scheduler lr 1.375e-5. 이유 (STOP_NOTE): "사용자 10-27 우선순위 변경 (d2 sampling_ablation A0–A2r 먼저)". d4 launcher time: start 10-26 14:20:39, end 10-27 22:28:48.
-- 일시정지 (10-29 11:25:47, 다른 세션 · 사용자 지시 pan_inference_diagnostic): `run_A2r_s2001.sh` · `eval_hook.sh` 실행 권한 제거 (프로세스 kill 없음). A2 는 004000 까지 정상 종료하도록 둠 → eval_hook 건너뜀 → 13:58:41 QUEUE_STOPPED ('runs/run_A2r_s2001.sh 없음'). 11-02 현재 `eval/` 에 A2 결과 없음, `runs/eval_hook_A2_s2001.log` 없음.
+- 각 run 뒤 d15 sha256 변화 없음.
+- d16 정지: 10-27 22:25 010000 저장 확인 → 22:26:42 SIGINT (step 10,003) → 120 s 무응답 → 22:28:42 SIGTERM → 22:28:48/49 종료 rc 143, SIGKILL 안 씀. 잃은 step 15 (≈2.6 분). 010000: model.safetensors 9,354,050,784 B, optimizer 2,195,136,504 B, scheduler lr 1.375e-5. 이유 (STOP_NOTE): "사용자 10-27 우선순위 변경 (d15 a10 A0–A2r 먼저)". d16 launcher time: start 10-26 14:20:39, end 10-27 22:28:48.
+- 일시정지 (10-29 11:25:47, 다른 세션 · 사용자 지시 a11(옛 pan_inference_diagnostic)): `run_A2r_s2001.sh` · `eval_hook.sh` 실행 권한 제거 (프로세스 kill 없음). A2 는 004000 까지 정상 종료하도록 둠 → eval_hook 건너뜀 → 13:58:41 QUEUE_STOPPED ('runs/run_A2r_s2001.sh 없음'). 11-02 현재 `eval/` 에 A2 결과 없음, `runs/eval_hook_A2_s2001.log` 없음.
 
 ### 2.5 평가 방법 (오프라인) [A 정의]
 - **O1 (초기 접근, 주 지표 — 오프라인 대리값)**:
@@ -240,7 +240,7 @@ K / R 위치별 (중앙값):
 - 평가 시간 (eval_log): o3 ≈ 565–584 s, o1 ≈ 228 s, g1 ≈ 3,312–3,373 s, g2 ≈ 1,542–1,595 s.
 
 ### 2.6 정량 결과 — 실험별 값 (eval/결과표.md · report.json, 4000 step) [A, 오프라인]
-| 지표 | d2 020000 | A0_s2001 | A1_s2001 | A2_s2001 |
+| 지표 | m06 020000 | m08 | m09 | m10 |
 |---|---|---|---|---|
 | O1 pre_err 닫힘 1 s 전 pan |오차| 중앙 (R 판, °) [in-sample] | 0.860 | 1.044 | 1.178 | — |
 | O1 pre_err (K 판, °) | 1.091 | 1.198 | 1.260 | — |
@@ -262,14 +262,14 @@ K / R 위치별 (중앙값):
 | O3 loss 희소 / 얇음 / 보통 | 0.02374 / 0.02033 / 0.02172 | 0.02333 / 0.01987 / 0.02131 | 0.02344 / 0.01961 / 0.02055 | — |
 | O3 loss 정렬_칸없음 / 접근 / 닫힘 뒤 / 정지 | 0.02773 / 0.01799 / 0.02176 / 0.01324 | 0.02743 / 0.01721 / 0.02144 / 0.01308 | 0.02686 / 0.01743 / 0.02171 / 0.01372 | — |
 
-(k± 부호: sign(사람 pan − 시작 pan 중앙값). pan + = 로봇 오른쪽 (data_coverage_audit 05). 즉 d2 는 시작 관측 첫 chunk 에서 오른쪽 목표의 64%, 왼쪽 목표의 84% 만 pan 을 돌림 — chunk 끝 1.67 s 시점 기준이며 사람 t90 0.8 s 라 사람은 대부분 이 안에 도달. 해석은 C.)
+(k± 부호: sign(사람 pan − 시작 pan 중앙값). pan + = 로봇 오른쪽 (a12 05). 즉 d15 는 시작 관측 첫 chunk 에서 오른쪽 목표의 64%, 왼쪽 목표의 84% 만 pan 을 돌림 — chunk 끝 1.67 s 시점 기준이며 사람 t90 0.8 s 라 사람은 대부분 이 안에 도달. 해석은 C.)
 
 ### 2.7 정량 결과 — 비교 (bootstrap 95% CI) [A, 오프라인]
 | 비교 | O1 새 위치 |오차| 차 [CI] (n 30) | O1 R 판 pre 차 [CI] | O1 aK 차 [CI] | O2 w_rot 차 [CI] | O2 G_tt 1.0 차 [CI] | O2 G_rr 1.0 차 [CI] | O3 희소/보통 loss 변화 | 판정 |
 |---|---|---|---|---|---|---|---|---|---|
 | **A1 − A0** (표본 효과) | −0.256 [−0.648, +0.133] | +0.134 [−0.078, +0.242] | **−0.033 [−0.050, −0.016]** | −0.029 [−0.116, +0.060] | −0.016 [−0.049, +0.026] | **−0.097 [−0.175, −0.017]** | +0.5% / −3.5% | O1 없음 · O2 없음 → 칸 '없음'; G_rr 규칙 (< −0.05) → '악화' 표시; 외움 의심 False; δ 없음 |
-| A0 − d2 (추가 4k step 효과) | **+0.253 [+0.007, +0.532]** | +0.183 [−0.097, +0.362] | +0.007 [−0.004, +0.020] | −0.027 [−0.110, +0.024] | +0.008 [−0.026, +0.046] | −0.058 [−0.081, +0.060] | −1.7% / −1.9% | 없음 · 악화 · δ 없음 |
-| A1 − d2 | −0.004 [−0.370, +0.389] | **+0.317 [+0.034, +0.458]** | **−0.026 [−0.038, −0.013]** | **−0.056 [−0.132, −0.005]** | −0.008 [−0.044, +0.034] | **−0.155 [−0.204, −0.029]** | −1.3% / −5.4% | 없음 · 악화 · δ 없음 |
+| A0 − d15 (추가 4k step 효과) | **+0.253 [+0.007, +0.532]** | +0.183 [−0.097, +0.362] | +0.007 [−0.004, +0.020] | −0.027 [−0.110, +0.024] | +0.008 [−0.026, +0.046] | −0.058 [−0.081, +0.060] | −1.7% / −1.9% | 없음 · 악화 · δ 없음 |
+| A1 − d15 | −0.004 [−0.370, +0.389] | **+0.317 [+0.034, +0.458]** | **−0.026 [−0.038, −0.013]** | **−0.056 [−0.132, −0.005]** | −0.008 [−0.044, +0.034] | **−0.155 [−0.204, −0.029]** | −1.3% / −5.4% | 없음 · 악화 · δ 없음 |
 
 - 2000 step (안정성 점검용, 판정 안 씀): O1 새 위치 A0 4.357 (2000) / 3.747 (4000), A1 2.891 / 3.491; O1 pre R A0 0.911 / 1.044, A1 0.872 / 1.178; O3 보통 A0 0.02157 / 0.02131, A1 0.02160 / 0.02055.
 - report.json judge (A1−A0): O1_offline False, O2 False, cell '없음', worsening True, memorization_flag False, delta_available False, 메모 "O1 은 합성 격자 (새 위치 ≥ 2 cm) 대리값 — O1-H (held-out) · 로봇 평가는 보류". memorization_ratio_rare_over_common −0.128.
@@ -277,34 +277,34 @@ K / R 위치별 (중앙값):
 ### 2.8 판정 기준 (결과 전에 고정, v2 8절) [D]
 - 효과 = X − A0. O1 개선 = O1-H pan RMS ≥ max(1.5°, 2δ) 감소 + CI < 0, O1-H 집게 끝 접선 중앙값 ≥ max(0.5 cm, 2δ) 감소, O1-G U 점 aK 증가 없음, 로봇 O1-R (U 8 layout 짝 Wilcoxon 한쪽 p < 0.05, ≥ 0.5 cm). O2 개선 = w_rot ≥ max(0.2, 2δ) 상승 + CI > 0, S1 비 ≥ max(0.15, 2δ) 또는 G_tt 1.0 ≥ max(0.05, 2δ), 로봇 O2-R (|wrist tan 오차| ≥ 0.3 cm 감소). 악화 조건: G_rr 감소 > 0.05, 보통 칸 loss 증가 > 5%, KT·RT 첫 파지 A0 보다 3판 이상 적음.
 - 실제 report.py 의 O1 오프라인 판정은 H 대신 합성 격자 새 위치 |오차| 차 (≤ −1.5° 이고 CI 상한 < 0) + aK 증가 없음으로 대체.
-- 로봇 평가 계획 (6절, 미실행): T1 정책당 16회 = KT 4 (K1·K3·K6·K8) + RT 4 + UF 4 (U3·0, U4·L30, U6·L30, U8·0) + UN 4 (U2·45, U1·45, U6·0, U7·0), RTC h20 EXP steps5 queue30, filter ON (근거: d2 평가_명령.md "팔 필터 켬 (2026-10-26 사용자)", redbox eval_ab 10-19 filter A 14/20 vs B 15/20 차이 없음).
+- 로봇 평가 계획 (6절, 미실행): T1 정책당 16회 = KT 4 (K1·K3·K6·K8) + RT 4 + UF 4 (U3·0, U4·L30, U6·L30, U8·0) + UN 4 (U2·45, U1·45, U6·0, U7·0), RTC h20 EXP steps5 queue30, filter ON (근거: d15 평가_명령.md "팔 필터 켬 (2026-10-26 사용자)", redbox eval_ab 10-19 filter A 14/20 vs B 15/20 차이 없음).
 
 ### 2.9 결과 해석 (문서에 적힌 대로) · 한계
 - 결과표는 '사실 · 측정값만'. 해석 문장 없음. 실행기록 A1−A0: "판정 칸 '없음', G_rr 규칙 → '악화' 표시".
 - 설계 8.4절 해석 규칙상 "모두 없음 (δ 안) → 기존 데이터 재표집으로는 바뀌지 않음 → 새 위치 · 없음 칸을 채우는 새 시연, 또는 Expert 용량 · 학습 방식". 단 A2/A2r/A0′ 가 없어 이 규칙의 최종 적용은 **불가** (A1 만 판정).
-- 한계 (문서): held-out 아님 (O1 학습 판 지표 · O2 G1 · O3 은 모든 정책이 학습한 d2 256판 기준), 새 위치는 front 합성 영상, d2 대비 차이에 추가 4k step 효과 섞임, δ 없음 (A0′ 미실행), 로봇 평가 없음.
-- 추가 한계 (data_coverage_audit 06, C): A2 의 칸은 기준점 편향 라벨 L (roll 과 r = −0.82) 로 정해짐 → 편향 크기 ±0.55 cm 가 칸 폭 0.5 cm 와 비슷해 '희소 칸' 분류가 바뀔 수 있음 (재분류 영향 계산 안 함).
+- 한계 (문서): held-out 아님 (O1 학습 판 지표 · O2 G1 · O3 은 모든 정책이 학습한 d15 256판 기준), 새 위치는 front 합성 영상, d15 대비 차이에 추가 4k step 효과 섞임, δ 없음 (A0′ 미실행), 로봇 평가 없음.
+- 추가 한계 (a12 06, C): A2 의 칸은 기준점 편향 라벨 L (roll 과 r = −0.82) 로 정해짐 → 편향 크기 ±0.55 cm 가 칸 폭 0.5 cm 와 비슷해 '희소 칸' 분류가 바뀔 수 있음 (재분류 영향 계산 안 함).
 
 ### 2.10 다음 실험으로 이어진 이유
-- 10-29 사용자 작업지시로 pan_inference_diagnostic 이 우선 → 큐 일시정지 (A2 평가 · A2r · A0′ 미실행). 재개 절차는 `pan_inference_diagnostic/01_training_pause_status.md` 4절 (`chmod +x`, `./eval_hook.sh A2_s2001`, 남은 두 run 은 새 큐 사본으로).
-- data_coverage_audit 08 은 "수집 전에 sampling_ablation A2/A2r 결과를 먼저 본다" 고 적음 (A2/A2r 결과는 아직 없음).
+- 10-29 사용자 작업지시로 a11 이 우선 → 큐 일시정지 (A2 평가 · A2r · A0′ 미실행). 재개 절차는 `pan_inference_diagnostic/01_training_pause_status.md` 4절 (`chmod +x`, `./eval_hook.sh m10`, 남은 두 run 은 새 큐 사본으로).
+- a12 08 은 "수집 전에 a10 A2/A2r 결과를 먼저 본다" 고 적음 (A2/A2r 결과는 아직 없음).
 
 ---
 
-## 실험 3. d2 데이터 커버리지 감사 (data_coverage_audit) — 01–10, analysis_handoff
+## 실험 3. d15 데이터 커버리지 감사 (a12) — 01–10, analysis_handoff
 
 ### 3.0 공통 정보
 | 필드 | 내용 |
 |---|---|
-| 실험 ID/이름 | data_coverage_audit (a00 TCP 모델, a01 inventory, a02 servo timeline, a03 initial state, a04 cube coverage, a05 action timeline Q1–Q5, a06 roll × error, a07 policy vs demo, a09 reference compare, 08 P0–P4 제안) |
-| 날짜(시각) | 2026-10-29 (문서 mtime 10:55). A2_s2001 학습 중에 `nice -n 19` CPU 로 실행 |
-| 목적 | d2 학습 데이터가 새 위치 첫 접근 · 보정에 필요한 상태를 담고 있는지 감사, 추가 시연 설계 근거 마련 |
+| 실험 ID/이름 | a12 (a00 TCP 모델, a01 inventory, a02 servo timeline, a03 initial state, a04 cube coverage, a05 action timeline Q1–Q5, a06 roll × error, a07 policy vs demo, a09 reference compare, 08 P0–P4 제안) |
+| 날짜(시각) | 2026-10-29 (문서 mtime 10:55). m10 학습 중에 `nice -n 19` CPU 로 실행 |
+| 목적 | d15 학습 데이터가 새 위치 첫 접근 · 보정에 필요한 상태를 담고 있는지 감사, 추가 시연 설계 근거 마련 |
 | 당시 문제/가설 | 새 위치 첫 접근 실패 원인 후보: 초기 자세 고정, 위치 공백, roll × 오차 조합 희소, 보정 시연 부재, 정책 pan 회전 지연 |
-| 데이터셋 | d2 256편 (123,342 프레임), 세션 QA (`redbox_*/qa/positions.csv`, `layout.csv`, `qa_report.md`), record_ui sidecar 로그, `vision_probe/labels_v2.csv`, d2 실물 평가 2 실행 5판 (`d2/eval/rollouts/20261026_135128_20k_t1_try3`, `20261026_140246_20k_t1_try3_filt`), 외부 aswinkumar99 SO-101 공개 데이터 (관절만) |
-| 모델/체크포인트 | 정책 실물 기록: d2 020000 (RTC h20 · steps 5, 한 실행은 arm_filter) |
+| 데이터셋 | d15 256편 (123,342 프레임), 세션 QA (`redbox_*/qa/positions.csv`, `layout.csv`, `qa_report.md`), record_ui sidecar 로그, `vision_probe/labels_v2.csv`, d15 실물 평가 2 실행 5판 (`d2/eval/rollouts/20261026_135128_20k_t1_try3`, `20261026_140246_20k_t1_try3_filt`), 외부 aswinkumar99 SO-101 공개 데이터 (관절만) |
+| 모델/체크포인트 | 정책 실물 기록: m06 020000 (RTC h20 · steps 5, 한 실행은 arm_filter) |
 | 학습 설정 | 없음 (CPU 분석만) |
 | 평가 환경 | CPU, 로봇 · GPU 안 씀 |
-| 근거 파일 | `/home/user/so101_runs/main_k8/d2/data_coverage_audit/01_dataset_inventory.md` … `10_reference_so101_compare.md`, `.../02_servo_timeline_readme.md`, `.../analysis_handoff.md`, `.../tables/*.csv|json|parquet` (예 `a00_tcp_model.json`, `a03_pan_first_move.csv`, `a05_correction_windows.csv`, `a06_cells_detail.csv`, `a07_policy_episodes.csv`, `a07_policy_trace.csv`), `.../figs/`, `.../scripts/` |
+| 근거 파일 | `/home/user/so101_runs/projects/03_k8_relayout/a12_k8_coverage_audit/01_dataset_inventory.md` … `10_reference_so101_compare.md`, `.../02_servo_timeline_readme.md`, `.../analysis_handoff.md`, `.../tables/*.csv|json|parquet` (예 `a00_tcp_model.json`, `a03_pan_first_move.csv`, `a05_correction_windows.csv`, `a06_cells_detail.csv`, `a07_policy_episodes.csv`, `a07_policy_trace.csv`), `.../figs/`, `.../scripts/` |
 
 ### 3.1 데이터 정의 (01, 02) [A]
 - action = 리더 절대 관절 위치 = 같은 tick 팔로워 Goal_Position (max_relative_target None → 자르기 없음). state = 팔로워 Present_Position (프레임 처음). PID 16/0/32.
@@ -324,7 +324,7 @@ K / R 위치별 (중앙값):
 | M2b polar, lat 0 | −0.02 | 0.59 | 0.37 | 0.94 | 0.78 | −0.62 | 0.06 |
 | **M2_dA_cv (채택)** | 0.01 | **0.59** | 0.34 | 0.94 | 0.79 | −0.22 | 0.08 |
 - 원인 (C, 문서): URDF pan 축이 base_link 원점에서 3.88 cm 떨어져 있어 기존 fk_fit 가 bearing 비례 접선 오차 생성. 반지름 편향 dA 4.20 cm. URDF 옆 오프셋 부호 반전 (M2) 이 roll 상관 제거 — 물리 확인 안 됨.
-- **함의 (C)**: 이전 diag_grasp_bias 등의 cm 단위 접선 오차 (fk_fit 기반) 에는 bearing 비례 편향 (SD 2.1 cm) 이 섞였을 수 있음. 측정 바닥 = 접선 SD 0.59 cm. 큐브 위치 추정 오차 (Known 잰 − 계획) 중앙값 0.50, 90% 0.99 cm.
+- **함의 (C)**: 이전 a05(옛 diag_grasp_bias) 등의 cm 단위 접선 오차 (fk_fit 기반) 에는 bearing 비례 편향 (SD 2.1 cm) 이 섞였을 수 있음. 측정 바닥 = 접선 SD 0.59 cm. 큐브 위치 추정 오차 (Known 잰 − 계획) 중앙값 0.50, 90% 0.99 cm.
 
 ### 3.3 초기 자세 · 첫 pan 움직임 (03) [A]
 - 시작 SD: pan 2.51°, lift 0.11°, elbow 1.45°, wrist_flex 6.13° (T1 70.9° vs T3 61.1°, p 1.1e-15), roll 2.62°; 첫 파지 pan SD 49.0° (범위 208.9°). 초기 TCP x −13.9 ± 1.23, y 12.2 ± 0.71 cm.
@@ -334,11 +334,11 @@ K / R 위치별 (중앙값):
 
 ### 3.4 큐브 위치 · 각도 커버리지 (04) [A]
 - range 12.6–31.1 cm, bearing −97.6…+96.8°. K 2 cm 안 129/256 (50%); Random 128 의 K 거리 중앙값 4.92 cm, 2 cm 안 2편.
-- hull 안 (hard zone '로봇 앞' 1,544점 제외 3,449점) 최근접 학습 큐브 최대 **3.44 cm**, 95% 2.20 cm, > 2 cm 9.0%; 반경 3 cm 안 판 수 중앙값 4, ≤ 2편 15.9%. (sampling_ablation 의 2.85 cm 와 경계 처리 차이.)
+- hull 안 (hard zone '로봇 앞' 1,544점 제외 3,449점) 최근접 학습 큐브 최대 **3.44 cm**, 95% 2.20 cm, > 2 cm 9.0%; 반경 3 cm 안 판 수 중앙값 4, ≤ 2편 15.9%. (a10 의 2.85 cm 와 경계 처리 차이.)
 - 위치 × 필요 손목 회전 3묶음: 반경 3 cm 안 세 묶음 모두 있는 면적 52.5%, 가장 적은 묶음 ≤ 1편 면적 73.5%.
 - 구역별 첫 파지 pan 잔차 SD 1.12–2.85°; 로봇쪽 좌·우 2.85 / 2.61°, 접근 9.6–10.0 s. K 2 cm 안 2.23° vs 밖 2.41°.
 - 각도: 측정 228/256, |측정 − 계획| 중앙값 4.0°, 90% 11.0°.
-- d2 실물 평가 5판 위치: 4판은 최근접 학습 큐브 0.06–0.74 cm (새 위치라 부르기 어려움), 1판 (filt ep1, (−9.2, 3.7)) 만 K3 에서 7.25 cm, 최근접 학습 큐브 1.57 cm.
+- d15 실물 평가 5판 위치: 4판은 최근접 학습 큐브 0.06–0.74 cm (새 위치라 부르기 어려움), 1판 (filt ep1, (−9.2, 3.7)) 만 K3 에서 7.25 cm, 최근접 학습 큐브 1.57 cm.
 
 ### 3.5 시간별 접근 행동 Q1–Q5 (05) [A]
 - 이벤트 중앙값 (판 시작 기준 s): onset 1.17, pan_reach2 2.43, pan_settle2 5.42 (파지 4.13 s 전), reach2 4.12, close_start 7.45, grasp 9.65, lift 10.37.
@@ -379,23 +379,23 @@ K / R 위치별 (중앙값):
 - 사람 256편 기준: pan_err@close SD 2.31°, |.| p95 4.80°; |e_t@close| p95 1.25 cm; sub1 |err| 중앙 2.15°, p95 17.04°; 접근 중앙 8.30 s, 최대 16.33 s; pan t50 중앙 0.40 s (p95 0.81); **pan t90 중앙 0.80 s, p95 2.61, 최대 4.33 s**.
 - 사람 분포 이탈 (99% 기준 1.14): try3 ep0 onset 3.63 s 뒤 (진행률 19%, pan 오차 11.52°; 같은 진행률 사람 |pan 오차| 95% = 6.8°), filt ep1 8.23 s 뒤 (진행률 30%, pan 오차 −13.62°), try3 ep1 11.07 s (닫힘 1.33 s 전 pan 오차 7.58°), filt ep2 0 s (시작 TCP 높이 −1.0 cm vs 사람 0.3 ± 0.4), filt ep0 이탈 없음. 프레임 이탈 비율 18%, 11%, 0%, 65%, 52%.
 - 평가 wrist 라벨 프레임 303: |tan| 중앙 0.72 cm, 90% 5.08 cm, 사람 범위 (1.46 cm) 밖 42%; 이웃 0 비율 50% (roll 조건 없이 41%).
-- 해석 (C, 문서): "가장 뚜렷한 차이는 초기 pan 회전 속도" (정책 t90 2.2–14.6 s vs 사람 ≤ 4.3 s; 첫 하위 움직임 1–19° 로 필요 22–58° 의 일부). "pan 이 덜 돌아간 채 접근이 진행된 상태" 가 이탈 3판에서 먼저 나타남. 가설: 느린 pan → 사람에 없는 중간 상태 → 그 상태의 보정 시연 부재. 정책 오른쪽 편향 (diag_grasp_bias pan +5…+12°) 과 사람 늦은 오른쪽 이동 (69%) 방향 일치 — 관련 확인 안 함. 실행 경로 (RTC · 필터 · max_relative_target 8) 의 몫은 분리 불가.
+- 해석 (C, 문서): "가장 뚜렷한 차이는 초기 pan 회전 속도" (정책 t90 2.2–14.6 s vs 사람 ≤ 4.3 s; 첫 하위 움직임 1–19° 로 필요 22–58° 의 일부). "pan 이 덜 돌아간 채 접근이 진행된 상태" 가 이탈 3판에서 먼저 나타남. 가설: 느린 pan → 사람에 없는 중간 상태 → 그 상태의 보정 시연 부재. 정책 오른쪽 편향 (a05 pan +5…+12°) 과 사람 늦은 오른쪽 이동 (69%) 방향 일치 — 관련 확인 안 함. 실행 경로 (RTC · 필터 · max_relative_target 8) 의 몫은 분리 불가.
 
 ### 3.8 외부 SO-101 비교 (10) [A, SO-101 외부 실험]
 - 외부 단일 물체 과제도 시작 고정 (pan SD 2.7–10.0°; T1R/T2/T3R 2.5–3.7°). 외부 T2 는 다음 접근 시작 pan SD 35–36°, lift 43–49°.
-- pan t90: 외부 T1/T3 1.27–2.63 s, T2 1.47–1.53 s; d2 0.73–0.87 s. ±2° 진입 구간 비율 외부 0.18–0.43 vs d2 0.10–0.16. 마지막 3 s pan 경로 외부 2.29–7.30° vs d2 2.15–2.64°.
-- wrist roll 변화 중앙값 외부 4.75–7.74° (>30° 0–5%) vs d2 20.4–22.8° (27–38%).
-- 마지막 3 s lift 변화 외부 18–46° vs d2 13–15°.
+- pan t90: 외부 T1/T3 1.27–2.63 s, T2 1.47–1.53 s; d15 0.73–0.87 s. ±2° 진입 구간 비율 외부 0.18–0.43 vs d15 0.10–0.16. 마지막 3 s pan 경로 외부 2.29–7.30° vs d15 2.15–2.64°.
+- wrist roll 변화 중앙값 외부 4.75–7.74° (>30° 0–5%) vs d15 20.4–22.8° (27–38%).
+- 마지막 3 s lift 변화 외부 18–46° vs d15 13–15°.
 
 ### 3.9 결과 해석 (09 요약 9개 발견) · 제안 P0–P4 (08) [C/D]
 - 발견 (요약): ① action = 리더 절대 위치, 지연 3–4 프레임 ② 기존 fk_fit 접선 오차 (SD 2.1 cm, bearing 상관 −0.88) → 극좌표 TCP 로 0.59 cm ③ 초기 자세 고정, 사람 pan ~1 s 안에 98% ④ 큰 위치 공백 없음 (최대 3.4 cm), K 2 cm 안 50% ⑤ '큰 접선 오차를 늦게 고친 사례' 거의 없음 (−2 s ≥ 1 cm 15편, ≥ 1.5 cm 0; 1 cm 넘는 보정 오른쪽 31 : 왼쪽 6; 보정 관절 거의 pan) ⑥ roll × tan 대각선은 라벨 기준점 편향 (r −0.82) ⑦ 정책 초기 pan 회전 느림 (n=5) ⑧ 사람 늦은 pan 보정 오른쪽 편향 69% ⑨ 재파지 0.
 - 연구 질문 답 (문서): 위치에 따른 pan '부족' 은 안 보임 — 부족한 것은 모든 위치 공통으로 'pan 이 덜 돌아간 중간 상태' 와 '그 상태에서 고치는 행동'. 실패 상태는 대부분 학습 데이터에 없음 (n=5).
-- 제안 [D]: **P0** 정책 기준선 평가 16–24판 (d2 020000, U1–U8 류 1.5–3 cm 떨어진 자리, filter on) → **P1** 정렬 오차 회복 시연 64–80편 (hover-offset 시작, 접선 1–3 cm 옆, 좌우 반반, roll 4 × 방향 2 × 크기 2 = 16 칸 × 4–5편, 최우선) → **P2** (DART 식 일부러 빗나가기는 권하지 않음) → **P3** 시작 pan 다양화 32편 (위치 8 × 시작 pan 4, 가설 검증용) → **P4** 위치 밀도 보강 32편 (K 0%, 로봇쪽 좌우 · hull 가장자리). 먼저 P0 와 sampling_ablation A2/A2r 결과를 본다.
+- 제안 [D]: **P0** 정책 기준선 평가 16–24판 (m06 020000, U1–U8 류 1.5–3 cm 떨어진 자리, filter on) → **P1** 정렬 오차 회복 시연 64–80편 (hover-offset 시작, 접선 1–3 cm 옆, 좌우 반반, roll 4 × 방향 2 × 크기 2 = 16 칸 × 4–5편, 최우선) → **P2** (DART 식 일부러 빗나가기는 권하지 않음) → **P3** 시작 pan 다양화 32편 (위치 8 × 시작 pan 4, 가설 검증용) → **P4** 위치 밀도 보강 32편 (K 0%, 로봇쪽 좌우 · hull 가장자리). 먼저 P0 와 a10 A2/A2r 결과를 본다.
 - 가정 (검증 안 됨, 문서 08 6절): 실패 시작이 '큰 접선 오차 / pan 지연' 상태 (n=5 근거), 회복 시연이 expert-only 학습에서 반영됨, roll 조건부 readout 부족이 데이터 부족 때문.
 
 ### 3.10 한계 (문서)
 - 큐브 위치 · 각도는 영상 추정 (Known 오차 중앙 0.5 cm), 베이스는 pan 으로 맞춘 추정. TCP 절대 접선 바닥 0.59 cm. 정책 실물 5판뿐 (새 위치 1판), 성공 판정 없음. 구간 경계 영상 수동 확인 안 함. 외부와는 관절만 비교.
-- 추가 필요 분석 (09): P0 를 07 스크립트로 재분석, L′ 로 sampling_ablation 칸 · F1 라벨 재분류 여부, URDF 옆 오프셋 실측 (토크 필요), pan 회전 지연이 모델 출력 자체인지 실행 경로 때문인지 오프라인 probe 분리 (→ 이후 pan_inference_diagnostic 으로 이어짐; 메모리상 10-29 "leftward first-chunk stall = model raw" — 범위 밖).
+- 추가 필요 분석 (09): P0 를 07 스크립트로 재분석, L′ 로 a10 칸 · F1 라벨 재분류 여부, URDF 옆 오프셋 실측 (토크 필요), pan 회전 지연이 모델 출력 자체인지 실행 경로 때문인지 오프라인 probe 분리 (→ 이후 a11 으로 이어짐; 메모리상 10-29 "leftward first-chunk stall = model raw" — 범위 밖).
 
 ---
 
@@ -403,8 +403,8 @@ K / R 위치별 (중앙값):
 
 | 주제 | 수치 (출처, 데이터 구분, 신뢰도) |
 |---|---|
-| shoulder-pan 초기 목표 예측 | d2 시작 관측 첫 chunk 끝 pan 오차 (R 판) 중앙 7.588° [in-sample, A]; 보정 이득 k+ 0.640 / k− 0.835 (정책이 사람 최종 pan 변화의 64% / 84% 만 첫 chunk 에서 돌림) [in-sample, A]; 새 위치 30점 보정 |오차| 3.495°, U1–U8 5.524°, 외삽 가장자리 27.3° [합성, A]; 실물 pan t90 2.2/2.8/6.1/14.6 s vs 사람 중앙 0.8 s (최대 4.3) [실물 n=5, A/B]; 첫 하위 움직임 1–19° (필요 22–58°) vs 사람 98% [A] |
-| K (고정 위치) 당김 | 합성 격자 aK: d2 0.154, A0 0.161, A1 0.128 (A1−A0 −0.033 [−0.050, −0.016]) [합성, A]; 이전 diag_grasp_bias a = 0.21 [0.06, 0.36] (Random, 범위 밖 인용) / 설계 문서 인용 "0.22–0.34"; K 판 몫 50%, K 2 cm 안 129/256 [A]; Known 128편에서 K 가 pan 분산 91–97% 설명 [A] |
+| shoulder-pan 초기 목표 예측 | d15 시작 관측 첫 chunk 끝 pan 오차 (R 판) 중앙 7.588° [in-sample, A]; 보정 이득 k+ 0.640 / k− 0.835 (정책이 사람 최종 pan 변화의 64% / 84% 만 첫 chunk 에서 돌림) [in-sample, A]; 새 위치 30점 보정 |오차| 3.495°, U1–U8 5.524°, 외삽 가장자리 27.3° [합성, A]; 실물 pan t90 2.2/2.8/6.1/14.6 s vs 사람 중앙 0.8 s (최대 4.3) [실물 n=5, A/B]; 첫 하위 움직임 1–19° (필요 22–58°) vs 사람 98% [A] |
+| K (고정 위치) 당김 | 합성 격자 aK: d15 0.154, A0 0.161, A1 0.128 (A1−A0 −0.033 [−0.050, −0.016]) [합성, A]; 이전 a05 a = 0.21 [0.06, 0.36] (Random, 범위 밖 인용) / 설계 문서 인용 "0.22–0.34"; K 판 몫 50%, K 2 cm 안 129/256 [A]; Known 128편에서 K 가 pan 분산 91–97% 설명 [A] |
 | 새 위치 방향 오차 | 실물 새 위치 1판 (filt ep1): 첫 닫힘 pan 오차 +10.2°, e_t −5.86 cm, 프레임 65% 사람 분포 밖 [실물 n=1, A/B]; 미학습 위치는 최대 2.85 cm (설계) / 3.44 cm (감사) 로 '보간' 수준 [A] |
 | wrist roll vs 접근 방향 | G1 w_rot −0.01/−0.09/−0.18 (2.5/1.5/1.0 s) [반사실, A]; roll 행동 복사 0.97–1.00 [A]; roll 은 위치 · 계획 각도로 예측 안 됨 (R² ≈ 0) [A]; 사람 roll 정착 파지 2.43 s 전, pan 4.13 s 전 [A]; 라벨 기준점 편향 r −0.82 [A] |
 | action-expert 내부 특징 | Expert hidden roll MAE 1.3° (층 10+), tab tan MAE 0.19–0.28 cm, g_state 0.6–0.68, g_img 0.48–0.61 (vs F1 KV g 0.65–0.73) [반사실/in-sample, A]; roll 숫자 주의 몫 0.006–0.014 [A] |
@@ -414,19 +414,19 @@ K / R 위치별 (중앙값):
 | 정책 생성 상태 vs 시연 상태 | 평가 wrist 프레임 42% 사람 |tan| 범위 밖, 이웃 0 비율 50% (roll 없이 41%) vs train LOO 0.4% [평가 롤아웃, A]; 정책 5판 중 4판 사람 분포 이탈 [A]; S6 범위 안 기울기 −0.45, 범위 밖 0.04 [평가 롤아웃, A] |
 | 오프라인 반사실 | G1 요인 실험 (위), RC/RI, KR/KS (위) [A] |
 | 가중 재표집 | A1−A0: O1 새 위치 −0.256° [−0.648, +0.133] (유의 아님), aK −0.033 [−0.050, −0.016], w_rot −0.029 [−0.116, +0.060], G_tt 1.0 −0.016 [−0.049, +0.026], G_rr 1.0 −0.097 [−0.175, −0.017] (악화) [오프라인, A]. A2 학습됨 · 평가 안 됨. A2r · A0′ 미실행 |
-| 로봇 성공률 | 이 기간 측정 **없음**. 참고: d2 실물 5판 '무언가 쥠' 추정만 (첫 닫힘 hold ≥ 5: 3/5) [B, 성공 판정 기록 없음] |
+| 로봇 성공률 | 이 기간 측정 **없음**. 참고: d15 실물 5판 '무언가 쥠' 추정만 (첫 닫힘 hold ≥ 5: 3/5) [B, 성공 판정 기록 없음] |
 
 ---
 
 ## 5. 충돌 · 불일치 (명시)
-1. **표본 강화 설계 변경**: action_bottleneck/실험설계.md 6절 (10-27 13:27) = "d4 020000 에서 이어 4k step, lr 2.5e-5 → 일정, 파생 데이터셋 merge, A1 = 접근 사본 2회 (~35–40%)". sampling_ablation v1/v2 (17:15) = "d2 020000 에서 새 fine-tune, peak 1e-5 · warmup 200 · cosine → 2.5e-6, 가중 sampler, A1 = 접근 · 정렬 ×3 (47.6% + 31.1%)". 실제 실행 = v2.
+1. **표본 강화 설계 변경**: action_bottleneck/실험설계.md 6절 (10-27 13:27) = "m07 020000 에서 이어 4k step, lr 2.5e-5 → 일정, 파생 데이터셋 merge, A1 = 접근 사본 2회 (~35–40%)". a10 v1/v2 (17:15) = "m06 020000 에서 새 fine-tune, peak 1e-5 · warmup 200 · cosine → 2.5e-6, 가중 sampler, A1 = 접근 · 정렬 ×3 (47.6% + 31.1%)". 실제 실행 = v2.
 2. **실행 순서**: v1 = "1단계 A0 → A3 → A0′, 통과 시 A1 · A2"; v2 = "A0 → A1 → A2 → A2r → A0′, A3 보류". 실제 = v2 순서로 A0 · A1 · A2 까지.
 3. **H 구성**: v2 4.1절 = "U 마다 각도 2개 (16 layout) × 2회 = 32판"; H_준비.md = "U 마다 4판 = 각도 0 · ↺30 · ↻30 · 45 하나씩, 32판". H_준비.md 는 |need| ≥ 38° 조합도 들어 있다고 적음 (v2 는 뺐다고 적음).
-4. **A0 − d2 CI 값**: 실행기록.md (10-28 작성, report.py 수정 전) = w_rot −0.027 [−0.125, +0.024], G_tt +0.008 [−0.022, +0.043], G_rr −0.058 [−0.072, +0.045]; eval/결과표.md (10-29 02:30, bootstrap 난수 수정 뒤) = [−0.110, +0.024], [−0.026, +0.046], [−0.081, +0.060]. 점추정은 같음. 원인: 10-29 02:40 report.py 를 비교 함수마다 `default_rng(0)` 으로 수정 (원본 `ops/report.py.bak_20261029`). (결과표 mtime 02:30 이 수정 기록 02:40 보다 앞서 표기됨 — 시각 차이는 미확인.)
-5. **O3 프레임 수**: 실행기록 "1,799 프레임 × seed 4" vs eval_log.json o3 n = 1,699 (d2 · A0 · A1 모두).
-6. **K 당김 값 정의 차이**: 설계 문서 "d2 K 당김 0.22–0.34" · diag_grasp_bias a = 0.21 [0.06, 0.36] vs sampling eval aK (합성 격자, d_train ≤ 3 cm, 보정 뒤) 0.154. 정의 · 표본이 달라 직접 비교 불가.
-7. **S6 범위 안 기울기**: action_bottleneck G2 = −0.45 (153 프레임) vs sampling eval d2 = −0.558. eval_run.py 범위 정의 (tan −2.20…1.46, rad −3.96…1.54) 가 action_bottleneck 과 같은지 확인 안 함 → 미확인.
-8. **S1 비 0–1 s**: action_bottleneck 표 정책 0.10 / 사람 0.21 (≈ 0.48) vs eval d2 0.428. 반올림 차이일 수 있음 (확인 안 함).
+4. **A0 − d15 CI 값**: 실행기록.md (10-28 작성, report.py 수정 전) = w_rot −0.027 [−0.125, +0.024], G_tt +0.008 [−0.022, +0.043], G_rr −0.058 [−0.072, +0.045]; eval/결과표.md (10-29 02:30, bootstrap 난수 수정 뒤) = [−0.110, +0.024], [−0.026, +0.046], [−0.081, +0.060]. 점추정은 같음. 원인: 10-29 02:40 report.py 를 비교 함수마다 `default_rng(0)` 으로 수정 (원본 `ops/report.py.bak_20261029`). (결과표 mtime 02:30 이 수정 기록 02:40 보다 앞서 표기됨 — 시각 차이는 미확인.)
+5. **O3 프레임 수**: 실행기록 "1,799 프레임 × seed 4" vs eval_log.json o3 n = 1,699 (d15 · A0 · A1 모두).
+6. **K 당김 값 정의 차이**: 설계 문서 "d15 K 당김 0.22–0.34" · a05 a = 0.21 [0.06, 0.36] vs sampling eval aK (합성 격자, d_train ≤ 3 cm, 보정 뒤) 0.154. 정의 · 표본이 달라 직접 비교 불가.
+7. **S6 범위 안 기울기**: a09 G2 = −0.45 (153 프레임) vs sampling eval d15 = −0.558. eval_run.py 범위 정의 (tan −2.20…1.46, rad −3.96…1.54) 가 a09 과 같은지 확인 안 함 → 미확인.
+8. **S1 비 0–1 s**: a09 표 정책 0.10 / 사람 0.21 (≈ 0.48) vs eval d15 0.428. 반올림 차이일 수 있음 (확인 안 함).
 9. **미학습 위치 최대 거리**: sampling 설계 2.85 cm vs 감사 04 3.44 cm (감사 문서: 경계 처리 차이).
 10. **'희소 칸' 라벨**: A2 가중 · c5 · s1 칸은 기준점 편향 라벨 L 기반 (감사 06: 파지 순간 tan~roll r −0.82). L′ · F 로 다시 세면 대각선 희소 패턴은 대부분 사라지고 '큰 오차 끝' 만 빔.
 11. **큰 보정 사례 수**: 라벨 L 기준 최대 |tan| ≥ 1 cm 129편 vs 관절 F 기준 37편 (감사 05/06 이 F 기준을 권장).
@@ -434,17 +434,17 @@ K / R 위치별 (중앙값):
 ---
 
 ## 6. 미확인/누락 목록
-- A2_s2001 오프라인 평가 결과: 없음 (eval_hook 미실행, 11-02 현재 `eval/` 에 A2 없음).
+- m10 오프라인 평가 결과: 없음 (eval_hook 미실행, 11-02 현재 `eval/` 에 A2 없음).
 - A2r_s2001, A0_s2002 (A0′): 학습 안 됨 → Random/K 비중 효과 (A2r − A0), 희소 칸 효과 (A2 − A2r), seed 변동 δ 모두 없음.
 - A3 · A3c12: 실행 안 함 (사용자 지시), 스크립트도 없음.
 - 어떤 A* 정책도 로봇 평가 안 됨. 로봇 첫 파지 · 최종 성공률 수치 없음 (O1-R · O2-R 보류).
 - H (held-out 사람 시연 32판): 녹화 안 됨 (config `confirmed: false`, `heldout_h` 폴더 없음) → O1-H · O2-H 없음. 이 기간 모든 '새 위치' 결과는 합성 front 영상 대리값.
-- action_bottleneck 설계 7절 판정 규칙의 공식 적용 결과 (어느 행으로 판정했는지): 문서에 명시 없음.
+- a09 설계 7절 판정 규칙의 공식 적용 결과 (어느 행으로 판정했는지): 문서에 명시 없음.
 - 각 run 의 step 별 전체 loss 곡선 수치 표: 로그에 진행 표시만 (표본으로 0.019–0.022 확인), 별도 표 없음.
 - O3 프레임 수 1,699 vs 1,799 의 원인.
-- S6 범위 정의가 action_bottleneck 과 sampling eval 에서 같은지.
-- d2 실물 5판의 성공/실패 판정 (기록 없음); 실행 경로 (RTC · 필터 · max_relative_target) 가 pan 회전 지연에 주는 몫 (이 범위에서 분리 안 됨; 이후 pan_inference_diagnostic 범위).
+- S6 범위 정의가 a09 과 sampling eval 에서 같은지.
+- d15 실물 5판의 성공/실패 판정 (기록 없음); 실행 경로 (RTC · 필터 · max_relative_target) 가 pan 회전 지연에 주는 몫 (이 범위에서 분리 안 됨; 이후 a11 범위).
 - URDF 옆 오프셋 부호 물리 실측 (토크 필요, 사용자 작업) — 미실시.
-- L′ / F 라벨로 sampling_ablation 칸 · F1 probe 라벨 재분류 영향 — 계산 안 함.
-- F1 원 수치 (SigLIP L26 MAE 0.079 cm 등) 는 이 범위 밖 `vision_probe` 결과를 설계 문서에서 인용한 것 — 원 파일 미확인.
-- d4 (T1+T3-R, 010000 에서 정지) 의 오프라인 지표: 측정 안 됨 (action_bottleneck · sampling 모두 d2 기준).
+- L′ / F 라벨로 a10 칸 · F1 probe 라벨 재분류 영향 — 계산 안 함.
+- F1 원 수치 (SigLIP L26 MAE 0.079 cm 등) 는 이 범위 밖 `a08` 결과를 설계 문서에서 인용한 것 — 원 파일 미확인.
+- d16 (T1+T3-R, 010000 에서 정지) 의 오프라인 지표: 측정 안 됨 (a09 · sampling 모두 d15 기준).

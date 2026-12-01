@@ -1,6 +1,6 @@
 # 평가 20261013_105742_15k_rtc_fast
 
-- 세션: `practice/practice_50` · 체크포인트: `train/pi05_15k/checkpoints/015000` · tag `rtc_fast`
+- 세션: `projects/01_cm_cubemark/d02_cm_p50` · 체크포인트: `train/pi05_15k/checkpoints/015000` · tag `rtc_fast`
 - 과제: "pick up the red cube and put it in the brown box"
 - 추론: `--policy.num_inference_steps=5 --inference.type=rtc --inference.rtc.execution_horizon=20 --inference.queue_threshold=40`
 - 시작: 2026-10-13 10:57 · 끝: 2026-10-13 11:08

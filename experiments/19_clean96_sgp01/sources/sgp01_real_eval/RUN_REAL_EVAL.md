@@ -1,15 +1,15 @@
-# sgp01 실물 평가 — 사용자 실행 순서
+# m15(옛 sgp01) 실물 평가 — 사용자 실행 순서
 
-작성 2026-11-13. 도구는 sgb01 실물 평가 (11-12, `main_k8/sgb01_real_eval`) 를 복사해 모델 · 시행표만 바꿨다.
+작성 2026-11-13. 도구는 m13(옛 sgb01) 실물 평가 (11-12, `projects/05_sg_spatial/e05_sg_m13`) 를 복사해 모델 · 시행표만 바꿨다.
 - **3 단계 명령은 팔에 토크를 걸고 정책이 팔을 움직인다. 사용자가 직접 터미널에서 실행한다.** Claude 는 로봇 · 카메라에 연결하지 않았다.
-- 모델: **sgp01 020000** = pi05_base → main_k8/sg_pin 유효 96판 (스티커 없는 큐브, 각도 0 / L30 / R30 / 45, 자리 72 곳) 20000 스텝, 한강 H200. SHA-256 3548d66d…fcb2b2492 (`config/models.env`, 검증 `logs/c01_verify_models.json` M1–M6 PASS).
+- 모델: **m15 020000** = pi05_base → projects/05_sg_spatial/d19_sg_pin 유효 96판 (스티커 없는 큐브, 각도 0 / L30 / R30 / 45, 자리 72 곳) 20000 스텝, 한강 H200. SHA-256 3548d66d…fcb2b2492 (`config/models.env`, 검증 `logs/c01_verify_models.json` M1–M6 PASS).
 - 큐브: **흰 스티커 없는** 빨간 큐브 (학습 데이터와 같음).
 
 ## 0. 시행표 (`config/pilot_plan.csv`, 16 판)
 
 | 판 | 자리 | 각도 | 구분 | 비교 |
 |---|---|---|---|---|
-| 1–8 | K5 · U7 · K2 · HU3 · K8 · HU7 · K4 · U1 | 0° | K = 학습 자리, U = 학습에 없는 자리 | sgft01 (11-09) · sgb01 (11-12) 와 같은 자리 · 같은 순서 |
+| 1–8 | K5 · U7 · K2 · HU3 · K8 · HU7 · K4 · U1 | 0° | K = 학습 자리, U = 학습에 없는 자리 | m12(옛 sgft01) (11-09) · m13 (11-12) 와 같은 자리 · 같은 순서 |
 | 9–16 | 같은 8 자리 | 45 · L30 · R30 · L30 · R30 · 45 · L30 · R30 | 〃 | 돌린 큐브 (이전 모델은 0° 만 학습) |
 
 ## 1. 실행 전 점검
@@ -25,14 +25,14 @@
 ## 2. 옵션 확인 (팔 · 카메라 연결 없음)
 
 ```bash
-CHECK=1 ~/so101_runs/main_k8/sgp01_real_eval/scripts/run_trial.sh 1
+CHECK=1 ~/so101_runs/projects/05_sg_spatial/e06_sg_m15/scripts/run_trial.sh 1
 ```
 
 ## 3. 실행
 
 ```bash
-MAXT=8 ~/so101_runs/main_k8/sgp01_real_eval/scripts/run_series.sh     # 1–8 판 (0°), 모델 1 회 로딩
-~/so101_runs/main_k8/sgp01_real_eval/scripts/run_series.sh            # 그 뒤 9–16 판 (돌린 큐브)
+MAXT=8 ~/so101_runs/projects/05_sg_spatial/e06_sg_m15/scripts/run_series.sh     # 1–8 판 (0°), 모델 1 회 로딩
+~/so101_runs/projects/05_sg_spatial/e06_sg_m15/scripts/run_series.sh            # 그 뒤 9–16 판 (돌린 큐브)
 ```
 
 - Enter → 모델 로딩 2–3 분 → '큐브 배치' 창의 윤곽 (자리 · 각도) 에 큐브를 놓고 → → 판 최대 60 s → P / F 입력 → 팔이 S0 로 돌아감 → 다음 판.

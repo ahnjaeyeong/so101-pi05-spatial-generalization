@@ -1,6 +1,6 @@
-# 03 기존 d2 정책 실행 로그 목록 · 사용 가능한 정보 · 빠진 정보
+# 03 기존 m06(옛 d2) 정책 실행 로그 목록 · 사용 가능한 정보 · 빠진 정보
 
-작성 2026-10-29. 대상: `~/so101_runs/main_k8/d2/eval/rollouts/` (d2 020000 실물 실행 전부). 생성 스크립트 `scripts/p01_timeline.py` (틱 시간축), `p02_existing_metrics.py`, `p02b_timing_facts.py`.
+작성 2026-10-29. 대상: `~/so101_runs/projects/03_k8_relayout/d15_k8_t1t3/eval/rollouts/` (m06 020000 실물 실행 전부). 생성 스크립트 `scripts/p01_timeline.py` (틱 시간축), `p02_existing_metrics.py`, `p02b_timing_facts.py`.
 
 ## 1. 실행 목록
 
@@ -9,7 +9,7 @@
 | 20261026_135128_20k_t1_try3 | 0, 1 | 898, 2085 | 꺼짐 | command.txt, console.log, debug.log, dataset/ (21 MB), analysis.json/npz, ep*_action_state.png, pose_check.txt |
 | 20261026_140246_20k_t1_try3_filt | 0, 1, 2 | 607, 1580, 942 | 켬 | 위와 같음 + filter_log.csv (3,332 줄) |
 
-- 이 밖의 d2 실물 정책 실행은 없다. d2 eval_ui 실행 (`*_t1_eval_filt`) 은 기록이 없다.
+- 이 밖의 d15(옛 d2) 실물 정책 실행은 없다. d15 eval_ui 실행 (`*_t1_eval_filt`) 은 기록이 없다.
 - 성공/실패 판정은 기록되지 않았다 (`평가_명령.md`: run_rollout 은 판정을 남기지 않음).
 - 큐브 위치는 기록되지 않았다. 지금 쓰는 위치는 dataset 첫 front 프레임에서 빨강 검출 → 화면→탁자 변환으로 추정한 값이다 (`diag_grasp_bias/grasp_eval.csv` start_x/y, `data_coverage_audit/tables/a04_eval_positions.csv`). 큐브 각도는 기록·추정 모두 없다.
 - 오프라인 프로브 결과 (실물 실행 아님): `diag_grasp_bias/` (첫 chunk 프로브, ep1 재계획, noise 64 개), `action_bottleneck/`, `vision_probe/`, `sampling_ablation/eval/` — 모두 기록된 영상·state 를 넣어 다시 계산한 값이다.
@@ -35,7 +35,7 @@
 | 실제 관절 측정 state | ○ dataset observation.state (틱 시작) | ○ 같음 | |
 | 실행 시각 · 처리 지연 | ○ debug.log RTC latency, 제어 루프 cadence 경고 | ○ + filter_log wall (틱마다) | |
 | 카메라 프레임 시각 · 나이 | ✕ | ✕ | |
-| 큐브 배치 위치 · 각도 | ✕ (영상 추정 위치만) | ✕ (영상 추정 위치만) | 위치 추정 오차: 사람 파지 순간 기준 |pan − 추정 기대 pan| SD 2.31° (data_coverage_audit 07) |
+| 큐브 배치 위치 · 각도 | ✕ (영상 추정 위치만) | ✕ (영상 추정 위치만) | 위치 추정 오차: 사람 파지 순간 기준 |pan − 추정 기대 pan| SD 2.31° (a12(옛 data_coverage_audit) 07) |
 | 시작 자세 | ○ pose_check.txt | ○ pose_check.txt | |
 
 ○ 있음 · △ 일부 · ✕ 없음

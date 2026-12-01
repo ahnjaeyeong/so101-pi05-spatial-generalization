@@ -1,11 +1,11 @@
-# EXP-08 · Action Expert 및 Wrist Roll 분석 (action_bottleneck)
+# EXP-08 · Action Expert 및 Wrist Roll 분석 (a09(옛 action_bottleneck))
 
 | 항목 | 내용 |
 |---|---|
 | 실험 ID | **EXP-08** (보고서 ID S6-01) |
 | 날짜 | 2026-10-27 13:22 ~ 16:51 |
 | 상태 | `COMPLETED` (오프라인 전용) |
-| 모델 | d2 020000 |
+| 모델 | m06(옛 d2) 020000 |
 
 ## 목적·가설
 F1 다음 단계: 시각 위치 추정 정확도와 Action Expert 행동 정확도를 분리하고, Expert 의 roll 조건부 공간 매핑이 실제로 부족한지 검증. [가설] 정책이 wrist_roll state 를 반영해 영상→탁자 좌표 회전을 하지 않는다.
@@ -32,10 +32,10 @@ F1 다음 단계: 시각 위치 추정 정확도와 Action Expert 행동 정확�
 [가설] Expert 내부에는 roll 조건부 위치가 있으나 최종 행동이 쓰지 않음 (readout 병목). 문서는 판정 규칙의 어느 행을 적용했는지 명시하지 않음.
 
 ## 한계 및 미확인
-roll 회전 중심 미정 (w_state·w_RC 가정 의존), 편집은 배경 그대로, d2 하나만.
+roll 회전 중심 미정 (w_state·w_RC 가정 의존), 편집은 배경 그대로, d15(옛 d2) 하나만.
 
 ## 다음 실험으로 이어진 이유
 "roll 조건부 부족·초기 접근 오차가 표본 비율·희소성 때문인가?" → EXP-09.
 
 ## 원본 자료
-[`sources/action_bottleneck/`](sources/action_bottleneck/), 원본 `/home/user/so101_runs/main_k8/d2/action_bottleneck/`.
+[`sources/action_bottleneck/`](sources/action_bottleneck/), 원본 `/home/user/so101_runs/projects/03_k8_relayout/a09_k8_action_bottleneck/`.

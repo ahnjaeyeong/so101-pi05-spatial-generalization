@@ -10,8 +10,8 @@
 | [`../SOURCES_MANIFEST.csv`](../SOURCES_MANIFEST.csv) | 그대로 복사한 파일의 원본 경로·SHA-256 |
 | [`FOCUS_TABLE.md`](FOCUS_TABLE.md), [`SUMMARY_TABLES.md`](SUMMARY_TABLES.md) | 아래 표의 원본 |
 
-범위: `/home/user/so101_runs` 전체, `/home/user/so101_boxpick/config`, 10-22 K8 보정 작업 임시 폴더, Desktop 의 연구 이미지 (`redbox*`, `SO101*`, `cam_*`).
-제외: 다른 세션이 작업 중이던 `main_k8/r2_grasp_diagnostic` (30,235개, 230 MB — 계속 바뀌는 중이라 복사하지 않음).
+범위: `/home/user/so101_runs` 전체, `/home/user/code/so101_boxpick/config`, 10-22 K8 보정 작업 임시 폴더, Desktop 의 연구 이미지 (`redbox*`, `SO101*`, `cam_*`).
+제외: 다른 세션이 작업 중이던 `projects/04_r12_recovery/e02_r12_grasp_diag` (30,235개, 230 MB — 계속 바뀌는 중이라 복사하지 않음).
 
 ## 1. 요청 항목별 (이전 = 이 PR 전 main 브랜치)
 | 항목 | 로컬 원본 | 이전 GitHub (main) | 현재 직접 등록 | 축약·변환 반영 | 해시만 기록 | 누락 (매핑 없음) |
@@ -81,7 +81,7 @@
 | archived · dir:dataset_empty_20261015_1449 | 1 | 0.0 |
 | archived · dir:ctrl | 2 | 0.0 |
 
-| 제외: 다른 세션이 작업 중인 폴더 `main_k8/r2_grasp_diagnostic` | 35035 | 261.5 |
+| 제외: 다른 세션이 작업 중인 폴더 `projects/04_r12_recovery/e02_r12_grasp_diag` | 35035 | 261.5 |
 
 ## 3. 이번에 새로 추가한 것 (이 PR)
 | 종류 | 수 | 위치 |
@@ -94,7 +94,7 @@
 | 카메라 보정 작업 파일 (10-22) | 148개 | `experiments/06_d2_256/sources/k8_relayout_scratch_20261022/` |
 | main_k8 설정 그림 | 9개 | `experiments/06_d2_256/sources/main_k8_setting/` |
 | Desktop 스냅샷 | 18개 (K1–K4 보정·히트맵·분포, cubemark 장면, R1/R2 UI) | `experiments/{02,03,11}…/sources/desktop_snapshots/` |
-| Action Expert 요인 실험 표 | G1·G2·G1c `rows.csv`·`run.json` (action_bottleneck + sampling eval) | `experiments/08…`, `experiments/09…` |
+| Action Expert 요인 실험 표 | G1·G2·G1c `rows.csv`·`run.json` (a09(옛 action_bottleneck) + sampling eval) | `experiments/08…`, `experiments/09…` |
 | 팔 캘리브레이션 백업·관절 범위·환경 | | `configs/robot/`, `configs/env/` |
 | 축약·변환 (DERIVED_MANIFEST) | 105개: 로그 축약 12, gz 해제 6, 서보 타임라인 10 Hz 1, rollout 명령·실제값 CSV 24, 영상 프레임 10, 원본 관측 PNG 복사 52 | 각 원본 대응 위치 |
 
@@ -104,7 +104,7 @@
 | 카메라 거치대·설치 모습을 바깥에서 찍은 사진 (이동 전·후) | 로컬 어디에도 없음. 카메라가 찍은 화면만 있음 |
 | 10-22 카메라 이동 이유, 카메라 높이·기울기 실측 | 없음 (높이 46 ± 2 cm 어림만) |
 | 10-13 K1–K4 보정 계산 스크립트·중간 결과 | 세션 임시 폴더 삭제됨 (H 행렬 결과만 yaml 에 있음) |
-| 10-26 d2 평가 시작 사진 | 저장된 사진 없음 → 원본 AV1 영상에서 추출 (10장, `EXTRACTION.md` 에 영상 경로·시각·해시) |
-| 10-19 첫 sync rollout·practice_10 rollout 시작 사진 | 저장된 사진 없음 (영상만; 이번에 추출하지 않음) |
+| 10-26 d15(옛 d2) 평가 시작 사진 | 저장된 사진 없음 → 원본 AV1 영상에서 추출 (10장, `EXTRACTION.md` 에 영상 경로·시각·해시) |
+| 10-19 첫 sync rollout·d01(옛 practice_10) rollout 시작 사진 | 저장된 사진 없음 (영상만; 이번에 추출하지 않음) |
 | main_k8 T2 세션 데이터·QA | T2 미녹화 |
 | 로봇 base 실측 좌표 | 없음 |

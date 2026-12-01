@@ -1,11 +1,11 @@
 # 08 · 파일럿 12편 실행 명령 (사용자가 직접)
 
-모든 명령에 `--config ~/so101_runs/main_k8/r1_r2_collection/config/r12_pilot12.yaml` 를 붙인다.
+모든 명령에 `--config ~/code/so101_ui/config/r12_pilot12.yaml` 를 붙인다.
 - 빠뜨리면 기존 R1/R2 설정이 쓰인다. 그 경우 이 파일럿 세션은 '설정 groups 에 없음' 으로 거부된다.
 - 녹화 (`record`) 는 실물 팔 토크를 켠다. 사용자가 터미널에서 직접 실행한다.
 
 ```bash
-C=~/so101_runs/main_k8/r1_r2_collection
+C=~/code/so101_ui
 P="--config $C/config/r12_pilot12.yaml"
 PY=~/so101-env/bin/python
 ```
@@ -15,8 +15,8 @@ PY=~/so101-env/bin/python
 ```bash
 $PY $C/tools/r12_collect.py menu $P                      # 12편 메뉴 · 시나리오별 시작 조건 · 목표 동작 · 명령
 $PY $C/tools/r12_collect.py check $P                     # 환경 확인 (장치를 열지 않음)
-$PY $C/tools/r12_collect.py status --session main_k8/r12_pilot12_r1 $P
-cat ~/so101_runs/main_k8/r12_pilot12_r1/r12_sheet.md      # 판별 큐브 자리 · 각도 · 지나침 방향
+$PY $C/tools/r12_collect.py status --session projects/04_r12_recovery/t09_r12_p12_r1 $P
+cat ~/so101_runs/projects/04_r12_recovery/t09_r12_p12_r1/r12_sheet.md      # 판별 큐브 자리 · 각도 · 지나침 방향
 ```
 
 계획은 이미 만들어 두었다:
@@ -38,9 +38,9 @@ $PY $C/tools/r12_collect.py preview --group pilot12_r2o $P --episodes 2
 - 첫 실행은 `--num 2` 로 짧게 한다.
 
 ```bash
-$PY $C/tools/r12_collect.py record --session main_k8/r12_pilot12_r1  $P --num 2
-$PY $C/tools/r12_collect.py record --session main_k8/r12_pilot12_r2p $P --num 2
-$PY $C/tools/r12_collect.py record --session main_k8/r12_pilot12_r2o $P --num 2
+$PY $C/tools/r12_collect.py record --session projects/04_r12_recovery/t09_r12_p12_r1  $P --num 2
+$PY $C/tools/r12_collect.py record --session projects/04_r12_recovery/t10_r12_p12_r2p $P --num 2
+$PY $C/tools/r12_collect.py record --session projects/04_r12_recovery/_plans/r12_pilot12_r2o $P --num 2
 ```
 
 다시 실행하면 이어 찍는다. 남은 편수는 `--num` 없이 실행하면 된다.
@@ -85,10 +85,10 @@ $PY $C/tools/r12_collect.py record --session main_k8/r12_pilot12_r2o $P --num 2
 ## 4. 녹화 뒤 (읽기만)
 
 ```bash
-$PY $C/tools/r12_collect.py qa     --session main_k8/r12_pilot12_r2o $P   # qa/r12_qa_report.md §5 · qa/r12_pilot_qa.csv
-$PY $C/tools/r12_collect.py sync   --session main_k8/r12_pilot12_r2o $P   # r12_episodes.csv · r12_pilot_episodes.csv 다시 만듦
-$PY $C/tools/r12_collect.py label  --session main_k8/r12_pilot12_r2o --episode 0 --result 1 $P
-$PY $C/tools/r12_collect.py exclude --session main_k8/r12_pilot12_r2o --episodes 2 --reason "큐브를 밀었음" $P
+$PY $C/tools/r12_collect.py qa     --session projects/04_r12_recovery/_plans/r12_pilot12_r2o $P   # qa/r12_qa_report.md §5 · qa/r12_pilot_qa.csv
+$PY $C/tools/r12_collect.py sync   --session projects/04_r12_recovery/_plans/r12_pilot12_r2o $P   # r12_episodes.csv · r12_pilot_episodes.csv 다시 만듦
+$PY $C/tools/r12_collect.py label  --session projects/04_r12_recovery/_plans/r12_pilot12_r2o --episode 0 --result 1 $P
+$PY $C/tools/r12_collect.py exclude --session projects/04_r12_recovery/_plans/r12_pilot12_r2o --episodes 2 --reason "큐브를 밀었음" $P
 ```
 
 ## 5. 시험 다시 돌리기 (로봇 없음)

@@ -6,14 +6,14 @@
 | 날짜 | 학습 2026-10-20 12:58 ~ 10-21 19:29, 평가 10-22 09:23 ~ 10:33 |
 | 상태 | `COMPLETED` (공간 평가 60판 계획 중 40판) |
 
-> d2 신규 20k 학습 (EXP-06) 과는 다른 실험이다. 이 실험은 **같은 redbox 384편 위에서 020000 체크포인트를 이어 학습**한 것이다.
+> d15(옛 d2) 신규 20k 학습 (EXP-06) 과는 다른 실험이다. 이 실험은 **같은 redbox 384편 위에서 020000 체크포인트를 이어 학습**한 것이다.
 
 ## 목적·가설
 - [관찰] 사용자 요청 "기존상태 그대로 10k 더".
 - [가설] 학습량 부족이 공간 일반화 부족의 원인인가.
 
 ## 데이터셋
-redbox_all 384편 (EXP-03 과 같음).
+d10(옛 redbox_all) 384편 (EXP-03 과 같음).
 
 ## 모델·학습 — `redbox_expert_bs32_resume30k`
 | 항목 | 값 |
@@ -48,4 +48,4 @@ EXP-04 공간 평가와 같은 study 설계·같은 시드 순서, 필터 B, RTC
 카메라 재배치·K1–K8 새 데이터 (EXP-06).
 
 ## 원본 자료
-[`sources/eval_space_30k/`](sources/eval_space_30k/), 학습 기록 [`../03_redbox_384_20k/sources/train/`](../03_redbox_384_20k/sources/train/), 원본 `/home/user/so101_runs/main/redbox_all/`.
+[`sources/eval_space_30k/`](sources/eval_space_30k/), 학습 기록 [`../03_redbox_384_20k/sources/train/`](../03_redbox_384_20k/sources/train/), 원본 `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/`.

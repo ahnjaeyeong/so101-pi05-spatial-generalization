@@ -1,12 +1,12 @@
-# analysis_handoff — d2 데이터 커버리지 감사 (ChatGPT 전달용)
+# analysis_handoff — d15(옛 d2) 데이터 커버리지 감사 (ChatGPT 전달용)
 
-작성 2026-10-29 · Claude Code · 읽기 전용 CPU 분석. 폴더 `~/so101_runs/main_k8/d2/data_coverage_audit/`.
+작성 2026-10-29 · Claude Code · 읽기 전용 CPU 분석. 폴더 `~/so101_runs/projects/03_k8_relayout/a12_k8_coverage_audit/`.
 
 ## 0. 범위와 제한
 
-- 대상: d2 = SO-101 + LeRobot 0.6.2, π0.5 expert-only (vision frozen) 학습 데이터 256편 (T1-K 64 · T1-R 64 · T3-K 64 · T3-R 64; 123,342 프레임, 30 fps). 체크포인트 `d2/train/32_20000/pi05_expert_bs32_20k/checkpoints/020000`.
-- 하지 않은 것: 학습 · 파인튜닝 · 데이터 수정 · 로봇 구동 · GPU 사용. 실행 중이던 sampling_ablation 큐 (A2_s2001 학습) 에는 손대지 않았다. 모든 계산은 `nice -n 19`.
-- 출처 표시: [자체 실험] d2 데이터 · d2 실물 실행. [SO-101 외부 실험] aswinkumar99 공개 데이터. [논문] 08 문서에 제목 · 링크.
+- 대상: d15 = SO-101 + LeRobot 0.6.2, π0.5 expert-only (vision frozen) 학습 데이터 256편 (T1-K 64 · T1-R 64 · T3-K 64 · T3-R 64; 123,342 프레임, 30 fps). 체크포인트 `d2/train/32_20000/pi05_expert_bs32_20k/checkpoints/020000`.
+- 하지 않은 것: 학습 · 파인튜닝 · 데이터 수정 · 로봇 구동 · GPU 사용. 실행 중이던 a10(옛 sampling_ablation) 큐 (m10(옛 A2_s2001) 학습) 에는 손대지 않았다. 모든 계산은 `nice -n 19`.
+- 출처 표시: [자체 실험] d15 데이터 · d15 실물 실행. [SO-101 외부 실험] aswinkumar99 공개 데이터. [논문] 08 문서에 제목 · 링크.
 
 ## 1. 데이터 정의 (확인된 사실)
 
@@ -51,19 +51,19 @@
 - [해석] 가장 부족한 상태는 '큰 접선 오차 (≥ 1 cm) 와 그 보정, 특히 왼쪽 방향' 이다. roll × 작은 오차는 충분하다.
 - [해석] 초기 자세 고정과 새 위치 실패의 인과는 데이터로 검정할 수 없다 (변이 없음).
 - [가설] 정책의 느린 pan 회전 → 사람에 없는 중간 상태 → 보정 시연 부재가 이어질 수 있다.
-- [제안] P0 정책 기준선 평가 16–24판 (새 위치, 라벨) → P1 정렬 오차 회복 시연 64–80편 (hover-offset 으로 시작, 좌우 · 크기 · roll 균형) → P3 시작 pan 다양화 32편 (검증) → P4 위치 밀도 32편. sampling_ablation A2/A2r 결과도 먼저 본다.
+- [제안] P0 정책 기준선 평가 16–24판 (새 위치, 라벨) → P1 정렬 오차 회복 시연 64–80편 (hover-offset 으로 시작, 좌우 · 크기 · roll 균형) → P3 시작 pan 다양화 32편 (검증) → P4 위치 밀도 32편. a10 A2/A2r 결과도 먼저 본다.
 
 ## 5. 누락 · 한계
 
 - 속도 · 전류 · 온도 미기록. 큐브 실측 좌표 · 베이스 실측 없음.
-- d2 정책 실물 실행은 2 실행 5판뿐이고, 성공 판정이 없다. 새 위치 판은 1판이다.
+- m06(옛 d2) 정책 실물 실행은 2 실행 5판뿐이고, 성공 판정이 없다. 새 위치 판은 1판이다.
 - URDF 옆 오프셋 부호는 데이터 적합으로 정했다 (물리 실측 확인 안 됨).
 - 외부 연구는 관절만 비교했다. 물체 위치 · 영상은 쓰지 않았다.
 
 ## 6. 재현
 
 ```bash
-cd ~/so101_runs/main_k8/d2/data_coverage_audit/scripts
+cd ~/so101_runs/projects/03_k8_relayout/a12_k8_coverage_audit/scripts
 R="env PYTHONDONTWRITEBYTECODE=1 nice -n 19 $HOME/so101-env/bin/python"
 $R a00_tcp_model.py      # 베이스 재적합 + TCP 모델 (a00_*.json) — 다른 스크립트보다 먼저
 $R a01_inventory.py      # 스키마 · 주기 · 영상 표본 · 큐브 표
@@ -76,7 +76,7 @@ python3 make_reports.py                      # notes/*.md + _facts/*.md → 최�
 
 입력 (읽기만): `d2/dataset`, `main_k8/redbox_*/{layout.csv,qa/positions.csv,qa_report.md}`, `~/.local/state/record_ui/record_2026102[23]_*`, `d2/vision_probe/labels_v2.csv`,
 `d2/diag_grasp_bias/{common.py,fk_fit.json,grasp_train.csv,grasp_eval.csv}`, `d2/action_bottleneck/c5_*`, `d2/sampling_ablation/s1_cells.csv`, `d2/eval/rollouts/*`,
-`~/so101_runs/reference/aswinkumar99_so101_pick_place`, `~/so101_boxpick/config/redbox8_layouts.yaml`, URDF `~/Ros2/ros2_ws/src/twin_description/urdf/so101_new_calib.urdf`.
+`~/so101_runs/common/external/aswinkumar99_so101_pick_place`, `~/code/so101_boxpick/config/redbox8_layouts.yaml`, URDF `~/Ros2/ros2_ws/src/twin_description/urdf/so101_new_calib.urdf`.
 
 ## 7. 파일
 

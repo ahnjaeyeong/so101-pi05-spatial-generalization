@@ -1,4 +1,4 @@
-# 배치표 — practice/redbox_t2k_pilot (`t2_known`)
+# 배치표 — projects/02_rb_redbox/t02_rb_t2k (`t2_known`)
 
 - 과제 문장: "put all the red cubes in the brown box"
 - 그룹 `t2_known` · T2 · Known · 목표 유효 4편 · seed 1201 · 만든 시각 2026-10-14 10:32:18 · layout_plan.py v1

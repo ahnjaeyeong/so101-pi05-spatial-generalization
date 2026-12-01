@@ -1,7 +1,7 @@
-# sgft01 010000 실물 평가 분석 — 2026-11-09
+# m12(옛 sgft01) 010000 실물 평가 분석 — 2026-11-09
 
 - run `eval/rollouts/20261109_100345_10k_t01_02_03_04_05_06_07_08_ft_series` (10:03–10:19, 모델 1 회 로딩, 판 사이 처음 자세 자동 복귀 10/10 회 성공 · 시작 자세와 최대 2.02°).
-- 모델 sgft01 010000 (SHA-256 7da73701…78797327) = d2 020000 → practice/sg50_pilot3 ep3–42 (40 편) expert-only 10000 스텝.
+- 모델 m12 010000 (SHA-256 7da73701…78797327) = m06(옛 d2) 020000 → projects/05_sg_spatial/d18_sg_p3 ep3–42 (40 편) expert-only 10000 스텝.
 - 추론: num_inference_steps 5 · RTC EXP execution_horizon 20 · queue_threshold 30 · max_relative_target 8 · arm_filter off · rollout_guard warn · r2_safety stop · fault_latch stop.
 - 판정: 사람 (eval_ui P/F). 메모 없음. 시작 자세 S0 (end_state initial_position: pan −5.6 · lift −102.9 · elbow 96.0 · wflex 77.8 · wroll 90.8 · grip 1.4).
 - 분석 (`scripts/sg_real_analyze.py` · `sg_real_more.py`, 결과 `reports/data/*.json`, 장면 표 `reports/frames_extracted/` — 원본 영상에서 추출, `EXTRACTED.csv`).
@@ -50,9 +50,9 @@
 
 ## 3. 오프라인 시험과 같이 보기 (참고 — 실물 결과와 섞지 않음)
 
-- 오프라인 시각 의존 시험 (`practice/sg50_pilot3/train/sgft01_p3_10k_s2001/eval/vis_results.md`, [반사실] 영상 바꿈): 10000 은 front → 숄더팬 이득 0.93, 손목 좌우 → pan 이득 +13.9 (사람 +34.1), 손목 앞뒤 → wflex +2.0 (사람 +18.6), 손목 크기 → lift +0.2 (사람 −42.7), 프레임 밖으로 밀어도 닫기 비율 그대로.
+- 오프라인 시각 의존 시험 (`projects/05_sg_spatial/d18_sg_p3/train/m12_sg_p3_ft_10k/eval/vis_results.md`, [반사실] 영상 바꿈): 10000 은 front → 숄더팬 이득 0.93, 손목 좌우 → pan 이득 +13.9 (사람 +34.1), 손목 앞뒤 → wflex +2.0 (사람 +18.6), 손목 크기 → lift +0.2 (사람 −42.7), 프레임 밖으로 밀어도 닫기 비율 그대로.
 - 실물에서 판정 F 6 판 중 K8 2 · HU7 · U1 은 손목 화면에서 큐브가 아래쪽 (dv +) 에 머문 채 닫기를 반복 (위치를 고치지 않음), U7 은 처음 숄더팬 방향이 반대, K2 는 옮기는 중 놓침.
 
 ## 4. 한계
-- n = 8, 모델 1 개, 각도 0° 만, 사람 판정 · 메모 없음. HU3 미시험 · K8 중복. d2 020000 기준선 없음 (d2 는 S0 시작 · 진행 순서로 학습되지 않음).
+- n = 8, 모델 1 개, 각도 0° 만, 사람 판정 · 메모 없음. HU3 미시험 · K8 중복. m06 020000 기준선 없음 (d15(옛 d2) 는 S0 시작 · 진행 순서로 학습되지 않음).
 - 닫기 순간 · 잡힘은 그리퍼 명령 · 상태 값으로 정함 (그리퍼 명령이 떨려 '닫기 시도' 횟수가 과대). 큐브 이동은 front 검출 (팔에 가리면 미확인).

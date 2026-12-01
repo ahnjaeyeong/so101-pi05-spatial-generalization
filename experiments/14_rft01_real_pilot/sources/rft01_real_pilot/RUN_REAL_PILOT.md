@@ -1,9 +1,9 @@
-# rft01 실물 파일럿 — 사용자 실행 순서
+# m11(옛 rft01) 실물 파일럿 — 사용자 실행 순서
 
 작성 2026-11-05.
 - **아래 2 · 3 단계 명령은 팔에 토크를 걸고 정책이 팔을 움직인다. 사용자가 직접 터미널에서 실행한다.**
 - Claude 는 로봇 · 카메라에 연결하지 않았고, 실물 실행을 시작하지 않았다.
-- 명령은 기존 d2 / R2 실물 평가 체계 (`scripts/eval_ui.py` + R2 세션 shim + `r2_safety`) 를 그대로 쓴다. 새로 더한 것은 `fault_latch` (추론 오류 래치) 하나뿐이다.
+- 명령은 기존 d15(옛 d2) / R2 실물 평가 체계 (`scripts/eval_ui.py` + R2 세션 shim + `r2_safety`) 를 그대로 쓴다. 새로 더한 것은 `fault_latch` (추론 오류 래치) 하나뿐이다.
 - 근거와 검증 결과는 `README.md`.
 
 ## 0. 시행표 (`config/pilot_plan.csv`)
@@ -12,8 +12,8 @@
 
 | 시행 | Phase | 쌍 | 모델 | 자리 | 각도 |
 |---|---|---|---|---|---|
-| 1 | 2 (첫 안전 확인) | P1 | **FT** rft01 001000 | K3 | 0 |
-| 2 | 3 | P1 | BL d2 020000 | K3 | 0 |
+| 1 | 2 (첫 안전 확인) | P1 | **FT** m11 001000 | K3 | 0 |
+| 2 | 3 | P1 | BL m06(옛 d2) 020000 | K3 | 0 |
 | 3 | 3 | P2 | BL | K1 | 0 |
 | 4 | 3 | P2 | FT | K1 | 0 |
 | 5 | 3 | P3 | FT | K3 | R30 ↻ |
@@ -22,7 +22,7 @@
 | 8 | 3 | P4 | FT | K1 | L30 ↺ |
 
 - K1 = (−8.5, 26.5) cm, 큐브 방위 약 −35.5°. K3 = (−8.5, −3.5) cm, 약 +32.9°.
-- 각도: 0 = 큐브 면이 로봇 정면과 나란히, R30 = 위에서 볼 때 시계 방향 30°, L30 = 반시계 30° (d2 규칙: 0 = ±15°, L30 = +15…+37.5°, R30 = −15…−37.5°).
+- 각도: 0 = 큐브 면이 로봇 정면과 나란히, R30 = 위에서 볼 때 시계 방향 30°, L30 = 반시계 30° (d15 규칙: 0 = ±15°, L30 = +15…+37.5°, R30 = −15…−37.5°).
 - 시행 1 은 K3 이다. 과거 −109° Pan 이탈 (A0 · B1) 은 두 번 모두 K1 에서 나왔다.
 
 ## 1. 실행 전 점검 (사용자, 매 실행 전)
@@ -40,9 +40,9 @@
    - Leader 는 이 평가에서 쓰지 않는다.
 3. 작업공간:
    - 팔 반경 안에 큐브 1 개와 상자만 둔다. 손 · 케이블 · 다른 빨간 물체를 치운다.
-   - 상자 · 카메라 위치는 d2 평가 때 그대로 둔다. 분석이 카메라 이동 ≤ 6 px 를 점검한다.
+   - 상자 · 카메라 위치는 d15 평가 때 그대로 둔다. 분석이 카메라 이동 ≤ 6 px 를 점검한다.
    - K1 쪽 (로봇 기준 왼쪽, pan −) 으로 팔이 크게 돌 수 있다 (과거 −109°). pan 끝 쪽 공간도 비운다.
-4. 팔 시작 자세는 기존 d2 평가와 같은 쉬는 자세 (접은 자세) 다. eval_ui 는 연결 순간 자세를 '처음 자세' 로 잡는다. `pose_check` 는 기록만 한다.
+4. 팔 시작 자세는 기존 d15 평가와 같은 쉬는 자세 (접은 자세) 다. eval_ui 는 연결 순간 자세를 '처음 자세' 로 잡는다. `pose_check` 는 기록만 한다.
 5. 카메라 자동 노출 · 자동 WB: eval_ui 점검 줄에 ⚠ 가 없어야 한다.
 
 ## 2. Phase 2 — 시행 1 (FT 1 회, 첫 안전 확인)
@@ -50,7 +50,7 @@
 옵션만 먼저 확인한다 (팔 · 카메라 연결 없음):
 
 ```bash
-CHECK=1 ~/so101_runs/main_k8/rft01_real_pilot/scripts/run_trial.sh 1
+CHECK=1 ~/so101_runs/projects/04_r12_recovery/e03_r12_m11_pilot/scripts/run_trial.sh 1
 ```
 
 - `CHECK_OK ... RTCConfig(... EXP ... execution_horizon=20) ... queue_threshold=30 ... max_relative_target=8.0 ... arm_filter=False ... guard=warn` 가 나와야 한다.
@@ -58,7 +58,7 @@ CHECK=1 ~/so101_runs/main_k8/rft01_real_pilot/scripts/run_trial.sh 1
 실행:
 
 ```bash
-~/so101_runs/main_k8/rft01_real_pilot/scripts/run_trial.sh 1
+~/so101_runs/projects/04_r12_recovery/e03_r12_m11_pilot/scripts/run_trial.sh 1
 ```
 
 - 스크립트가 게이트와 체크포인트 SHA-256 (약 7 s) 을 확인한 뒤 eval_ui 를 띄운다.
@@ -90,8 +90,8 @@ CHECK=1 ~/so101_runs/main_k8/rft01_real_pilot/scripts/run_trial.sh 1
 eval_ui 가 끝나면 (프롬프트로 돌아오면) 팔은 멈춘 자리에서 토크 유지 중이다.
 
 ```bash
-python3 ~/so101_runs/main_k8/rft01_real_pilot/scripts/safe_home.py --run <run 폴더> --check   # 팔 연결 없이 끝 자세 · 목표 확인
-python3 ~/so101_runs/main_k8/rft01_real_pilot/scripts/safe_home.py --run <run 폴더>           # ※ 팔이 움직임
+python3 ~/so101_runs/projects/04_r12_recovery/e03_r12_m11_pilot/scripts/safe_home.py --run <run 폴더> --check   # 팔 연결 없이 끝 자세 · 목표 확인
+python3 ~/so101_runs/projects/04_r12_recovery/e03_r12_m11_pilot/scripts/safe_home.py --run <run 폴더>           # ※ 팔이 움직임
 ```
 
 - safe_home 은 점검 H1–H7 을 보여 준다. 모두 PASS 일 때만 계획 표를 보여 주고 묻는다.
@@ -108,28 +108,28 @@ python3 ~/so101_runs/main_k8/rft01_real_pilot/scripts/safe_home.py --run <run �
 ### 시행 1 뒤 (로봇 연결 없음)
 
 ```bash
-~/so101_runs/main_k8/rft01_real_pilot/scripts/post_trial.sh <run 폴더>     # run_trial.sh 가 끝에 경로를 보여 줌. GPU 2–5 분
-python3 ~/so101_runs/main_k8/rft01_real_pilot/scripts/record_trial.py <run 폴더>
+~/so101_runs/projects/04_r12_recovery/e03_r12_m11_pilot/scripts/post_trial.sh <run 폴더>     # run_trial.sh 가 끝에 경로를 보여 줌. GPU 2–5 분
+python3 ~/so101_runs/projects/04_r12_recovery/e03_r12_m11_pilot/scripts/record_trial.py <run 폴더>
 ```
 
 - record_trial.py 는 [기록] · [자동 후보] 값을 보여 준 뒤 기본값 없이 묻는다: 첫 파지 · 빈 파지 · Pan 반전 · Wrist 재획득 · 최종 성공 · 중단 · 개입 · 이유 · 메모.
 - 시행 1 에서 비정상 Pan (목표를 크게 지나쳐 계속 회전), 그리퍼 이상 행동, 종료 기능 (→ · 자동 종료 · 복귀) 이상이 **없으면**:
 
   ```bash
-  ~/so101_runs/main_k8/rft01_real_pilot/scripts/gate.sh go "시행 1 확인: <본 것>"
+  ~/so101_runs/projects/04_r12_recovery/e03_r12_m11_pilot/scripts/gate.sh go "시행 1 확인: <본 것>"
   ```
 
 - **문제가 있으면**:
 
   ```bash
-  ~/so101_runs/main_k8/rft01_real_pilot/scripts/gate.sh stop "<이유>"
+  ~/so101_runs/projects/04_r12_recovery/e03_r12_m11_pilot/scripts/gate.sh stop "<이유>"
   ```
 
   run_trial.sh 는 `results/STOP` 이 있으면 실행하지 않는다.
 
 ## 3. Phase 3 — 시행 2–8
 
-한 번에 이어서 하려면 (11-05 v3.1): `~/so101_runs/main_k8/rft01_real_pilot/scripts/run_series.sh`
+한 번에 이어서 하려면 (11-05 v3.1): `~/so101_runs/projects/04_r12_recovery/e03_r12_m11_pilot/scripts/run_series.sh`
 - 남은 시행을 모델별 세션으로 (모델당 로딩 1 회). 판마다 P/F → (→) → 팔 (5 관절) 시작 자세 복귀 15°/s → 그리퍼 시작 값 → 다음 판.
 - 시행 9–16 (11-05 추가): Unknown U2 L30 · U7 45 · U8 0 · U1 R30 (R2 진단과 같은 좌표 · 각도) × FT (9–12) · BL (13–16).
   지금 상태에서 순서: FT 세션 (8 · 9 · 10 · 11 · 12) → BL 세션 (13 · 14 · 15 · 16). 모델 교대 아님.
@@ -143,9 +143,9 @@ python3 ~/so101_runs/main_k8/rft01_real_pilot/scripts/record_trial.py <run 폴�
 같은 명령을 번호만 바꿔 순서대로 실행한다. 매 시행 뒤 `safe_home.py` (팔 쉬는 자세) → `post_trial.sh` → `record_trial.py`.
 
 ```bash
-~/so101_runs/main_k8/rft01_real_pilot/scripts/run_trial.sh 2
+~/so101_runs/projects/04_r12_recovery/e03_r12_m11_pilot/scripts/run_trial.sh 2
 # … post_trial.sh · record_trial.py
-~/so101_runs/main_k8/rft01_real_pilot/scripts/run_trial.sh 3
+~/so101_runs/projects/04_r12_recovery/e03_r12_m11_pilot/scripts/run_trial.sh 3
 # …
 ```
 

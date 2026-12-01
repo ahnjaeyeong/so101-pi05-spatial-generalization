@@ -37,7 +37,7 @@ lag = 속도 상호상관 최대 지연 (프레임, 0–15). err = action − st
 
 ```python
 import pandas as pd
-L = pd.read_parquet("~/so101_runs/main_k8/d2/data_coverage_audit/02_servo_timeline.parquet")
+L = pd.read_parquet("~/so101_runs/projects/03_k8_relayout/a12_k8_coverage_audit/02_servo_timeline.parquet")
 pan = L[(L.episode_id == 5) & (L.servo_name == "shoulder_pan")]          # 한 판의 pan
 # 그 프레임 영상: dataset/<front_video> 를 front_video_ts 초에서 해독
 ```

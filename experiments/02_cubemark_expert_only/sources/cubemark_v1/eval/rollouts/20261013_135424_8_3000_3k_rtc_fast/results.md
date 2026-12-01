@@ -1,6 +1,6 @@
 # 평가 20261013_135424_8_3000_3k_rtc_fast
 
-- 세션: `main/cubemark_v1` · 체크포인트: `train/8_3000/pi05_expert_bs8_3k/checkpoints/003000` · tag `rtc_fast`
+- 세션: `projects/01_cm_cubemark/d03_cm_v1` · 체크포인트: `train/8_3000/pi05_expert_bs8_3k/checkpoints/003000` · tag `rtc_fast`
 - 과제: "Pick up the red cube and place it on the X mark."
 - 추론: `--policy.num_inference_steps=5 --inference.type=rtc --inference.rtc.execution_horizon=20 --inference.queue_threshold=40`
 - 시작: 2026-10-13 13:54 · 끝: 2026-10-13 14:11

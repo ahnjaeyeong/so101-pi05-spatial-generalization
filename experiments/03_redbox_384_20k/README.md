@@ -9,7 +9,7 @@
 ## 목적
 - [가설, 메모리] 고정 위치(Known)와 자유 배치(Random)를 같은 수로 모아 위치 일반화 비교, 그룹당 유효 64편.
 
-## 데이터셋 — redbox_all (`oxr/so101_redbox_all`), 2.5 cm 큐브
+## 데이터셋 — d10(옛 redbox_all) (`oxr/so101_redbox_all`), 2.5 cm 큐브
 | 그룹 | 편 | 프레임 | 구성 |
 |---|---|---|---|
 | T1-K | 64 | 27,984 | 빨강 1, K1–K4 각 16 |
@@ -48,4 +48,4 @@
 첫 실물에서 진동과 파지 실패 → EXP-04.
 
 ## 원본 자료
-[`sources/`](sources/) (세션 notes·qa_report·layout, train 스크립트, census, reference 비교), 원본 `/home/user/so101_runs/main/redbox_*`, `/home/user/so101_runs/main/redbox_all/`.
+[`sources/`](sources/) (세션 notes·qa_report·layout, train 스크립트, census, reference 비교), 원본 `/home/user/so101_runs/main/redbox_*`, `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/`.

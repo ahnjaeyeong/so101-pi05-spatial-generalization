@@ -7,10 +7,10 @@
 
 | 항목 | 확인 내용 |
 |---|---|
-| 기록 저장소 | `~/so101-pi05-spatial-generalization` 브랜치 `records/handoff-20261105` (3180138, 깨끗함). README · CLAUDE.md · HANDOFF.md · EXP-11 읽음 |
+| 기록 저장소 | `~/code/so101-pi05-spatial-generalization` 브랜치 `records/handoff-20261105` (3180138, 깨끗함). README · CLAUDE.md · HANDOFF.md · EXP-11 읽음 |
 | 기록 저장소 사본 | `experiments/11_r1_r2_recovery/sources/r1_r2_collection/tools/r12_viewer.py` · `r12_wrist_zone.py` = 로컬 원본과 바이트 동일 (diff 없음). 실행은 로컬 원본으로 함 |
-| 실행 수집 도구 | `~/so101_runs/main_k8/r1_r2_collection` (로컬 git, 작업 전 브랜치 `ui-collector-schematic` 7e0904e, 깨끗함) |
-| 녹화 엔진 | `~/so101_boxpick/scripts/record_ui.py` (pty · 배너 · 후처리) → `tools/r12_record_entry.py` 가 lerobot 0.6.2 `record()` 를 그대로 부름 |
+| 실행 수집 도구 | `~/code/so101_ui` (로컬 git, 작업 전 브랜치 `ui-collector-schematic` 7e0904e, 깨끗함) |
+| 녹화 엔진 | `~/code/so101_boxpick/scripts/record_ui.py` (pty · 배너 · 후처리) → `tools/r12_record_entry.py` 가 lerobot 0.6.2 `record()` 를 그대로 부름 |
 | 영상 공유 구조 | 녹화 루프가 매 틱 부르는 `log_visualization_data` 자리 (Tap) 가 2 틱마다 front · wrist 원본 프레임을 `/dev/shm/r12_live_<run>/frames.u8` (memmap) 에, 3 틱마다 `status.json` 을 씀. 화면 프로세스는 이것만 읽음 (카메라 · 로봇을 열지 않음) |
 | 실행 중 프로세스 | 작업 시작 · 시험 때 `lerobot` · `eval_ui` · `r12_collect` 실행 없음 (`pgrep` 확인), GPU 0 % |
 
@@ -24,7 +24,7 @@
 | `tools/sg_viewer.py` (새) | SG50 화면. 한 장의 그림을 창 크기에 맞춰 다시 그림. `--render` (창 없이 PNG) · `--bench` (시험) |
 | `tools/sg_plan.py` (새) | 위치 × 시작 자세 계획 (`planner: sg50`), 배치표 `sg_plan.csv/md`, 판 기록 `sg_episodes.csv`, `split` |
 | `tools/sg_cam_preview.py` (새) | 카메라만 미리보기 (로봇 연결 · 토크 · 녹화 없음) |
-| `config/sg50.yaml` (새) | `extends: r12_scenarios.yaml`. 그룹 `sg50_pilot` (4) · `sg50_main` (48), 시나리오 SG-P0…P3, 시작 자세 · 위치 · 평가 전용 자리 · 스티커 · 파지 절차 칸 |
+| `config/sg50.yaml` (새) | `extends: r12_scenarios.yaml`. 그룹 `t12(옛 sg50_pilot)` (4) · `sg50_main` (48), 시나리오 SG-P0…P3, 시작 자세 · 위치 · 평가 전용 자리 · 스티커 · 파지 절차 칸 |
 | `tools/r12_common.py` (+4줄) | `make_plan`: 그룹 `planner: sg50` 일 때만 `sg_plan.make_rows` |
 | `tools/r12_collect.py` (+~30줄) | 설정 `viewer: sg` 일 때만 `sg_viewer.py` 실행 · SG 터미널 배너 · 실행 sidecar 에 보정 해시 (`sg50_calib`) · `plan`/`sync` 뒤 `sg_plan` 기록. 다른 그룹은 이전과 같은 길 |
 | `tests/test_sg_sticker.py` · `test_sg_preview.py` · `test_sg_perf.py` · `shot_sg.py` (새) | 시험 · 화면 예시 |
@@ -66,7 +66,7 @@
 ## 5. 기록 (원본 데이터 형식 그대로, 별도 파일)
 
 - 학습 dataset (`<세션>/dataset`) = lerobot 0.6.2 record 그대로. 영상에 아무것도 합성하지 않는다.
-- `<세션>/sg_plan.csv · sg_plan.md` — 배치표 (판마다 시작 자세 · 목표 관절값 · 큐브 자리 · 좌표 · 확정 여부 · d2 학습 위치 여부 · 회전 0° 정의 · 방향 · 손목 필요 회전 참고값 · 평가 자리까지 거리 · 스티커 · split).
+- `<세션>/sg_plan.csv · sg_plan.md` — 배치표 (판마다 시작 자세 · 목표 관절값 · 큐브 자리 · 좌표 · 확정 여부 · d15(옛 d2) 학습 위치 여부 · 회전 0° 정의 · 방향 · 손목 필요 회전 참고값 · 평가 자리까지 거리 · 스티커 · split).
 - `<세션>/sg_episodes.csv` — 저장된 판마다 (r12_episodes.csv + 계획 + 설정): episode_id · 수집 조건 · 시작 자세 ID · **실제 시작 관절값** (녹화 첫 프레임 팔로워) · 목표와 최대 차이 · 벗어난 관절 · 큐브 자리 · 계획 좌표 · front 측정 좌표 · 회전 계획/정의 · 스티커 조건 · front H / 설정 / follower · leader 보정 sha (녹화 시작 때 sidecar 기록) · 첫 파지 성공 · 최종 성공 · `grasp_outcome` (first_grasp / success_after_retry / failed / 미입력) · 재시도 수 · 재파지 · 재정렬 여부 · 메모 · 계획 상태 (excluded 면 사유) · split · 스티커 검출 요약 · 프레임 · loop Hz · 카메라 반복 · 코드 버전 · run_id · attempt_id.
 - 실패 · 수정 판은 지우거나 성공으로 바꾸지 않는다: 결과 3 = failed, 2 = success_after_retry, `exclude` 는 계획 상태만 바꾸고 dataset 은 그대로 (재촬영 줄 추가).
 - `<세션>/sg_sticker/ep###.csv` (`annotate`, 녹화 뒤): episode_index · frame_index · timestamp (dataset 과 같은 frame_index/30) · 상태 · 이유 · 스티커 u, v, px · 넓이 · 큐브 u, v, 넓이 · 후보 수 · 참조 버전 · du · dv · 영역 안 · 크기 비 · 검출 버전 · 파라미터 sha. `summary.json` 에 파라미터 · 참조 전문. dataset 영상은 읽기만.
@@ -76,63 +76,63 @@
 
 ### 6.1 고정 조건
 - 큐브 회전각 0° = `redbox8_layouts.yaml` angles 정의: **로봇에 가장 가까운 면의 모서리와 로봇 좌우축 (탁자 C 좌표 y 축) 이 이루는 예각 = 0** (위에서 볼 때). wrist_roll 0° 가 아니다. 0° 큐브라도 큐브 방향 (bearing) 에 따라 필요한 손목 회전이 다르다: wrap90(0 − bearing) → K7 +19.5°, K8 −20.8°, K2 −1.3° (check_dataset roll_check 정의, + 반시계).
-- 큐브 2.5 cm, 과제 문장 d2 와 같음, lerobot 옵션 d2 와 같음 (r12_collect 가 만듦), 카메라 640×480 MJPG 30 fps.
+- 큐브 2.5 cm, 과제 문장 d15 와 같음, lerobot 옵션 d15 와 같음 (r12_collect 가 만듦), 카메라 640×480 MJPG 30 fps.
 - 스티커 면 · 크기 · 고정 턱 · 여는 단계 = `config/sg50.yaml` `sg50.sticker` · `grasp_protocol` 칸 (빈칸 = 화면 · 기록에 "미정"). **사용자 예비 시연으로 확인 뒤 채움** (§9).
 
 ### 6.2 시작 자세 (모두 녹화된 관절값에서 가져옴)
 | ID | 이름 | 목표 (pan lift elbow wflex wroll grip) | 출처 | 상태 |
 |---|---|---|---|---|
-| P0 | 쉬는 자세 | −4.3 −102.9 95.3 65.5 2.5 1.2 | d2 256편 첫 프레임 평균 | d2 와 같음 |
+| P0 | 쉬는 자세 | −4.3 −102.9 95.3 65.5 2.5 1.2 | d15 256편 첫 프레임 평균 | d15 와 같음 |
 | P1 | 접은 채 Pan 로봇 왼쪽 | −55 −103 95 70 2 1.2 | R1 파일럿 시작 ep4 (−65.5) · ep6 (−53.5) | 후보 |
 | P2 | 접은 채 Pan 로봇 오른쪽 | 55 −103 96 64 1.2 1.2 | R1 파일럿 시작 ep5 (+67.7) · ep7 (+56.5) | 후보 |
-| P3 | 상자 위 | −0.7 34.1 −40.1 70.3 6.7 1.2 | d2 256편 놓기 순간 중앙값 (그때 그리퍼 12.6 → 시작은 닫힘 제안) | 후보 |
+| P3 | 상자 위 | −0.7 34.1 −40.1 70.3 6.7 1.2 | d15 256편 놓기 순간 중앙값 (그때 그리퍼 12.6 → 시작은 닫힘 제안) | 후보 |
 - 허용 범위 (화면 ✓) 는 설정 `tol`. 벗어나도 녹화는 막지 않는다. 실제 값은 판마다 기록. 안전 BLOCK 은 r12 그대로 (NaN · |pan| > 95 · Pan 한계 10° · 리더−팔로워 > 25°).
 
 ### 6.3 위치
-- K1–K8: d2 격자 (확정, d2 Known 학습 K 마다 32편).
-- N1–N8: **계산 후보, 미확정**. 조건: d2 사람 파지 위치 256개 볼록 껍질 안 · 어려운 영역 (로봇 앞) ±2 cm 밖 · 평가 전용 자리 ≥ 3.5 cm · K 와 ≥ 5.5 cm · front y ≥ 105 px · 먼 점부터. 모두 d2 Random 큐브 위치에서 0.0–1.6 cm (= d2 Random 학습 위치 근처).
-- 평가 전용 자리 (수집에서 뺌): H U1–U8 (`redbox8_heldout_h.yaml`, 좌표 미확정) + 파일럿 U (rft01 · r2 진단: (−6.5,15.5) (−8.5,−7.0) (−15.5,2.0) (−20.5,26.5)). 새 위치 (N) 는 계획 때 ≥ 3.5 cm 검사, 어기면 계획 거부. K 는 이미 d2 학습 위치라 검사에서 뺌 (K2 ↔ H U3 2.9 cm · K1/K3/K4/K8 ↔ 파일럿 U 3.5 cm).
+- K1–K8: d15 격자 (확정, d15 Known 학습 K 마다 32편).
+- N1–N8: **계산 후보, 미확정**. 조건: d15 사람 파지 위치 256개 볼록 껍질 안 · 어려운 영역 (로봇 앞) ±2 cm 밖 · 평가 전용 자리 ≥ 3.5 cm · K 와 ≥ 5.5 cm · front y ≥ 105 px · 먼 점부터. 모두 d15 Random 큐브 위치에서 0.0–1.6 cm (= d15 Random 학습 위치 근처).
+- 평가 전용 자리 (수집에서 뺌): H U1–U8 (`redbox8_heldout_h.yaml`, 좌표 미확정) + 파일럿 U (m11(옛 rft01) · r2 진단: (−6.5,15.5) (−8.5,−7.0) (−15.5,2.0) (−20.5,26.5)). 새 위치 (N) 는 계획 때 ≥ 3.5 cm 검사, 어기면 계획 거부. K 는 이미 d15 학습 위치라 검사에서 뺌 (K2 ↔ H U3 2.9 cm · K1/K3/K4/K8 ↔ 파일럿 U 3.5 cm).
 
 ### 6.4 배치표
-- 예비 `practice/sg50_pilot` 4편: ep0 K2·P0 · ep1 K7·P1 · ep2 K8·P2 · ep3 K5·P3 (확정 K 만).
-- 본 `main_k8/sg50_main` 48편 = 위치 16 × 시작 자세 3 (위치마다 방향 순서로 한 자세씩 빠짐 → 자세마다 12, 위치마다 3). 같은 위치 연속 없음, 같은 자세 3 연속 없음 (seed 5201).
-- 전체 표: `~/so101_runs/main_k8/sg50_main/sg_plan.md` · `sg_plan.csv`.
+- 예비 `projects/05_sg_spatial/t12_sg_sg50_p1` 4편: ep0 K2·P0 · ep1 K7·P1 · ep2 K8·P2 · ep3 K5·P3 (확정 K 만).
+- 본 `projects/05_sg_spatial/_plans/sg50_main` 48편 = 위치 16 × 시작 자세 3 (위치마다 방향 순서로 한 자세씩 빠짐 → 자세마다 12, 위치마다 3). 같은 위치 연속 없음, 같은 자세 3 연속 없음 (seed 5201).
+- 전체 표: `~/so101_runs/projects/05_sg_spatial/_plans/sg50_main/sg_plan.md` · `sg_plan.csv`.
 - split 기본 `train_candidate`. 평가용으로 떼려면 **학습 전에** `sg_plan.py split --to eval_holdout` (sg_split.json 에 사유 · 시각).
 
 ## 7. 명령 (실제 도움말 · 코드 · preview 시험으로 확인)
 
 ```bash
-C=~/so101_runs/main_k8/r1_r2_collection; PY=~/so101-env/bin/python; CFG=$C/config/sg50.yaml
+C=~/code/so101_ui; PY=~/so101-env/bin/python; CFG=$C/config/sg50.yaml
 
 # 0) 로봇 없이 화면 · 흐름 연습 (가짜 녹화기가 기존 영상 재생, 임시 폴더, dataset 안 만듦)
-$PY $C/tools/r12_collect.py preview --config $CFG --group sg50_pilot --episodes 2 --scale 0.9
+$PY $C/tools/r12_collect.py preview --config $CFG --group t12 --episodes 2 --scale 0.9
 
 # 1) 카메라만 미리보기 (로봇 연결 · 토크 · 녹화 없음) — 스티커 붙인 큐브를 손목 카메라 앞에 두고 검출 확인. Ctrl+C 로 끝
 $PY $C/tools/sg_cam_preview.py --scale 0.9
 
 # 2) 예비 녹화 4편 (사용자 실행 · 토크 켜짐) — 녹화 전 점검 질문에 Enter 로 답함
-$PY $C/tools/r12_collect.py record --session practice/sg50_pilot --config $CFG --scale 0.9
+$PY $C/tools/r12_collect.py record --session projects/05_sg_spatial/t12_sg_sg50_p1 --config $CFG --scale 0.9
 
 # 3) 예비 확인 (읽기만): 진행 · 품질 검사 · 스티커 프레임별 검출 · 판 기록
-$PY $C/tools/r12_collect.py status --session practice/sg50_pilot --config $CFG
-$PY $C/tools/r12_collect.py qa     --session practice/sg50_pilot --config $CFG
-$PY $C/tools/sg_sticker.py annotate --session practice/sg50_pilot
-$PY $C/tools/sg_plan.py episodes --session practice/sg50_pilot
-#    review 영상: ~/so101_runs/practice/sg50_pilot/review_videos/episode_00N.mp4 (record 후처리가 만듦)
+$PY $C/tools/r12_collect.py status --session projects/05_sg_spatial/t12_sg_sg50_p1 --config $CFG
+$PY $C/tools/r12_collect.py qa     --session projects/05_sg_spatial/t12_sg_sg50_p1 --config $CFG
+$PY $C/tools/sg_sticker.py annotate --session projects/05_sg_spatial/t12_sg_sg50_p1
+$PY $C/tools/sg_plan.py episodes --session projects/05_sg_spatial/t12_sg_sg50_p1
+#    review 영상: ~/so101_runs/projects/05_sg_spatial/t12_sg_sg50_p1/review_videos/episode_00N.mp4 (record 후처리가 만듦)
 
 # 4) (선택) 정렬 참고 — 예비 시연에서 맞게 정렬된 장면 시각을 골라
-$PY $C/tools/sg_sticker.py set-ref --session practice/sg50_pilot --episode 0 --t 6.4 --kind box --note "예비 ep0 닫기 직전"
+$PY $C/tools/sg_sticker.py set-ref --session projects/05_sg_spatial/t12_sg_sg50_p1 --episode 0 --t 6.4 --kind box --note "예비 ep0 닫기 직전"
 
 # 5) 본 수집 (사용자 실행) — 8편씩 나눠도 됨 (이어 찍기 자동)
-$PY $C/tools/r12_collect.py record --session main_k8/sg50_main --config $CFG --num 8 --scale 0.9
+$PY $C/tools/r12_collect.py record --session projects/05_sg_spatial/_plans/sg50_main --config $CFG --num 8 --scale 0.9
 
 # 6) 기록 정리
-$PY $C/tools/r12_collect.py label   --session main_k8/sg50_main --episode 5 --result 2 --notes "재정렬 1번"
-$PY $C/tools/r12_collect.py exclude --session main_k8/sg50_main --episodes 7 --reason "큐브 밀림"
-$PY $C/tools/r12_collect.py sync    --session main_k8/sg50_main --config $CFG     # r12_episodes.csv · sg_episodes.csv 다시
-$PY $C/tools/r12_collect.py qa      --session main_k8/sg50_main --config $CFG
-$PY $C/tools/sg_sticker.py annotate --session main_k8/sg50_main
-$PY $C/tools/sg_plan.py split --session main_k8/sg50_main --episodes 3,17 --to eval_holdout --reason "..."   # 학습 전에만
+$PY $C/tools/r12_collect.py label   --session projects/05_sg_spatial/_plans/sg50_main --episode 5 --result 2 --notes "재정렬 1번"
+$PY $C/tools/r12_collect.py exclude --session projects/05_sg_spatial/_plans/sg50_main --episodes 7 --reason "큐브 밀림"
+$PY $C/tools/r12_collect.py sync    --session projects/05_sg_spatial/_plans/sg50_main --config $CFG     # r12_episodes.csv · sg_episodes.csv 다시
+$PY $C/tools/r12_collect.py qa      --session projects/05_sg_spatial/_plans/sg50_main --config $CFG
+$PY $C/tools/sg_sticker.py annotate --session projects/05_sg_spatial/_plans/sg50_main
+$PY $C/tools/sg_plan.py split --session projects/05_sg_spatial/_plans/sg50_main --episodes 3,17 --to eval_holdout --reason "..."   # 학습 전에만
 ```
 - 녹화 키 (r12 그대로): → 다음/시작 · ← 버리기·다시 · Esc 종료 · 결과 1 첫 파지 성공 · 2 재파지·재정렬 뒤 성공 · 3 실패 · m 메모 · p 방금 판 다시 보기. 영상 창에서도 눌림 (F2 · F3 은 창 전용).
 - `label` · `exclude` 는 `--config` 를 받지 않는다 → 뒤에 `sync --config $CFG` 로 sg_episodes.csv 갱신.
@@ -142,8 +142,8 @@ $PY $C/tools/sg_plan.py split --session main_k8/sg50_main --episodes 3,17 --to e
 ### 8.1 검출 (`tests/test_sg_sticker.py`, 11/11 PASS)
 | 항목 | 결과 |
 |---|---|
-| N1 실제 d2 손목 프레임 (스티커 없음) 600장 | 거짓 검출 0 (no_cube 166 · none 434) |
-| 별도 측정: d2 손목 2 파일 15 프레임마다 8,224장 | 거짓 검출 0 (첫 기준에서 4건 = 큐브 아래 윤곽에 걸친 흰 조각 → '둘레의 껍질 안 비율' 기준 추가 뒤 0) |
+| N1 실제 d15 손목 프레임 (스티커 없음) 600장 | 거짓 검출 0 (no_cube 166 · none 434) |
+| 별도 측정: d15 손목 2 파일 15 프레임마다 8,224장 | 거짓 검출 0 (첫 기준에서 4건 = 큐브 아래 윤곽에 걸친 흰 조각 → '둘레의 껍질 안 비율' 기준 추가 뒤 0) |
 | 별도 측정: 회복 시연 RC ep0 · ep1 dataset (AV1) `annotate` 723장 | 검출 · 불확실 0 |
 | P1 [합성] 큐브 안 흰 사각형 24장 | 모두 검출, 중심 오차 최대 0.78 px (중앙 0.71) |
 | P2 [합성] 반사 줄 | 미검출 (작음) |
@@ -161,7 +161,7 @@ $PY $C/tools/sg_plan.py split --session main_k8/sg50_main --episodes 3,17 --to e
 r12_collect preview (가짜 녹화기, 기존 영상 재생) 로 SG 예비 그룹 2판: 준비 → 녹화 → 결과 2 + 메모 → 저장 → 다음 판 → 결과 1. 공유 메모리 실제 프레임으로 화면 그림 · `sg_episodes.csv` (자세 P0/P1, success_after_retry / first_grasp, 시작 관절값, 보정 해시, split) · `sg_plan.csv` · sidecar `sg50_calib` · dataset 없음 · Traceback 없음 · `~/so101_runs/main_k8` mtime 그대로. 터미널 배너에 R1/R2 안내 문구 없음 확인.
 
 ### 8.3 검출 표시 On/Off · 녹화 영향 (`tests/test_sg_perf.py`, PASS)
-실제 lerobot 0.6.2 `record()` + r12 Tap, 가짜 로봇 (장치 경로 /nonexistent · connect 차단 · 연결 전 가짜 assert) 이 실제 d2 front · wrist 프레임 (절반은 [합성] 스티커) 을 내보냄. 판 길이 12 s, 조건마다 2회 (2026-11-05 17:09 마지막 실행 값; 첫 실행도 같은 결과 — 늦은 틱 0, 359 = 359).
+실제 lerobot 0.6.2 `record()` + r12 Tap, 가짜 로봇 (장치 경로 /nonexistent · connect 차단 · 연결 전 가짜 assert) 이 실제 d15 front · wrist 프레임 (절반은 [합성] 스티커) 을 내보냄. 판 길이 12 s, 조건마다 2회 (2026-11-05 17:09 마지막 실행 값; 첫 실행도 같은 결과 — 늦은 틱 0, 359 = 359).
 
 | 조건 | 저장 프레임 = 녹화 중 센 프레임 | loop Hz | 늦은 틱 | frame_index 연속 · ts 1/30 | 화면 그리기 ms p50/p95 | 검출 ms p50/p95 | 검출 횟수 |
 |---|---|---|---|---|---|---|---|
@@ -177,7 +177,7 @@ r12_collect preview (가짜 녹화기, 기존 영상 재생) 로 SG 예비 그�
 - `sg_rec_no_sticker_1400x860.png`: 실제 프레임 그대로 → 미검출.
 - `sg_setup_pose_1400x860.png`: 준비 단계 · 시작 자세 목표와 차이 (주황).
 - `sg_stale_1400x860.png`: 영상 멈춤 띠 · 검출 표시 안 함.
-- 입력: d2 ep3 (T1K3) 11.47 s 의 같은 시각 front · wrist 원본 프레임 + 그 프레임 관절값. 스티커 = [합성]. 참조 = 화면 예시용 임시 파일.
+- 입력: d15 ep3 (T1K3) 11.47 s 의 같은 시각 front · wrist 원본 프레임 + 그 프레임 관절값. 스티커 = [합성]. 참조 = 화면 예시용 임시 파일.
 
 ### 8.5 기존 도구 회귀
 test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 · R2 접근 깊이 — **작업 전 커밋 7e0904e 에서도 같은 4개 실패**, R2 40편 설정 변경 뒤 시험이 갱신 안 됨) · test_guide 29/29 · test_pilot12 39/39 · test_recovery 30/30 · test_collector 53/53 · test_errors 6/6 · test_preview_flow 13/13 · test_entry_stub 19/19 · test_preview_pilot12 14/14 (`--stub-ds` 를 주면 파일럿 QA 항목이 실패 — 7e0904e 에서도 같음). `r12_collect.py check --config config/sg50.yaml` 문제 없음.
@@ -201,11 +201,11 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
 - 공유 메모리 프레임은 잠금 없이 씀 → 화면이 쓰는 도중 프레임을 읽으면 반쪽 프레임이 한 장 보일 수 있음 (기존 r12 구조와 같음, 기록 데이터와 무관).
 
 ## 11. 2026-11-05 17:14–17:26 실제 스티커 (카메라 미리보기, 사용자 실행)
-- 사용자가 `sg_cam_preview.py` 실행 · 그리퍼 닫힘 상태. 화면 프로세스의 공유 프레임을 읽기만 해서 저장 (카메라를 따로 열지 않음): `~/so101_runs/practice/sg50_pilot/sticker_ref/closed_*` (front · wrist 원본 PNG, 검출 표시 PNG, 화면 PNG, JSON).
+- 사용자가 `sg_cam_preview.py` 실행 · 그리퍼 닫힘 상태. 화면 프로세스의 공유 프레임을 읽기만 해서 저장 (카메라를 따로 열지 않음): `~/so101_runs/projects/05_sg_spatial/t12_sg_sg50_p1/sticker_ref/closed_*` (front · wrist 원본 PNG, 검출 표시 PNG, 화면 PNG, JSON).
 - 스티커 = 둥근 회색-흰 점 (지름 약 60 px), 큐브 로봇 쪽 면. 그늘진 면이라 밝기 V 113–127 · 채도 S 0–12 (p5–p95). 큐브 면 S 167 · V 131, 탁자 V 142.
 - 기본값 (V ≥ 150) 으로는 31/31 프레임 미검출 → `config/sg_sticker.json`: V ≥ 90 · 최소 넓이 비 0.012 · 둥근 정도 ≥ 0.55 (새 기준 `min_circularity`, 기본 0 = 안 봄).
-  - V 를 낮추면 d2 (스티커 없음) 8,224 프레임에서 거짓 후보가 생김 (V≥90: 검출 2 · 불확실 4, V≥100: 검출 8 · 불확실 5 — 손가락 끝 조각이 큐브 아래쪽에 겹친 것). 둥근 정도: 실제 스티커 0.80, 거짓 후보 ≤ 0.33.
-  - 새 설정 (버전 `sticker-v1+4544c4e9fcfd`): d2 8,224 프레임 거짓 검출 0 · 실제 닫힘 프레임 31/31 검출, u 0.4228 ± 0.0001, v 0.8605 ± 0.0002.
+  - V 를 낮추면 d15 (스티커 없음) 8,224 프레임에서 거짓 후보가 생김 (V≥90: 검출 2 · 불확실 4, V≥100: 검출 8 · 불확실 5 — 손가락 끝 조각이 큐브 아래쪽에 겹친 것). 둥근 정도: 실제 스티커 0.80, 거짓 후보 ≤ 0.33.
+  - 새 설정 (버전 `sticker-v1+4544c4e9fcfd`): d15 8,224 프레임 거짓 검출 0 · 실제 닫힘 프레임 31/31 검출, u 0.4228 ± 0.0001, v 0.8605 ± 0.0002.
 - 정렬 참고 `ref-v1` "닫힘" = u 0.4227 · v 0.8608 (px 270.5, 413.2), 점 r 0.04, 큐브 넓이 32,705 px² — 출처 이미지 sha256 456f283ea7cf746b. `set-ref --image … --name …` (이미지에서 검출해 저장), 여러 참조 동시 표시 (`--add`, `use-ref ref-v1,ref-v2`).
 - 화면은 2 s 마다 `config/sg_sticker.json` 변경을 반영 (다시 검출). 17:12 에 시작한 미리보기 창은 이 변경 전 코드라 다시 시작해야 반영됨.
 - 17:29 그리퍼 열림 (같은 미리보기): 31/31 검출, u 0.4134 ± 0.0002 · v 0.8505 ± 0.0002. 정렬 참고 `ref-v2` "열림" = u 0.4131 · v 0.8506 (px 264.4, 408.3), 큐브 넓이 32,519 px², 이미지 `sticker_ref/open_20261105_172945_wrist.png`. 활성 = ref-v1 · ref-v2.
@@ -218,7 +218,7 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
 - 화면 왼쪽에 **위에서 본 탁자** 칸 (sg_viewer `draw_map`): 로봇이 위에서 아래 (남쪽, 상자 쪽) 를 봄 = front 카메라와 같은 방향 (화면 왼쪽 = 로봇 오른쪽 −y). 그림: 로봇 · 상자 · 어려운 영역 (파란 점선) · 수집 자리 K/N (점선 = 미확정) · 평가 자리 (빨간 x, 놓지 않음) · **이번 판 놓을 자리 (빨간 0° 큐브 + 흰 원 + 이름)** · front 에서 본 큐브 (초록 점, 놓을 자리까지 선). 창 키 F4 = 그림 켜기/끄기.
 - 단계마다 바뀜 (r12 터미널 상태 그대로): 준비 = 주황 "놓을 위치 · ep N" · → 녹화 시작 = 빨강 "● 녹화 중" 덮개 + 경과 초 · → 녹화 끝 = 회색 "결과 입력 1 · 2 · 3 → 저장" + **다음 판 놓을 위치** · → 저장 = 파랑 "저장 중…" · 저장 끝 = 다음 판 주황 "놓을 위치". (r12 흐름에는 녹화 끝과 저장 사이에 결과 입력 단계가 있음.)
 - front 화면 놓을 위치: 준비 · 결과 입력 단계에서 빨간 원 + 십자 + 2.5 cm 0° 윤곽 + "여기 놓기 K3 · 0°" (front H 로 탁자 cm → 화면), 녹화 · 저장 중에는 가는 점선만.
-- 카메라 미리보기에서도 계획 표시: `sg_cam_preview.py --session practice/sg50_pilot` · 영상 창 ← → 로 계획 판 넘김 (녹화 · 기록 없음, 시험: ep0 K8 → → 두 번 → ep2 N8).
+- 카메라 미리보기에서도 계획 표시: `sg_cam_preview.py --session projects/05_sg_spatial/t12_sg_sg50_p1` · 영상 창 ← → 로 계획 판 넘김 (녹화 · 기록 없음, 시험: ep0 K8 → → 두 번 → ep2 N8).
 - 화면 예시: `screenshots/sg50/sg_setup_pose_*` (준비) · `sg_rec_detected_*` (녹화 중) · `sg_saving_*` (저장 중) · `sg_reset_next_*` (결과 입력 · 다음 위치) · `sg_campreview_plan_*`.
 - 사고 (17:41): 시험용 미리보기 공유 폴더를 '가장 최근 폴더' 로 골라 지우다가, 사용자가 실행 중이던 카메라 미리보기 폴더 (r12_live_campreview_20261105_171218) 를 지움 → 사용자 미리보기 종료. 로봇 · 녹화와 무관, 저장한 스티커 사진 · 참조는 그대로. 이후 공유 폴더는 내가 만든 정확한 경로만 다룸.
 
@@ -234,20 +234,20 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
 - (같은 날 추가 요청) 기본 화면은 **위 그림 · Front · Wrist 를 같은 크기 (4:3) 로 한 줄**. 창 기본 크기 = 넓고 낮게 (폭 1920 × scale 또는 화면 98 %, 높이 = 칸 높이). 화면 예시 `screenshots/sg50/*_1800x470.png` (디버그 `sg_debug_rec_1400x860.png`).
 
 ## 14. 2026-11-05 사용자 결정 — 끝 자세 고정 · 시작 자세 자유
-- 판 끝: 매 판 같은 끝 자세 (쉬는 자세) 로 돌아와 → (d2 와 같음). 다음 시작 자세로 옮기는 동작은 녹화 안 하는 구간 (결과 입력 · 준비) 에서 한다 — 끝 구간에 '판마다 다른 곳으로 가는 동작' (영상으로 알 수 없는 목표) 이 학습 데이터에 들어가지 않게.
+- 판 끝: 매 판 같은 끝 자세 (쉬는 자세) 로 돌아와 → (d15 와 같음). 다음 시작 자세로 옮기는 동작은 녹화 안 하는 구간 (결과 입력 · 준비) 에서 한다 — 끝 구간에 '판마다 다른 곳으로 가는 동작' (영상으로 알 수 없는 목표) 이 학습 데이터에 들어가지 않게.
 - 시작 자세: 사용자가 매번 직접 정함 → 설정 `sg50.start_pose_mode: free`, 시나리오 `SG-FREE`. 계획은 위치만 (16 자리 × 3 = 48, 예비 4 = K2 · K7 · K8 · K5). 판마다 실제 시작 관절값은 sg_episodes.csv `start_joint_state` 에 기록. P0–P3 정의는 설정에 남겨 둠 (쓰지 않음).
-- 계획 다시 만듦 (녹화 0 편이라 가능): `main_k8/sg50_main` · `practice/sg50_pilot`.
+- 계획 다시 만듦 (녹화 0 편이라 가능): `projects/05_sg_spatial/_plans/sg50_main` · `projects/05_sg_spatial/t12_sg_sg50_p1`.
 
 ## 15. 2026-11-06 사용자 결정 — 시작 자세 일단 고정 (S0)
 - 사용자: "시작자세는 일단 고정하고 시작하려고" · "휴식자세랑 거의 비슷한데, 현재 자세처럼 손목의 형태가 돌아가 있어야 해".
-- 설정 `sg50.start_pose_mode: fixed`, `fixed_pose: S0`, 시나리오 `SG-S0`. S0 목표 = 팔 pan −4.3 · lift −102.9 · elbow +95.3 · gripper 1.2 (P0 = d2 쉬는 자세 값). 손목 (wrist_flex · wrist_roll) 은 사용자 자세 그대로이고 값 모름 (카메라 미리보기는 로봇 연결 없음) → 목표에 넣지 않음, 첫 예비 판 녹화 뒤 그 판 시작 관절값으로 채울 예정. 사진 `sticker_ref/cubecross_20261106_094632_wrist.png`.
+- 설정 `sg50.start_pose_mode: fixed`, `fixed_pose: S0`, 시나리오 `SG-S0`. S0 목표 = 팔 pan −4.3 · lift −102.9 · elbow +95.3 · gripper 1.2 (P0 = d15 쉬는 자세 값). 손목 (wrist_flex · wrist_roll) 은 사용자 자세 그대로이고 값 모름 (카메라 미리보기는 로봇 연결 없음) → 목표에 넣지 않음, 첫 예비 판 녹화 뒤 그 판 시작 관절값으로 채울 예정. 사진 `sticker_ref/cubecross_20261106_094632_wrist.png`.
 - 진행 (사용자): S0 에서 Pan 을 큐브 쪽으로 맞춤 → 손목 주황 십자 (ref-v4) 에 큐브가 들어오면 접근 → … → 쉬는 자세로 돌아와 →.
 - 계획 다시 만듦 (녹화 0 편): 예비 4 = K2 · K7 · K8 · K5 모두 S0, 본 48 = 16 자리 × 3 모두 S0 (같은 자리 연달아 0). 자세 목표는 표시 · 기록용이고 녹화를 막지 않음.
 - `start_pose_mode: free` 로 되돌리면 11-05 방식 (SG-FREE).
 - 2026-11-06 10:0x 손목 값 채움: 예비 ep0 (저장 판) 녹화 첫 프레임 팔로워 = pan −5.1 · lift −102.9 · elbow +96.0 · wflex +77.8 · wroll +92.9 · grip 1.3 (dataset 첫 프레임과 같음). 같은 판 시도 4 번 (버림 3 · 저장 1) 모두 wroll 92.1–92.9. → S0 wrist_flex 77.8 · wrist_roll 92.9 (tol 12 · 10). 녹화 중인 프로세스는 시작 때 설정을 읽어서, 바뀐 목표는 다음 record 실행부터 화면 · 기록에 반영.
 
 ## 16. 2026-11-06 예비 4편 확인 · 결과 입력 없앰
-- 확인 글: `~/so101_runs/practice/sg50_pilot/qa/sg50_pilot_check.md` (장면 표 · 스티커 검출 · 시작/끝 자세). 4편 모두 저장 무결성 · d2 형식 같음, 큐브 상자 안, 시작 · 끝 모두 S0 근처. ep1 (K7) 은 스티커가 손목에 거의 안 보임 (5%).
+- 확인 글: `~/so101_runs/projects/05_sg_spatial/t12_sg_sg50_p1/qa/sg50_pilot_check.md` (장면 표 · 스티커 검출 · 시작/끝 자세). 4편 모두 저장 무결성 · d15 형식 같음, 큐브 상자 안, 시작 · 끝 모두 S0 근처. ep1 (K7) 은 스티커가 손목에 거의 안 보임 (5%).
 - 사용자: "첫파지성공 재시도 후 성공 하는거 굳이 수집 데이터때는 필요없을거 같아" → `result_entry: false` (config/sg50.yaml 맨 위). 판 끝 단계 (RESET) 는 남김: → 저장 · ← 버리기 · m 메모 · p 다시 보기. 1·2·3·4·0 키는 안내만, 마지막 판 결과도 묻지 않음, status · QA 에서 '결과 미입력' 없음, sg_episodes.csv grasp_outcome 빈칸. 다른 r12 설정은 기본값 (result_entry 없음 = 켬) 그대로.
 - 시험: test_sg_preview 10/10 (새 흐름), test_units 72/76 (바꾸기 전과 같은 4 개 실패 — r2_pilot 3 · R2 접근 깊이 1).
 - 끝 자세 문구: 쉬는 자세 → S0 (예비 4편 실제 끝 자세).
@@ -256,11 +256,11 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
 - 예비 ep1 (K7) 제외 — 사용자. `sg_episodes.csv` split 은 계획 상태가 excluded 면 'excluded' (따로 sg_split.json 지정이 있으면 그것).
 - 사용자 진행 '숄더팬 정렬 → 큐브 찾기 → 집기' 에서 '큐브 찾기에서 그리퍼 열리는지' 확인용 `tools/sg_phase.py` (dataset 읽기만): 팔로워 관절 · 리더 그리퍼 명령으로 Pan 정렬 · 팔 뻗기 (찾기) · 팔 멈춤 · 열림 · 닫기 시작 시각, 열림 때 손목 큐브 위치, 표시 (팔 뻗기 전 · Pan 정렬 중 · 팔이 움직이는 중에 열림, 열고 안 내려감, 다시 열림, 열림 없음). 판정 · 제외 아님. 결과 `<세션>/qa/sg_phase.md · .csv · sg_phase_ep###.jpg`. `r12_collect.py qa` 가 SG 설정이면 같이 돌림.
 - 예비 4편 결과: 모두 표시 없음 — 팔 멈춘 뒤 0.2–1.5 s 에 열림, 연 다음 팔 13–39° 내려가 닫기. 시험 `tests/test_sg_phase.py` 6/6 (합성 궤적).
-- 새 예비 세션 `practice/sg50_pilot2` (그룹 sg50_pilot2, repo oxr/so101_sg50_pilot2, K2 · K7 · K8 · K5 모두 S0).
+- 새 예비 세션 `projects/05_sg_spatial/t13_sg_sg50_p2` (그룹 t13(옛 sg50_pilot2), repo oxr/so101_sg50_pilot2, K2 · K7 · K8 · K5 모두 S0).
 
 ## 18. 2026-11-06 예비2 4편 분석 · 검출 규칙 · 단계 확인 다시 정의
-- 분석: `~/so101_runs/practice/sg50_pilot2/qa/sg50_pilot2_analysis.md`. 사용자 진행이 바뀜 (Pan 정렬 → 손목으로 큐브 찾기 → 그리퍼 열기 → 큰 팔 뻗기 → 맞추기 → 닫기). ep1 (K7) · ep2 (K8) 은 열림→닫기 15.8 · 30.2 s, 뻗은 뒤 wrist_roll 맞추기 23 · 37°. 닫기 순간 손목 화면 큐브 자리는 7판이 비슷 (u 0.32–0.40, v 0.66–0.71). ep2 는 판 시간 45 s 에 닿아 끝 자세 전 녹화 끝.
-- 스티커 검출: '둥글지 않음' 을 윤곽 둥근 정도 (≥0.55) 대신 껍질 둥근 정도 (`min_hull_circularity` 0.70) 로. 후보 표에 `hull_circularity` 추가. d2 거짓 0, test 11/11.
+- 분석: `~/so101_runs/projects/05_sg_spatial/t13_sg_sg50_p2/qa/sg50_pilot2_analysis.md`. 사용자 진행이 바뀜 (Pan 정렬 → 손목으로 큐브 찾기 → 그리퍼 열기 → 큰 팔 뻗기 → 맞추기 → 닫기). ep1 (K7) · ep2 (K8) 은 열림→닫기 15.8 · 30.2 s, 뻗은 뒤 wrist_roll 맞추기 23 · 37°. 닫기 순간 손목 화면 큐브 자리는 7판이 비슷 (u 0.32–0.40, v 0.66–0.71). ep2 는 판 시간 45 s 에 닿아 끝 자세 전 녹화 끝.
+- 스티커 검출: '둥글지 않음' 을 윤곽 둥근 정도 (≥0.55) 대신 껍질 둥근 정도 (`min_hull_circularity` 0.70) 로. 후보 표에 `hull_circularity` 추가. d15 거짓 0, test 11/11.
 - sg_phase.py: '큰 팔 뻗기' = lift 가 시작보다 20° 넘게 올라간 때. '열린 단계' (찾기 / 팔 뻗은 뒤) 칸, 열림→닫기 시간, 뻗은 뒤 맞추기 양 (pan · wrist_roll 경로 합). '팔 뻗기 전에 열림' · '열고 내려가지 않음' 표시 없앰 (사용자 방식), '손목에 큐브가 안 보일 때 열림' 추가. test_sg_phase 6/6.
 
 ## 19. 2026-11-06 닫기 자리 안내 (1안, 사용자 "1안 좋은데 ㄱ")
@@ -273,47 +273,47 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
 - 2026-11-06 사용자 "글자는 지워주라": 기본 화면 손목 칸은 글 없음 — 목표 윤곽 · 화살표 · 위 얇은 색 띠 (주황 = 아직 · 초록 = 다 맞음 · 회색 = 큐브 안 보임/영상 멈춤) 만. 칩 글과 띠 글은 디버그 (F5) 에서만.
 
 ## 20. 2026-11-06 예비3 계획 40편 (사용자: "known 위치는 8번만 딱하고 8개의 영역에 랜덤하게 … known 포함 총 40번")
-- 그룹 `sg50_pilot3` → `practice/sg50_pilot3` (repo oxr/so101_sg50_pilot3, seed 5301, plan `known_regions`, 시작 S0, 판 시간 45 s).
+- 그룹 `d18(옛 sg50_pilot3)` → `projects/05_sg_spatial/d18_sg_p3` (repo oxr/so101_sg50_pilot3, seed 5301, plan `known_regions`, 시작 S0, 판 시간 45 s).
 - 40 = K1–K8 한 번씩 + K 마다 둘레 영역 무작위 4 점 (K#r1–r4, 32). 같은 영역 연달아 0. 영역 = K 를 가운데로 x ± 4.25 · y ± 7.5 cm (줄 · 열 간격의 반).
 - 무작위 점 조건 (`sg50.known_regions`): 어려운 영역 (로봇 앞) +1 cm 밖 · 평가 전용 자리 ≥ 3.5 cm · 모든 K ≥ 2 cm · 같은 영역 서로 ≥ 2.5 cm · 0.5 cm 단위 · front 화면 y ≥ 105 px (K7 영역만 85 px — 105 면 어려운 영역 · H_U1 · pilot U8 때문에 1 점뿐, 화면 오른쪽 위는 쉬는 팔에 안 가림). `sg_plan.py regions --write` 가 설정 `free_points` 에 K#r# 좌표를 고정해 씀 (다시 쓰기 거부).
-- 표시: front 빨간 원 '여기 놓기 K7r4' (front H), 위 그림 목표. 확인 그림 `~/so101_runs/practice/sg50_pilot3/regions_front.png` (예비2 ep3 첫 front 프레임 위 K □ · 무작위 점 ● · 평가 자리 ×).
+- 표시: front 빨간 원 '여기 놓기 K7r4' (front H), 위 그림 목표. 확인 그림 `~/so101_runs/projects/05_sg_spatial/d18_sg_p3/regions_front.png` (예비2 ep3 첫 front 프레임 위 K □ · 무작위 점 ● · 평가 자리 ×).
 - 2026-11-06 사용자 "처음에 했던 가로세로선 … 있어야 … 흰색 점선으로": 큐브 십자 ref-v4 다시 활성 (활성 = ref-v5 닫기 자리 + ref-v4 십자). 십자 색 흰 점선 + 어두운 테두리 (흰 탁자 위에서 보이게). 주황 = 닫기 자리 목표만.
 - 2026-11-06 사용자 "상한을 60초 늘리고 예비 2 빼주라 … 회색으로": 모든 SG 그룹 `episode_time_s` 45 → 60 (예비3 계획 다시 만듦, 녹화 0 편). 예비2 ep2 (K8) 제외 — 이유 '판 시간 45 s 에 닿아 놓는 중 녹화 끝', split excluded, 재촬영 줄 자동 추가. 큐브 십자 색 = 회색 점선 (120,120,120) → 사용자 "생각보다 안보이네 노란색 선으로" → 노란 점선 (250,204,21), 굵기 W/300 (최소 2).
 
 ## 21. 2026-11-06 수평계 (사용자: "곧게 = 손목서보가 큐브에 수직" · "수평계? … 한번 해보고")
-- 하강 분석 `~/so101_runs/practice/sg50_pilot3/qa/descent_analysis.md` (FK, 10편) 뒤 사용자가 '곧게' 는 길 흔들림이 아니라 그리퍼가 수직으로 서 있지 않은 것 (①, 앞뒤 기울기) 이라고 함. 사선 접근은 괜찮음.
+- 하강 분석 `~/so101_runs/projects/05_sg_spatial/d18_sg_p3/qa/descent_analysis.md` (FK, 10편) 뒤 사용자가 '곧게' 는 길 흔들림이 아니라 그리퍼가 수직으로 서 있지 않은 것 (①, 앞뒤 기울기) 이라고 함. 사선 접근은 괜찮음.
 - `tools/sg_fk.py` = range_compare_20261021/fk.py 를 옮김 (so101_new_calib.urdf) + `tool_tilt(state)` → (앞뒤, 옆, 전체 °). 앞뒤 + = 손끝이 로봇에서 먼 쪽. 5 축 팔이라 옆은 작음 (예비 판 ≤ 10°). 닫기 때 앞뒤: 예비2 −7.1 · −4.8 · −11.0 · −11.5°, 예비3 −3.5 · +3.2°. S0 = +19.7°.
 - 화면: 손목 칸 오른쪽 위 작은 판 (글 없음) — 왼쪽 회색 반원 = 로봇 쪽, 노란 점선 = 수직, 막대 + 두 손가락 = 지금 그리퍼 (위 = 손목 고정, 기울기 1.5 배 과장 · ±40° 에서 멈춤). |앞뒤 − tilt_zero_deg| ≤ tilt_tol_deg (3°) 면 초록, 아니면 주황. 디버그 (F5) 에 수치. F2 로 끔. 값은 녹화 상태 파일 (status.json) 의 팔로워 관절값 — 녹화 · 준비 때만, 카메라 미리보기 (로봇 연결 없음) 에는 안 보임, 상태가 2 s 넘게 안 바뀌면 안 그림.
 - FK 절대값에는 치우침이 있을 수 있음 → 사용자가 실제로 수직으로 세웠을 때 디버그 수치를 보고 `sg50.tilt_zero_deg` 로 0 점을 맞춤.
-- 시험 test_sg_guide 7/7 (FK: wrist_flex +10° → 앞뒤 −10.0°, 그림 색 · 칸 안 · 관절값 없으면 안 그림), test_sg_sticker 11/11, test_sg_preview 10/10. 화면 그리기 p50 24 ms. 예시 그림 `practice/sg50_pilot3/qa/level_indicator_examples.png`.
+- 시험 test_sg_guide 7/7 (FK: wrist_flex +10° → 앞뒤 −10.0°, 그림 색 · 칸 안 · 관절값 없으면 안 그림), test_sg_sticker 11/11, test_sg_preview 10/10. 화면 그리기 p50 24 ms. 예시 그림 `projects/05_sg_spatial/d18_sg_p3/qa/level_indicator_examples.png`.
 
-- 2026-11-06 11:30 사용자 "2편은 지워주라": 예비3 처음 2편 (ep0 K5r4 · ep1 K3r1) 을 지우지 않고 `practice/sg50_pilot3/removed_20261106_113031/` 로 옮김 (dataset · 시도 기록 · 녹화 실행 기록 3 개, README 에 되돌리는 법). 계획 다시 만듦 (같은 순서, 0/40). 8편씩 `--num 8`.
+- 2026-11-06 11:30 사용자 "2편은 지워주라": 예비3 처음 2편 (ep0 K5r4 · ep1 K3r1) 을 지우지 않고 `_trash/d18_sg_p3/removed_20261106_113031/` 로 옮김 (dataset · 시도 기록 · 녹화 실행 기록 3 개, README 에 되돌리는 법). 계획 다시 만듦 (같은 순서, 0/40). 8편씩 `--num 8`.
 
 ## 22. 2026-11-06 예비3 1회차 8편 빼기 · 먼 자리 수직 한계
-- 사용자: "중간에 너무 먼 영역에 있는거는 제대로 수평을 못 맞추기도 했고 … 이 8판 지우긴 해야해. 중간에 그리퍼 여는거 까먹었어" → ep0–7 을 `practice/sg50_pilot3/removed_20261106_114451/` 로 옮김 (dataset · 시도 · review_videos · 녹화 실행 기록, README). 계획 다시 0/40 (같은 순서).
+- 사용자: "중간에 너무 먼 영역에 있는거는 제대로 수평을 못 맞추기도 했고 … 이 8판 지우긴 해야해. 중간에 그리퍼 여는거 까먹었어" → ep0–7 을 `_trash/d18_sg_p3/removed_20261106_114451/` 로 옮김 (dataset · 시도 · review_videos · 녹화 실행 기록, README). 계획 다시 0/40 (같은 순서).
 - 그 8편 (sg_phase): 그리퍼가 찾기 단계에서 열림 ep0 · ep2 · ep6, 팔 뻗은 뒤 ep1 · ep3 · ep4 · ep5 · ep7. ep6 (K3r2) 은 3.2 s 열고 3.5 s 닫은 뒤 다시 엶. 닫기 때 앞뒤 기울기 −9.2 · −5.6 · −7.8 · +15.6 (K1r1) · −0.2 · +4.2 · (ep6 −) · −5.1°.
-- 수직 한계 (FK, pan 0 평면, 큐브 잡는 높이 z −2 cm, d2 · 예비에서 쓴 관절 범위 lift −103…57 · elbow −66…96 · wflex 22…99 안): 로봇 기준 거리 ≤ 30 cm 는 수직 가능 (최소 1°), 32 cm 3°, 34 cm 9°, 36 cm 17°, 38 cm 25°.
+- 수직 한계 (FK, pan 0 평면, 큐브 잡는 높이 z −2 cm, d15 · 예비에서 쓴 관절 범위 lift −103…57 · elbow −66…96 · wflex 22…99 안): 로봇 기준 거리 ≤ 30 cm 는 수직 가능 (최소 1°), 32 cm 3°, 34 cm 9°, 36 cm 17°, 38 cm 25°.
 - 탁자 좌표 → FK 좌표 맞춤 (예비 16판 닫기 순간, 2D 회전 + 이동): 잔차 평균 3.2 cm (최대 15.1 cm = K3r2 ep6, 닫기 시점 오검출). 예비3 자리 중 로봇 기준 30 cm 넘는 곳: K1r1 · K1r2 (35.0 cm → 최소 기울기 약 13°), K4r2 (31.1 cm).
 
 ## 23. 2026-11-06 그리퍼 열기 알림 (사용자: "열기알림 뜨는걸로")
 - 녹화 중 (REC) 판마다: 녹화 시작 때 팔로워 gripper · shoulder_lift 를 기준으로, gripper 가 기준 + 8 을 한 번도 넘지 않았는데 lift 가 기준 + 20° 를 넘으면 (= 안 연 채 큰 팔 뻗기, sg_phase 와 같은 값) 손목 칸 테두리 주황 굵게 깜빡임 (초당 1.5 번, 글 없음). 열면 꺼지고 그 판에서는 다시 안 켜짐. 디버그 (F5) 에 한 줄. 관절값 없으면 (카메라 미리보기) 없음. 자동 동작 없음.
-- 확인: 예비3 1회차 (빼 둔 8편) 재생 — 찾기 때 연 ep0 · ep2 · ep6 알림 0, 뻗은 뒤 연 ep1 · ep3 · ep4 · ep5 · ep7 은 5.2–8.4 s 에 켜짐. test_sg_guide 8/8. 그림 `practice/sg50_pilot3/qa/open_alert_example.png`.
+- 확인: 예비3 1회차 (빼 둔 8편) 재생 — 찾기 때 연 ep0 · ep2 · ep6 알림 0, 뻗은 뒤 연 ep1 · ep3 · ep4 · ep5 · ep7 은 5.2–8.4 s 에 켜짐. test_sg_guide 8/8. 그림 `projects/05_sg_spatial/d18_sg_p3/qa/open_alert_example.png`.
 - 최대거리 확인 도구 `tools/sg_reach.py` (읽기만): 실행 중인 sg_viewer 프로세스 인자에서 공유 폴더를 정확히 찾아 (가장 최근 폴더로 고르지 않음) status.json 팔로워 관절값 (2 s 안) · front 프레임 큐브 → `<세션>/qa/reach_check.csv` 한 줄 (탁자 좌표 · 밑동 (설정 base −31, 11) 거리 · 방향 · FK 그리퍼 끝 · 앞뒤 기울기 · 관절값) + front · wrist PNG. 녹화 프로그램 준비 단계에서만 (카메라 미리보기는 관절값 없음 → 거부).
 - `sg50.known_regions.max_base_dist_cm` (null) — 정하면 `sg_plan.py regions --write --replace` 로 K#r# 다시 (녹화 전만). 지금 점 중 밑동에서 먼 것: K1r2 32.8 · K1r1 32.5 · K3r2 30.8 · K3r3 29.1 · K3r4 28.7 · K4r2 28.4 cm. K1 27.3 · K3 26.8 cm.
 
 ## 24. 2026-11-06 최대거리 · 수평계 0 점 (사용자 실측)
-- `sg_reach.py` 로 녹화 프로그램 준비 단계 (녹화 안 함) 에서 3 번 기록 (`practice/sg50_pilot3/qa/reach_check.csv` · reach_*_front/wrist.png). 사용자: "그리퍼는 지면과 수직이였어".
+- `sg_reach.py` 로 녹화 프로그램 준비 단계 (녹화 안 함) 에서 3 번 기록 (`projects/05_sg_spatial/d18_sg_p3/qa/reach_check.csv` · reach_*_front/wrist.png). 사용자: "그리퍼는 지면과 수직이였어".
   | 라벨 | pan | lift · elbow · wflex | 그리퍼 끝 로봇 기준 · 높이 | FK 앞뒤 | 화면 |
   |---|---:|---|---|---:|---|
   | 왼쪽 | −95.7 | 65.0 · −58.1 · 98.0 | 23.8 · −2.6 cm | −14.7° | 손목에 탁자 끝 |
   | 정면 | −2.9 | 59.7 · −53.2 · 94.0 | 28.6 · −1.7 cm | −10.5° | 상자 앞벽 앞 |
   | 오른쪽 | +86.8 | 56.9 · −47.7 · 87.2 | 25.9 · −2.0 cm | −6.4° | 탁자 |
 - 수평계 0 점 = c0 + c1·sin(pan), c0 −10.47 · c1 4.16 (3 점 잔차 ≤ 0.2°) → `sg50.tilt_zero`. 화면 · 디버그는 보정 뒤 값 (0 = 지면과 수직). 앞서 적은 FK 기울기 값 (§21–22) 은 보정 전 값.
-- 실제 수직이 가능한 최대 거리 (FK, z −2 cm, d2 · 예비 관절 범위 안): 왼쪽 27.0 · 왼쪽 대각 27.5 · 정면 28.5 · 오른쪽 대각 29.0 · 오른쪽 29.5 cm (정면 실측 28.6 과 맞음) → `sg50.known_regions.reach` = 거리 ≤ 28.5 + 1.25·sin(pan) cm, 탁자 → FK 변환 (예비 16판 닫기 순간 맞춤, 잔차 평균 3.2 cm).
-- 무작위 점 다시 뽑음 (`regions --write --replace`): 32 점 모두 한계 안 (가장 먼 K3r2 27.6 cm), 영역 사이도 ≥ 2.5 cm (전에는 같은 영역 안만). K 자리 중 K1 은 29.4 > 27.9 cm (한계 밖, 변환 오차 ±3 cm) — d2 Known (32편) 이라 계획에 남김. 그림 `practice/sg50_pilot3/regions_front_reach.png` (빨간 점선 = 한계).
-- 2026-11-06 1회차 확인 뒤 ep2 · ep5 · ep6 제외 (닫기 때 기울기 +11.7 · +15.5 · +16.3°, 닫기 자리 1–2/4 — `practice/sg50_pilot3/qa/batch1_check.md`). 재촬영 줄을 안 찍은 줄 맨 앞 (ep8 K7r4 · ep9 K3r2 · ep10 K7r1) 으로 옮김 (계획 43줄, 유효 40).
+- 실제 수직이 가능한 최대 거리 (FK, z −2 cm, d15 · 예비 관절 범위 안): 왼쪽 27.0 · 왼쪽 대각 27.5 · 정면 28.5 · 오른쪽 대각 29.0 · 오른쪽 29.5 cm (정면 실측 28.6 과 맞음) → `sg50.known_regions.reach` = 거리 ≤ 28.5 + 1.25·sin(pan) cm, 탁자 → FK 변환 (예비 16판 닫기 순간 맞춤, 잔차 평균 3.2 cm).
+- 무작위 점 다시 뽑음 (`regions --write --replace`): 32 점 모두 한계 안 (가장 먼 K3r2 27.6 cm), 영역 사이도 ≥ 2.5 cm (전에는 같은 영역 안만). K 자리 중 K1 은 29.4 > 27.9 cm (한계 밖, 변환 오차 ±3 cm) — d15 Known (32편) 이라 계획에 남김. 그림 `projects/05_sg_spatial/d18_sg_p3/regions_front_reach.png` (빨간 점선 = 한계).
+- 2026-11-06 1회차 확인 뒤 ep2 · ep5 · ep6 제외 (닫기 때 기울기 +11.7 · +15.5 · +16.3°, 닫기 자리 1–2/4 — `projects/05_sg_spatial/d18_sg_p3/qa/batch1_check.md`). 재촬영 줄을 안 찍은 줄 맨 앞 (ep8 K7r4 · ep9 K3r2 · ep10 K7r1) 으로 옮김 (계획 43줄, 유효 40).
 
-## 25. 2026-11-06 예비3 ep8–15 확인 (`tools/sg_check.py`, `practice/sg50_pilot3/qa/check_ep8-15.md`)
+## 25. 2026-11-06 예비3 ep8–15 확인 (`tools/sg_check.py`, `projects/05_sg_spatial/d18_sg_p3/qa/check_ep8-15.md`)
 - 판별 확인 도구 `sg_check.py`: §1회차와 같은 항목 + 끝 자세 S0 차 (> 12° 표시) + 상자 확인 (front 끝 화면에서 못 보면 놓은 뒤 0.5 s 손목 화면의 큐브 · 상자 바닥 갈색 비율 > 25 %). 튐 기준 = |기울기| > 8° · 닫기 자리 ≤ 2/4 · 열림→닫기 > 20 s · 하강 앞뒤 길 > 18 cm 또는 다시 올라감 > 3.5 cm · 그리퍼 찾기 단계 아님 / 열림 ≠ 2 · 상자 확인 못 함 · 판 시간 상한 · 끝 자세.
 - ep8–15: 그리퍼 모두 찾기 단계 · 열림 2 번. ep9 · ep10 · ep12 는 큐브가 상자 안쪽 깊이 떨어져 front 화면 아래 밖 (손목으로 상자 안 확인).
 - 튐: ep8 K7r4 (ep2 재촬영) 기울기 +18.3° · 닫기 자리 2/4 · 끝 lift S0 와 +25.8°. ep10 K7r1 (ep5 재촬영) 기울기 +8.5° · 1/4 · 열림→닫기 22.5 s · 끝 lift +14.9°. 둘 다 앞 튐 (ep2 · ep5) 과 같은 자리 · 같은 모양 → 사용자 지시 ("그 전에 튀는값이랑 비슷하다면 그냥 보고") 대로 제외하지 않음.
@@ -323,10 +323,10 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
 - 사용자: "수직은 못 맞추는 이유는 서보가 여러개 … 가까이 있을때랑 멀리있을때의 조건이 달라서 … 방법을 알았어. 그냥 노란색 점선 지워주라. 그리고 순서를 숄더팬 그리퍼열기 찾기 이동으로 할게. 처음부터 다시 찍자".
 - 활성 참조 = ref-v5 (닫기 자리) 만 — 큐브 십자 ref-v4 끔 (파일에 남김, `use-ref ref-v5,ref-v4` 로 다시). 수평계 · 열기 알림은 그대로.
 - SG-S0 demo 문구 = 숄더팬 맞춤 → 그리퍼 열기 → 손목으로 큐브 찾기 → 이동 (접근 · 내려가 맞추기) → 닫기 → 상자 → S0.
-- 예비3 16편 (ep0–15) 과 확인 글을 `practice/sg50_pilot3/removed_20261106_141910/` 로 옮기고 계획 다시 (0/40, 같은 자리 · 같은 순서).
+- 예비3 16편 (ep0–15) 과 확인 글을 `_trash/d18_sg_p3/removed_20261106_141910/` 로 옮기고 계획 다시 (0/40, 같은 자리 · 같은 순서).
 
 ## 27. 2026-11-06 14:24 앞으로 잡을 각도 (사용자: "지금 이미지 찍어주고 지금 각도로 잡을게 앞으로")
-- 녹화 준비 단계 (녹화 안 함) 에서 `sg_reach.py --label 앞으로_잡을_각도` (읽기만): pan 3.3 · lift −95.7 · elbow 96.4 · wflex 67.3 · wroll 92.7 · grip 82.6, 큐브 front (−17.7, 10.3) cm, 그리퍼 끝 로봇 기준 14.9 cm · 높이 −1.1 cm, 보정 뒤 앞뒤 기울기 +32.1°. 사진 `practice/sg50_pilot3/qa/reach_142428_front/wrist.png`.
+- 녹화 준비 단계 (녹화 안 함) 에서 `sg_reach.py --label 앞으로_잡을_각도` (읽기만): pan 3.3 · lift −95.7 · elbow 96.4 · wflex 67.3 · wroll 92.7 · grip 82.6, 큐브 front (−17.7, 10.3) cm, 그리퍼 끝 로봇 기준 14.9 cm · 높이 −1.1 cm, 보정 뒤 앞뒤 기울기 +32.1°. 사진 `projects/05_sg_spatial/d18_sg_p3/qa/reach_142428_front/wrist.png`.
 - (14:26 다시 찍음: +31.1°, 큐브 front (−12.7, 12.3), 사진 reach_142620 → tilt_target_deg 31, 닫기 자리 목표 ref-v7 "사선잡기2" 활성, ref-v6 끔.)
 - 수평계 목표 `sg50.tilt_target_deg` = 32 → 31 (허용 ±3°): 노란 점선이 목표 각도, 막대는 실제 각도 (과장 없음, ±70° 에서 멈춤). |지금 − 목표| ≤ 3 이면 초록.
 - 닫기 자리 목표 `ref-v6` "사선잡기" = 그 손목 사진의 큐브 윤곽 (u 0.335 · v 0.701 · 넓이 18,896 px · 기울기 −1.5°), 활성 = ref-v6 만 (ref-v5 수직 잡기 목표는 파일에 남김). `set-ref --kind target --image` 추가.
@@ -335,7 +335,7 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
 ## 28. 2026-11-06 그리퍼 열기 알림 바꿈 (사용자: "숄더팬 움직이고 나서 손목화면 전체에 '그리퍼를 열어주세요' 로 깜빡이게")
 - 켜지는 때 (녹화 중, 그 판에서 그리퍼를 한 번도 안 열었을 때만): (a) 숄더팬이 녹화 시작보다 5° 넘게 움직인 뒤 0.5 s 동안 1.5° 안에서 멈춤, (b) lift · wrist_flex 가 시작보다 8° 넘게 바뀜 (팬을 거의 안 돌리는 정면 자리의 찾기 · 이동 시작), (c) lift +20° (큰 팔 뻗기). 열면 (gripper 시작 + 8) 그 판에서 꺼짐.
 - 표시: 손목 칸 전체를 주황으로 덮고 (45 %) 가운데 큰 글 "그리퍼를 열어주세요" + 굵은 주황 테두리, 초당 1.5 번 깜빡임. 디버그에 한 줄. 자동 동작 없음.
-- 빼 둔 예비3 16편 (옛 순서: 팬 → 손목으로 찾기 → 열기) 재생: 알림이 팬을 크게 돌린 뒤 멈춘 1.8–4.3 s 에 켜져 열 때 (4.4–7.7 s) 꺼짐. test_sg_guide 8/8. 그림 `practice/sg50_pilot3/qa/open_alert_example.png`.
+- 빼 둔 예비3 16편 (옛 순서: 팬 → 손목으로 찾기 → 열기) 재생: 알림이 팬을 크게 돌린 뒤 멈춘 1.8–4.3 s 에 켜져 열 때 (4.4–7.7 s) 꺼짐. test_sg_guide 8/8. 그림 `projects/05_sg_spatial/d18_sg_p3/qa/open_alert_example.png`.
 
 ## 29. 2026-11-06 다시 수직 (사용자: "안되는 각도가 있네 아까처럼 손목서보가 90도로 오게 하는게 맞겠다. 아까 점선 다시")
 - `sg50.tilt_target_deg` 31 → 0 (수평계 노란 점선 다시 수직, 허용 ±3°, 막대는 실제 각도). 닫기 자리 목표 활성 = ref-v5 (예비2 ep0 · ep3 수직 잡기) — ref-v6 · ref-v7 (사선) 은 파일에 남김.
@@ -358,23 +358,23 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
 - front 오른쪽 (로봇 왼쪽, y > 19 cm) 에서 FK 기울기 > 8° 인 7편 (K7 5편 · K4 · K4r1): FK +10.0…+19.1° ↔ 사진 추정 +5.4…+11.4° (중앙 6.5°). 나머지 25편 사진 추정 −3.5…+8.8°. → 그쪽은 FK 계산이 실제보다 약 4–8° 크게 나옴 (보정 식은 팔을 뻗은 자세 3 개로 맞춤, K7 · K4 는 팔을 접은 자세 — lift −5…35 · elbow −9…49 · wflex 47–68).
 - 사용자 기준대로 오른쪽 판 모두 남김 (제외 없음). 사진 추정이 다른 판보다 큰 것: ep32 K7r3 11.4° · ep27 K7r2 10.2°.
 
-## 32. 2026-11-06 파인튜닝 sgft01 · 오프라인 테스트 예약 (사용자 요청)
-- 학습 `practice/sg50_pilot3/train/sgft01_p3_10k_s2001/` (16:07 시작, 약 27.8 h): d2 020000 → 예비3 ep3–42 (33,272 프레임), rft01 값 (bs32 · expert only · vision 고정 · lr 1e-5 · warmup 50 · → 2.5e-6 · seed 2001) 에서 steps 10000 · decay 10000 · save 2500 (사용자 선택: 예비3 만, 2500 마다, decay 10000). 학습용 dataset 복사본의 stats.json = d2 (rft01 과 같은 방식, 원본 dataset 은 그대로). `lerobot-train` 으로 실행 → io-watch 가 `~/io-capture/20261106-1607` 에 기록 (rft01 은 train_recovery.py 라 기록 안 됨).
-- 오프라인 테스트 `tools/sg_offline_eval.py` + `eval_chain.sh` (학습 DONE 뒤 자동, FAILED 면 안 함): 체크포인트 d2 020000 · 2500 · 5000 · 7500 · 10000, 장면 546 (A 학습 판 240 · B 학습 안 쓴 SG50 판 114 · C d2 사람 판 192), noise 8 (seed 2026 bank), v02_engine 그대로. 결과 `eval/results.md`. 작은 시험 (d2 020000, 1 판 6 장면) 통과.
-- 시각 의존 시험 `tools/sg_vis_eval.py` + `eval_vis_chain.sh` (첫 오프라인 테스트 EVAL_DONE/FAILED 뒤 자동) — 사용자 중점: ① 처음 숄더팬을 front 보고 돌리는지 (V1: 시작 장면 front 만 다른 판 것 → 예측 pan 변화가 front 주인 판 사람 pan 과 맞는지), ② 다시 맞출 때 손목 보고 하는지 (V2: descent · pre_close 장면 손목 영상을 큐브 중심 기준 옮김 ±40/±30 px · 돌림 ±8° · 크기 ×1.12/0.89 → 예측 변화 / 영상 변화 = 시각 이득, 사람 기준 기울기와 비교; front 만 바꿨을 때 변화), ③ 주황 닫기 프레임 (ref-v5) 에 맞으면 닫는지 (V3: 닫기 직전 원래 vs 큐브를 프레임 밖으로 60/45 px). 결과 `eval/vis_results.md`. 작은 시험 (d2 020000) 통과 — d2 020000 은 V1 front 따름 상관 +0.91, V2 pan/du −33 (사람 +76 과 반대 방향), V3 밀어도 100 % 닫음.
+## 32. 2026-11-06 파인튜닝 m12(옛 sgft01) · 오프라인 테스트 예약 (사용자 요청)
+- 학습 `projects/05_sg_spatial/d18_sg_p3/train/m12_sg_p3_ft_10k/` (16:07 시작, 약 27.8 h): m06(옛 d2) 020000 → 예비3 ep3–42 (33,272 프레임), m11 값 (bs32 · expert only · vision 고정 · lr 1e-5 · warmup 50 · → 2.5e-6 · seed 2001) 에서 steps 10000 · decay 10000 · save 2500 (사용자 선택: 예비3 만, 2500 마다, decay 10000). 학습용 dataset 복사본의 stats.json = d15 (m11 과 같은 방식, 원본 dataset 은 그대로). `lerobot-train` 으로 실행 → io-watch 가 `~/io-capture/20261106-1607` 에 기록 (m11 은 train_recovery.py 라 기록 안 됨).
+- 오프라인 테스트 `tools/sg_offline_eval.py` + `eval_chain.sh` (학습 DONE 뒤 자동, FAILED 면 안 함): 체크포인트 m06 020000 · 2500 · 5000 · 7500 · 10000, 장면 546 (A 학습 판 240 · B 학습 안 쓴 SG50 판 114 · C d15 사람 판 192), noise 8 (seed 2026 bank), v02_engine 그대로. 결과 `eval/results.md`. 작은 시험 (m06 020000, 1 판 6 장면) 통과.
+- 시각 의존 시험 `tools/sg_vis_eval.py` + `eval_vis_chain.sh` (첫 오프라인 테스트 EVAL_DONE/FAILED 뒤 자동) — 사용자 중점: ① 처음 숄더팬을 front 보고 돌리는지 (V1: 시작 장면 front 만 다른 판 것 → 예측 pan 변화가 front 주인 판 사람 pan 과 맞는지), ② 다시 맞출 때 손목 보고 하는지 (V2: descent · pre_close 장면 손목 영상을 큐브 중심 기준 옮김 ±40/±30 px · 돌림 ±8° · 크기 ×1.12/0.89 → 예측 변화 / 영상 변화 = 시각 이득, 사람 기준 기울기와 비교; front 만 바꿨을 때 변화), ③ 주황 닫기 프레임 (ref-v5) 에 맞으면 닫는지 (V3: 닫기 직전 원래 vs 큐브를 프레임 밖으로 60/45 px). 결과 `eval/vis_results.md`. 작은 시험 (m06 020000) 통과 — m06 020000 은 V1 front 따름 상관 +0.91, V2 pan/du −33 (사람 +76 과 반대 방향), V3 밀어도 100 % 닫음.
 
-## 33. 2026-11-07 sgft01 결과 (학습 · 오프라인 테스트 · 시각 의존 시험)
-- 학습 11-06 16:07 → 11-07 20:11 rc 0, loss 0.213 (50) → 0.027 (2K) → 0.020 (8K) → 0.019 (10K). 체크포인트 2500 · 5000 · 7500 · 10000 (각 11 GB). io-watch: `~/io-capture/20261106-1607/SUMMARY.md` · `~/io-capture-20261106-1607.zip` (체크포인트마다 쓰기 약 11.6 GB, dirty 64 MB 아래까지 8–38 s).
-- 오프라인 (`eval/results.md`, 앞 10 스텝 오차 평균 · 그리퍼 판단 일치): A 학습 판 d2 10.37 → 10K 2.19 (wroll 47.5 → 2.9), 85 %. B 학습 안 쓴 SG50 판 10.62 → 3.22, 65 % (pre_reach lift · elbow 오차 39.5 · 28.3 — 예전 순서). C d2 사람 판 2.24 → 9.49 (wroll 2.6 → 43.7), 95 → 81 %.
-- 시각 (`eval/vis_results.md`): V1 front → pan 기울기 d2 0.59 → 10K 0.93 (상관 0.97). V2 손목 pan/du d2 −19.5 → 10K +13.9 (사람 +34.1, 상관 0.20), wflex/dv +27.5 → +2.0 (사람 +18.6), wroll/회전 −0.16 → −0.09 (사람 +0.24), lift/크기 −12.2 → +0.2 (사람 −42.7); front 만 바꿈 변화 2.97° > 손목 바꿈 1.42°. V3 닫기 직전 닫기 비율 원래 49 % · 좌우 60 px 밖 42 % · 앞뒤 45 px 밖 78 % (7500: 64 · 56 · 83 %).
+## 33. 2026-11-07 m12 결과 (학습 · 오프라인 테스트 · 시각 의존 시험)
+- 학습 11-06 16:07 → 11-07 20:11 rc 0, loss 0.213 (50) → 0.027 (2K) → 0.020 (8K) → 0.019 (10K). 체크포인트 2500 · 5000 · 7500 · 10000 (각 11 GB). io-watch: `~/io-capture/20261106-1607/SUMMARY.md` · `~/so101_runs/deliveries/io_capture/io-capture-20261106-1607.zip` (체크포인트마다 쓰기 약 11.6 GB, dirty 64 MB 아래까지 8–38 s).
+- 오프라인 (`eval/results.md`, 앞 10 스텝 오차 평균 · 그리퍼 판단 일치): A 학습 판 d15 10.37 → 10K 2.19 (wroll 47.5 → 2.9), 85 %. B 학습 안 쓴 SG50 판 10.62 → 3.22, 65 % (pre_reach lift · elbow 오차 39.5 · 28.3 — 예전 순서). C d15 사람 판 2.24 → 9.49 (wroll 2.6 → 43.7), 95 → 81 %.
+- 시각 (`eval/vis_results.md`): V1 front → pan 기울기 d15 0.59 → 10K 0.93 (상관 0.97). V2 손목 pan/du d15 −19.5 → 10K +13.9 (사람 +34.1, 상관 0.20), wflex/dv +27.5 → +2.0 (사람 +18.6), wroll/회전 −0.16 → −0.09 (사람 +0.24), lift/크기 −12.2 → +0.2 (사람 −42.7); front 만 바꿈 변화 2.97° > 손목 바꿈 1.42°. V3 닫기 직전 닫기 비율 원래 49 % · 좌우 60 px 밖 42 % · 앞뒤 45 px 밖 78 % (7500: 64 · 56 · 83 %).
 
-## 34. 2026-11-09 sgft01 실물 평가 준비 (`~/so101_runs/main_k8/sgft01_real_eval/`, 사용자 실행 `RUN_REAL_EVAL.md`)
-- rft01 실물 파일럿 도구를 복사 (경로만 바꿈) — eval_ui · r2_safety (숄더팬 한계 · 큐브 방향 지나침 · 관절 멈춤, 손목 회전 검사 없음 → S0 문제 없음) · fault_latch · end_hold · safe_home · run_series v3.1 (모델 1 회 로딩, 판 사이 처음 자세 = S0 로 복귀).
-- 모델 sgft01 010000 (SHA 7da73701…), c01 M1–M6 PASS (정규화 값 d2 와 같음). 시행표 8 판 (ft · 0°): K5 · U7 · K2 · HU3 · K8 · HU7 · K4 · U1 (학습 자리 4 · 학습에 없는 평가 전용 자리 4; K1 · H_U5 · H_U8 최대거리 밖, K7 제외).
-- 시험 (로봇 없음): 가짜 로봇 시나리오 · safe_home · 키 입력 ALL_PASS. 원래 test_series.sh 는 rft01 16 판 계획을 기대해 7 개 FAIL (계획 차이) → `tests/test_series_sgft01.sh` 5/5 PASS (처음부터 8 판 한 세션 · 추론 오류 뒤 남은 판 새 세션 · Ctrl+C 멀리 정지 · 다 끝나면 없음). CHECK 모드 CHECK_OK.
+## 34. 2026-11-09 m12 실물 평가 준비 (`~/so101_runs/projects/05_sg_spatial/e04_sg_m12/`, 사용자 실행 `RUN_REAL_EVAL.md`)
+- m11 실물 파일럿 도구를 복사 (경로만 바꿈) — eval_ui · r2_safety (숄더팬 한계 · 큐브 방향 지나침 · 관절 멈춤, 손목 회전 검사 없음 → S0 문제 없음) · fault_latch · end_hold · safe_home · run_series v3.1 (모델 1 회 로딩, 판 사이 처음 자세 = S0 로 복귀).
+- 모델 m12 010000 (SHA 7da73701…), c01 M1–M6 PASS (정규화 값 d15 와 같음). 시행표 8 판 (ft · 0°): K5 · U7 · K2 · HU3 · K8 · HU7 · K4 · U1 (학습 자리 4 · 학습에 없는 평가 전용 자리 4; K1 · H_U5 · H_U8 최대거리 밖, K7 제외).
+- 시험 (로봇 없음): 가짜 로봇 시나리오 · safe_home · 키 입력 ALL_PASS. 원래 test_series.sh 는 m11 16 판 계획을 기대해 7 개 FAIL (계획 차이) → `tests/test_series_sgft01.sh` 5/5 PASS (처음부터 8 판 한 세션 · 추론 오류 뒤 남은 판 새 세션 · Ctrl+C 멀리 정지 · 다 끝나면 없음). CHECK 모드 CHECK_OK.
 
 ## 35. 2026-11-09 접근 경로 다양화 화면 (사용자: "정답조건만 고정하고 다양하게" · "수집 ui 변경해보자", 브랜치 `sg50-approach-ui`)
-- 근거: `~/so101_runs/main_k8/sgft01_real_eval/overshoot_diag/11_bias_results.md` P11.
+- 근거: `~/so101_runs/projects/05_sg_spatial/e04_sg_m12/overshoot_diag/11_bias_results.md` P11.
   - 예비3 사람 시연 82 %가 높은 곳 (+4.3 cm)에서 바깥 (지금 손목 카메라 쪽)으로 1 cm 넘게 지나갔다가 (중앙 +1.69 cm) 내려오며 되돌아옴.
   - 판 뒤 검사 (아래)로 본 예비3 마지막 접근: A 18 · C (바깥에서) 10 · D+ (오른쪽에서) 8 · B (안쪽에서) 5 · D− 2 · E 0 (43편).
 - 설정 (`config/sg50.yaml`):
@@ -395,7 +395,7 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
   - 판마다: 실제 접근 유형 (FK: 닫기 전 10 s 안 수평 1 cm 밖이던 마지막 순간의 위치 · 높이) · 계획과 같은지 · 닫기 때 정답조건 · 유지 시간 · 바깥 지나침.
   - 예비3 기준값: 닫기 때 정답조건 맞음 22/43, 유지 ≥ 0.5 s 21/43.
 - 미리보기에서 재생할 기존 녹화를 고를 수 있음 (실제 ~/so101_runs 에서 읽기만, 기록은 임시 폴더):
-  - `r12_collect.py preview ... --preview-session practice/sg50_pilot3 --preview-episode N`
+  - `r12_collect.py preview ... --preview-session projects/05_sg_spatial/d18_sg_p3 --preview-episode N`
   - 기본은 이전과 같음 (redbox_t1_known ep5).
 - 시험:
   - 새 시험 `tests/test_sg_approach.py` 10/10: 계획 · 방향 부호 · 사람 닫기 정답조건 비율 · 유지 고리 · 기존 그룹 영향 없음 · 화면 9 장 (`screenshots/sg50_approach/`).
@@ -404,9 +404,9 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
 - 확인하지 못한 것: 실제 카메라 · 로봇으로 화면을 본 적 없음. 판 뒤 검사의 유형 분류 규칙 (1 cm · 1.5 cm · 0.8 cm)은 예비3 으로만 정함.
 
 ## 36. 2026-11-09 본격 수집 그룹 `sg50_rot` (사용자: "L30 R30 45 0도까지 다 · 회전량이 적은쪽 · 시작숄더팬은 큐브기준 크게 · 팔 접힘도 다양화 · 절차를 손목에")
-- 계획 (`main_k8/sg50_rot`, repo oxr/so101_k8_sg50_rot, seed 5501):
+- 계획 (`projects/05_sg_spatial/_plans/sg50_rot`, repo oxr/so101_k8_sg50_rot, seed 5501):
   - 자리 = 예비3 과 같은 40 × rounds 2 = 80 판. 자리마다 두 판은 다른 각도, 같은 각도 3 연속 없음, 같은 영역 연달아 없음.
-  - 각도: d2 표기 0 · L30 · R30 · 45 각 20. 60° = 반대쪽 30° 와 같은 모양 (redbox8_layouts 주석).
+  - 각도: d15 표기 0 · L30 · R30 · 45 각 20. 60° = 반대쪽 30° 와 같은 모양 (redbox8_layouts 주석).
   - `need_turn_deg` = 회전량이 적은 쪽 필요한 손목 회전 참고값 (45° 판 |최대| 43.7°).
 - 시작 자세 (시나리오 `SG-PLAN`, `sg50.start_folds` · `start_pan` · `start_tol`):
   - 팔 접힘 4: F0 접힘 S0 · F1 반쯤 편 (예비3 뻗는 도중 중앙값) · F2 높이 든 (P3 팔 + S0 손목) · F3 접힘 · 손목 안 돌림 (P0). 비율 24 · 24 · 16 · 16. 모두 녹화된 관절값.
@@ -461,24 +461,24 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
   - test_sg_approach 10 · test_sg_guide 8 · test_sg_preview 10 · test_sg_sticker 11 · test_sg_phase 6 PASS.
 - 확인하지 못한 것: 실제 카메라로 노랑 크기 0.70–0.85 가 '얼마나 높이' 인지 (FK 로는 크기 −0.053 / cm → 약 3–6 cm 위). 아래 방향 노랑은 집게 손가락과 겹칠 수 있음.
 
-## 38. 2026-11-09 3판 시험 (`practice/sg50_rot_pilot`) 뒤 바꿈 (사용자: "시작자세는 숄더팬만 다양화하고, 정답조건 완화하자")
+## 38. 2026-11-09 3판 시험 (`projects/05_sg_spatial/t14_sg_rot_01`) 뒤 바꿈 (사용자: "시작자세는 숄더팬만 다양화하고, 정답조건 완화하자")
 - 시험 3판 (사용자 녹화, 시도 4 · 저장 3, `qa/approach_check.md` · `qa/check_ep0-2.md`):
   - 3/3 상자 안. 노란 프레임 3/3 지남 (방향 계획 180 · 90 · 225° ↔ 실제 185 · 116 · 226°).
   - 닫을 때 정답조건 0/3: (du, dv, 크기) = (−0.006, +0.070, 1.00) · (−0.017, −0.061, 1.09) · (−0.075, −0.005, 1.08). 회전 +7.3 · −4.1 · +6.2°.
   - 바깥 지나침 +0.9 · +2.6 · +1.7 cm. 판 길이 32.7 · 36.9 · 40.7 s, 열림 → 닫기 20.7 · 24.5 · 29.8 s.
   - 시작 자세 맞음 1/3: ep0 F3 인데 손목회전 +91° (돌린 채), ep1 F1 인데 어깨 −62° (접힌 채).
 - 바꿈:
-  - `sg50_rot` · 새 `sg50_rot_pilot2` `fold_mix: {F0: 1}` — 팔 = S0 고정, 숄더팬만 큐브 방향 ± 30 / 60°. `sg50_rot_pilot` (3판 녹화) 은 계획을 못 바꾸므로 그대로.
+  - `sg50_rot` · 새 `t15(옛 sg50_rot_pilot2)` `fold_mix: {F0: 1}` — 팔 = S0 고정, 숄더팬만 큐브 방향 ± 30 / 60°. `t14(옛 sg50_rot_pilot)` (3판 녹화) 은 계획을 못 바꾸므로 그대로.
   - `end_condition`: tol_uv 0.02 → 0.03 · tol_size 0.03 → 0.05 · tol_height_cm 0.5 → 0.7. `procedure.angle_tol_deg` 3 → 5.
   - 완화 뒤 같은 검사: 예비3 사람 43 편 유지 ≥ 0.5 s 21 → 31/43, 시험 3판 0/3 그대로 (닫을 때 어긋남이 완화한 허용의 약 2 배).
-- 계획 만듦 (녹화 0 편): `practice/sg50_rot_pilot2` · `main_k8/sg50_rot` 각 80 줄 (각도 각 20 · 팔 F0 80 · 노랑 8 방향 각 10).
+- 계획 만듦 (녹화 0 편): `projects/05_sg_spatial/t15_sg_rot_02` · `projects/05_sg_spatial/_plans/sg50_rot` 각 80 줄 (각도 각 20 · 팔 F0 80 · 노랑 8 방향 각 10).
 - 시험: test_sg_rot 16/16 (단계 순서 검사 = 맞은 단계는 건너뛸 수 있음) · test_sg_approach 10 · test_sg_guide 8 · test_sg_preview 10 · test_sg_sticker 11 PASS.
-- 2026-11-10 사용자 "시험계획 3편": `sg50_rot_pilot2` 에 `pick: 3` (`sg_plan.pick_diverse`) — 80 줄 중 각도 · 노랑 위/옆/아래 · 팬 쪽 · 영역이 서로 다른 3 줄, `plan --force` (녹화 0).
+- 2026-11-10 사용자 "시험계획 3편": `t15` 에 `pick: 3` (`sg_plan.pick_diverse`) — 80 줄 중 각도 · 노랑 위/옆/아래 · 팬 쪽 · 영역이 서로 다른 3 줄, `plan --force` (녹화 0).
   - ep0 K4r4 반시계 30° · 시작 팬 +21° (큐브 방향 +60°) · 노랑 위 (270°, 0.73)
   - ep1 K3r2 45° · 팬 +58° (+30°) · 노랑 왼쪽 아래 (135°, 0.82)
   - ep2 K1r4 시계 30° · 팬 −55° (−30°) · 노랑 오른쪽 (0°, 0.76)
 
-## 39. 2026-11-10 시험 3판 (`practice/sg50_rot_pilot2`) · 회전 안내 방향 고침 (사용자: "각도 방향이 반대인거 같은딩")
+## 39. 2026-11-10 시험 3판 (`projects/05_sg_spatial/t15_sg_rot_02`) · 회전 안내 방향 고침 (사용자: "각도 방향이 반대인거 같은딩")
 - 원인:
   - 회전 안내 글 '화면 시계/반시계 방향 n°' 와 큐브 둘레 호는 화면 속 큐브가 돌 쪽이었음.
   - 카메라가 손목과 같이 돌아서, 손목은 반대로 돌려야 함.
@@ -487,7 +487,7 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
   - 글 = '손목을 반시계/시계 방향으로 n° (위에서 볼 때)'. dangle > 0 (화면 큐브를 시계로) → 손목 반시계.
   - 큐브 둘레 호도 손목 돌릴 쪽 (반대로). 디버그 칩 글 같음 (`sg_viewer.wrist_turn_text`).
   - 시험 `test_sg_rot` 에 실제 녹화로 방향을 확인하는 항목 추가 (17/17).
-- 놓은 각도 (front, d2 측정 `measure_angle`): ep0 계획 반시계 30 → 반시계 21 ✓ · ep1 45 → 시계 32 (✗, 37.5° 미만) · ep2 시계 30 → 시계 33 ✓. 놓는 각도 표시 (위 그림 · front) 는 d2 정의와 같은 방향.
+- 놓은 각도 (front, d15 측정 `measure_angle`): ep0 계획 반시계 30 → 반시계 21 ✓ · ep1 45 → 시계 32 (✗, 37.5° 미만) · ep2 시계 30 → 시계 33 ✓. 놓는 각도 표시 (위 그림 · front) 는 d15 정의와 같은 방향.
 - 3판 결과 (`qa/approach_check.md` · `check_ep0-2.md`):
   - 3/3 상자 안. 시작 자세 3/3 맞음. 노랑 지남 2/3 (264 ↔ 270° · 130 ↔ 135°, ep2 오른쪽 0° 는 안 지남).
   - 닫을 때 정답조건 1/3 (ep1). ep0 은 화면 3 가지 맞고 높이 −0.79 cm, ep2 는 dv 0.031 · 크기 1.051 로 허용 바로 밖. 유지 ≥ 0.5 s 0/3 (ep1 0.1 s).
@@ -498,25 +498,25 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
   - (b) 노랑 → 주황 방향으로 주황을 20 px 넘게 지나감.
   - 경고 모양: 주황 점선 빨강 + 손목 칸 빨강 깜빡임 '지나쳤어요' / 둘째 줄 '로봇 쪽으로 당기세요 (큐브를 주황 위로)' (a) · '노란 쪽으로 조금 되돌아오세요' (b). 디버그에 판마다 경고 횟수.
   - 설정 `sg50.overshoot_warn` {dv_thr 0.04, px_thr 20}. 노랑이 아래인 판은 (a) 안 함 (계획 경로가 카메라 쪽에서 당겨 오기).
-  - 시험 test_sg_rot 18/18: sg50_rot_pilot2 ep0 닫기 7.8 s 전 실제 손목 영상 (바깥 +1.9 cm, dv +0.108).
+  - 시험 test_sg_rot 18/18: t15 ep0 닫기 7.8 s 전 실제 손목 영상 (바깥 +1.9 cm, dv +0.108).
     - 노랑 위 → camera · 노랑 아래 → 없음 · 노랑 오른쪽 + 큐브 왼쪽 30 px → through · 거의 맞음 → 없음.
     - 예시 `screenshots/sg50_rot/rot_overshoot_warn_600x450.png`.
 
 ## 40. 2026-11-10 노랑 = 내려오는 축 · 크기 허용 (사용자: "노란색을 일부러 맞추기가 쉽지않네 … 숄더팬을 잘 돌리면 사실 거의 맞거든 … 1,2번 먼저 고쳐주고")
-- 3판 시험 (`practice/sg50_rot_pilot3`): 노랑 지남 1/3, 바깥 지나침 +0.87 · +0.27 · +1.31 cm, 닫을 때 정답조건 0/3 (크기 1.057 · 1.052 · 1.071).
+- 3판 시험 (`projects/05_sg_spatial/t16_sg_rot_03`): 노랑 지남 1/3, 바깥 지나침 +0.87 · +0.27 · +1.31 cm, 닫을 때 정답조건 0/3 (크기 1.057 · 1.052 · 1.071).
 - 1 번 노랑: 8 방향 → 내려오는 축 두 가지 (`sg50.waypoint.dir_mix`).
   - 위 (270°, 로봇 쪽 · 높이, 거리 0.08–0.14, 크기 0.78–0.90) : 아래 (90°, 카메라 쪽에서 당겨 오기, 0.06–0.09, 0.86–0.95 → 화면 안에 맞추느라 0.77–0.83) = 3 : 1.
   - 판 순서 전체에 고르게 (아래 연달아 없음, 앞/뒤 절반 10/10).
   - 노랑 단계 둘째 줄: 위 = '그대로 내려오며 주황으로 밀어 넣기', 아래 = '그다음 로봇 쪽으로 당겨 주황으로'.
 - 2 번 크기: 시험 9판 닫을 때 크기 0° 큐브 1.00 · 1.01 / 돌린 큐브 (30 · 45°) 1.04–1.09 (같은 판 FK 높이는 허용 안 6/9).
   - 돌린 큐브는 같은 높이에서도 손목 화면에 크게 보임 → `end_condition.size_range: [0.95, 1.10]` (높이는 FK 높이 조건).
-- 계획: `main_k8/sg50_rot` 다시 만듦 (`--force`, 녹화 0 · 이전 계획 .bak). 연습 `practice/sg50_rot_pilot4` 3판 (`pick: 3`):
+- 계획: `projects/05_sg_spatial/_plans/sg50_rot` 다시 만듦 (`--force`, 녹화 0 · 이전 계획 .bak). 연습 `projects/05_sg_spatial/t17_sg_rot_04` 3판 (`pick: 3`):
   - ep0 K4r4 시계 30° · 팬 −9° · 노랑 위 0.81
   - ep1 K6 45° · 팬 +15° · 노랑 위 0.79
   - ep2 K3r1 반시계 30° · 팬 −2° · 노랑 아래 0.78
 - 시험: test_sg_rot 18/18 (노랑 = dir_mix 비율 · 아래 연달아 없음 · 앞/뒤 고르게) · test_sg_approach 10 · test_sg_guide 8 PASS.
 
-## 41. 2026-11-10 연습 3판 (`practice/sg50_rot_pilot4`) · 세 번째 판 '자세 바꿈' 평가 (사용자: "마지막 세번째판을 자세를 바꿔서 해봤어 … 편향성이 사라졌는지")
+## 41. 2026-11-10 연습 3판 (`projects/05_sg_spatial/t17_sg_rot_04`) · 세 번째 판 '자세 바꿈' 평가 (사용자: "마지막 세번째판을 자세를 바꿔서 해봤어 … 편향성이 사라졌는지")
 - 미리 정한 기준 (§40 뒤 사용자에게 알림):
   - (1) 잡는 높이 +1 cm 안에 온 뒤 바깥 (카메라 쪽) 지나침 ≤ 0.3 cm
   - (2) 닫기 전 3 s 손목 dv 최대 ≤ +0.02
@@ -547,7 +547,7 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
   - test_sg_rot 19/19 (노랑 전 주황 픽셀 0 · 노랑 1710 / 지난 뒤 주황 1317) · test_sg_guide 8 · test_sg_approach 10 PASS.
 
 ## 42. 2026-11-10 노랑 크게 벌림 · 화면 아래 잘림 허용 · 유지 1.5 s · 노랑→주황 한 번에 (사용자: "강한 보정을 얻고 싶으면 노란색 큐브가 꽤 벌어져있어야 … 시간적인 부분 … 주황에서는 2~3초 … 화면 아래로 짤려도 되게")
-- 연습 3판 (`practice/sg50_rot_pilot5`):
+- 연습 3판 (`projects/05_sg_spatial/t18_sg_rot_05`):
   - ep0 K8r3 안쪽에서 · 지나침 +0.01 · 1.6 s 멈춘 뒤 닫음
   - ep1 K2r2 카메라 쪽으로 여러 번 (+2.77) · 멈춤 없음
   - ep2 K1 노랑 아래 지남 → 당겨 와 2.0 s 멈춘 뒤 닫음. 노랑 지난 뒤 주황 맞춤까지 약 10 s.
@@ -562,7 +562,7 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
   - `end_condition.hold_s` 0.5 → 1.5 s. 정책 한 번 계획 1.7 s 안 · 멈춘 동안 영상이 같아 길면 닫기 망설임 위험 — 사용자 제안 2–3 / 4–5 s 대신.
   - `wp_to_target_s` 2.0: 노랑을 지나면 '주황 프레임으로 내려가세요' 둘째 줄에 '한 번에 · n / 2 s'.
   - 판 뒤 검사: 노랑 → 주황 맞춤까지 걸린 시간 (`wp_to_ok_s`). 멈춤 (유지) 은 최대 8 s 까지 잼 (이전 2 s 에서 잘림).
-- 계획: `main_k8/sg50_rot` 다시 (`--force`, 녹화 0). 연습 `practice/sg50_rot_pilot6` 3판:
+- 계획: `projects/05_sg_spatial/_plans/sg50_rot` 다시 (`--force`, 녹화 0). 연습 `projects/05_sg_spatial/t19_sg_rot_06` 3판:
   - ep0 K8r4 45° · 노랑 아래 dv +0.146
   - ep1 K6r2 시계 30° · 노랑 위 −0.109
   - ep2 K7r3 반시계 30° · 노랑 아래 +0.144
@@ -570,11 +570,11 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
 
 ## 43. 2026-11-10 크레인 단계 (사용자: "중간에 그리퍼를 열고 크레인 자세 만들고 가는거 … 한번 만들어줘")
 - 근거:
-  - 연습 3판 (`practice/sg50_rot_pilot6`): 노랑 3/3 지남 · 노랑 → 주황 2.0 / 6.1 / 2.7 s · 주황 멈춤 2.47 / 2.60 / 0 s.
+  - 연습 3판 (`projects/05_sg_spatial/t19_sg_rot_06`): 노랑 3/3 지남 · 노랑 → 주황 2.0 / 6.1 / 2.7 s · 주황 멈춤 2.47 / 2.60 / 0 s.
   - 그런데 높은 곳 카메라 쪽 쏠림이 남음: ep1 +5.45 cm (높이 +10), ep2 +5.84 cm (+5.4). S0 에서 팔을 뻗는 구간.
   - 크레인으로 시작한 pilot4 ep2 는 이 쏠림 0.
   - FK: 크레인 (lift 3.9 · elbow 13.4 · wflex 82.7) 끝 반지름 20.7 cm · 잡는 높이 +5.3 cm · 기울기 +0.5° / S0 14.1 cm · 기울기 +30.2°.
-- 그룹 `crane_step: true` (`sg50_rot_pilot7`).
+- 그룹 `crane_step: true` (`t20(옛 sg50_rot_pilot7)`).
   - 절차: 숄더팬 → 그리퍼 열기 → **크레인 자세를 만드세요** (둘째 줄 '손목 수직 · 큐브 위로 (기울기 n° · 높이 +x cm)', 주황 깜빡임) → 각도 → 노랑 → 주황 → 유지 → 닫으세요. 단계 점 6 개.
   - 판정 (`sg50.procedure.crane`): 그리퍼 연 뒤 수평계 기울기 (보정 뒤) − 목표 ≤ 5° · 끝 높이 ≥ 잡는 높이 + 4 cm → 그 판에서 한 번 통과. 관절값은 고정하지 않음.
   - 노랑 통과는 크레인 · 각도가 맞은 뒤에만.
@@ -583,13 +583,13 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
     - pilot6 ep1 (S0 시작): 2.1 s 그리퍼 → 4.6 s 크레인 → 10.0 s 각도 → 11.8 s 노랑 → 14.4 s 주황 → 20.6 s 유지 → 22.2 s 닫으세요.
     - pilot4 ep2 (크레인 시작): 크레인 안내 없이 통과.
   - test_sg_approach 10 · test_sg_guide 8 PASS.
-- 연습 계획 `practice/sg50_rot_pilot7` 3판:
+- 연습 계획 `projects/05_sg_spatial/t20_sg_rot_07` 3판:
   - ep0 K8r4 반시계 30° · 노랑 오른쪽 아래 (60°)
   - ep1 K1 45° · 노랑 아래
   - ep2 K5r2 시계 30° · 노랑 위
 
 ## 44. 2026-11-10 크레인 높이에서 맞추고 수직으로 내려가기 · 높이 보정 주황 (사용자: "크레인 자세를 하고 서보를 통제를 해볼까? … 오 한번 해봐")
-- 연습 3판 (`practice/sg50_rot_pilot7`, 크레인 단계):
+- 연습 3판 (`projects/05_sg_spatial/t20_sg_rot_07`, 크레인 단계):
   - 3/3 정답조건 맞추고 멈춘 뒤 닫음 (유지 3.2 · 0.8 · 0.9 s).
   - 크레인 그리퍼 반지름 약 21 cm 라 먼 자리 K1 (약 27 cm) 은 '더 가기' — 지나침 +3.4 · +3.7 cm, 51.8 s. 가까운 K5r2 · K8r4 (14–16 cm) 는 '덜 가기 (당겨 옴)'.
   - 높은 곳 카메라 쪽 구간 (+4.3 · +5.5 cm) 은 크레인 자리 때문에 계획상 생김. 사용자 말: "2번째 영상은 더 가는거였고, 세번째 자세는 덜 가는거".
@@ -602,7 +602,7 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
 
   - 곡선 맞춤 (dv = −0.524·h/(h+6.48), 크기 11.32/(11.32+h)) 잔차 sd 0.044 · 0.043 → 0.5 cm 묶음 중앙값을 이은 표를 씀 (`sg50.height_comp`, 4 cm 넘게는 곡선).
   - 맞춤 기록 `overshoot_diag/data/height_comp_fit.json`.
-- 그룹 `height_comp: true` (`sg50_rot_pilot8`, 크레인 단계 포함, 노란 프레임 없음):
+- 그룹 `height_comp: true` (`t21(옛 sg50_rot_pilot8)`, 크레인 단계 포함, 노란 프레임 없음):
   - 손목 화면 주황 = 지금 그리퍼 높이에서 닫기 자리 큐브가 보여야 할 자리 · 크기 (높을수록 작고 화면 위). 닫기 판정 (정답조건 · 유지) 은 실제 주황 (높이 0).
   - 절차: 숄더팬 → 그리퍼 → 크레인 → 각도 → **주황에 맞추세요 (이 높이에서)** (잡는 높이 +1.5 cm 위에서 u · v ±0.035, 둘째 줄 '앞뒤 · 좌우만 · 로봇 쪽으로 / 바깥으로 · 높이는 그대로')
     → **수직으로 내려가세요** ('내리세요 n cm · 앞뒤 · 좌우는 그대로') → 그대로 유지 (1.5 s) → 닫으세요.
@@ -619,7 +619,7 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
   - 높이 2.5–3.5 cm (n 33): du −0.018 (sd 0.018) · dv −0.223 (0.041) · 크기 0.84 (0.027)
   - 1.5–2.5 cm (n 87): dv −0.147 (0.046) · 크기 0.89
   - 기울기가 크면 (3.5–4.5 cm 전체 중앙 +32°) 프레임이 크게 다름.
-- 그룹 `hover: true` (`sg50_rot_pilot9`, 크레인 · 높이 보정 · 노랑 계획 없음). 설정 `sg50.hover`:
+- 그룹 `hover: true` (`t22(옛 sg50_rot_pilot9)`, 크레인 · 높이 보정 · 노랑 계획 없음). 설정 `sg50.hover`:
   - 높이 +3.0 ± 1.0 cm · 손목 수직 ± 5° · 상단 프레임 (du −0.018 · dv −0.223 · 크기 0.84, 허용 ±0.04 · ±0.08) · 대기 0.5 s · 아래 경고 높이 1.0 cm.
 - 절차:
   1. 숄더팬을 돌리세요 → 그리퍼를 여세요
@@ -633,15 +633,15 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
   - test_sg_rot 22/22: pilot7 ep2 재생 + 14.5 s 프레임 1 s 반복 [합성 대기] = 위로 3.9 s → 맞춤 14.1 s → 대기 14.5 s → 내려가기 → 유지 19.4 s → 닫으세요 23.3 s, 내려가기 뒤 위 단계로 안 돌아감.
   - test_sg_approach 10 · test_sg_guide 8 PASS.
   - 예시 `screenshots/sg50_rot/rot_hover_example.jpg`.
-- 연습 계획 `practice/sg50_rot_pilot9` 3판.
-- 2026-11-10 연습 3판 (`practice/sg50_rot_pilot9`, 상단 프레임 절차):
+- 연습 계획 `projects/05_sg_spatial/t22_sg_rot_09` 3판.
+- 2026-11-10 연습 3판 (`projects/05_sg_spatial/t22_sg_rot_09`, 상단 프레임 절차):
   - 3/3 정답조건 맞추고 멈춘 뒤 닫음 (유지 3.9 · 2.3 · 3.1 s), 바닥 지나침 +0.71 · +0.56 · +0.64 cm. 판 31 · 43 · 32 s.
   - 큐브 위 멈춤 장면의 손목 화면 ↔ 상단 프레임 차 dv −0.036 (ep0, 높이 +4.0) · +0.035 (ep1, 기울기 +15°) · 0.000 (ep2, +3.0 cm · 5°).
   - ep1 은 기울기 +15° 로 '프레임 맞추세요' 를 못 넘어감.
   - 하강 (+2 cm → 닫기 4.5–5.3 s) 중 바깥 최대 +0.64 ~ +0.71 cm (시작 +0.24 ~ +0.52).
-  - 사용자 "오케이 3편만 더 찍어보자" → `hover.tilt_tol_deg` 5 → 8 · `tol_uv` 0.04 → 0.05, 연습 `practice/sg50_rot_pilot10` 3판.
+  - 사용자 "오케이 3편만 더 찍어보자" → `hover.tilt_tol_deg` 5 → 8 · `tol_uv` 0.04 → 0.05, 연습 `projects/05_sg_spatial/t23_sg_rot_10` 3판.
   - test_sg_rot 22/22 PASS. pilot9 ep1 (기울기 15°) 은 ±8° 로도 못 넘어감.
-- 2026-11-10 연습 3판 (`practice/sg50_rot_pilot10`) 뒤 사용자 "마지막판은 잘 안나오네. 허용 범위를 조금 넓게":
+- 2026-11-10 연습 3판 (`projects/05_sg_spatial/t23_sg_rot_10`) 뒤 사용자 "마지막판은 잘 안나오네. 허용 범위를 조금 넓게":
   - 큐브 위 장면 기울기 중앙 +10.2 · −4.0 · −12.1°. ±8° 안 26 · 92 · 0 %. ep2 는 화면 du · dv · 크기 각각 87 · 80 · 83 % 맞음.
   - 바꿈: `hover.tilt_tol_deg` 8 → 15 · `tol_uv` 0.05 → 0.06 · `tol_size` 0.08 → 0.10 · `height_tol_cm` 1.0 → 1.5.
   - 큐브 위 장면 통과 비율 (pilot9 · pilot10 6 판): 38 · 0 · 74 · 25 · 16 · 0 % → 51 · 12 · 74 · 70 · 18 · 48 %.
@@ -649,35 +649,35 @@ test_units 72/76 (실패 4 = r2_pilot 32편 · 자리마다 4 · 각도마다 8 
   - 재생에서 내려가기 → 유지까지 pilot10 ep0 22.7 s · ep2 17.5 s.
   - test_sg_rot 22/22 PASS.
 
-## 46. 2026-11-12 새 절차 `sg_pin` (흰 스티커 없음) — 96판 계획 · 손목 화면 안내
+## 46. 2026-11-12 새 절차 `d19(옛 sg_pin)` (흰 스티커 없음) — 96판 계획 · 손목 화면 안내
 
 사용자 (2026-11-12): "숄더팬 정렬 → 그리퍼 개방 → 손목카메라 핀포인트에 큐브 정렬 → 핀포인트 최대한 맞추면서 큐브 수직으로 손목서보 정렬 → 다시 한번 핀포인트에 큐브정렬 → 그리퍼 회전 → 그리퍼 닫음 → 박스에 놓기", "고정위치 l30 r30 45 0 4개로 32개 · 나머지 랜덤 64개 · 8개 영역 8번", 흰 스티커는 뗌 · 기존 데이터는 안 씀.
 같은 날 검토 뒤 바뀐 점 두 가지: 회전은 큐브 위 높이 (상단 프레임) 에서 하고, 그 뒤 수직으로 내려가 주황에서 확인 · 닫기.
 
-- 그룹: `sg_pin` (main_k8/sg_pin, 96판) · `sg_pin_pilot` (practice/sg_pin_pilot, 연습 4판 = 같은 설정에서 각도 · 첫 맞춤 방향이 다른 4판).
+- 그룹: `d19` (projects/05_sg_spatial/d19_sg_pin, 96판) · `t25(옛 sg_pin_pilot)` (projects/05_sg_spatial/t25_sg_pin_p1, 연습 4판 = 같은 설정에서 각도 · 첫 맞춤 방향이 다른 4판).
 - 계획 (`plan: k_angles_regions`): K 8 × 각도 4 (0 · L30 · R30 · 45) = 32 + 영역 8 × `K#p#` 8 = 64 (영역마다 각도 2판씩). 시작 = 팔 S0 · 숄더팬 큐브 방향 ±30 / ±60 (sg50_rot 과 같음).
   - `K#p#` = 새 영역 점 64 개 (`sg_plan.py regions --pin --write`, 설정 `sg50.pin_regions`). 조건은 known_regions 와 같고 간격만 ≥2.0 cm (2.5 cm 로는 K1 영역에 8 점이 안 들어감), K7 3 점 · K8 1 점은 ≥1.5 cm. `K#r#` (예비3) 은 그대로라 기존 그룹 계획은 안 바뀜 (sg50_rot 계획 = 저장된 것과 같음 확인).
   - 첫 맞춤 방향 (계획 칸 `wp_dir` · `wp_u` · `wp_v` · `wp_size`): 상단 프레임에서 화면 오른쪽 0 · 아래 90 (그리퍼가 카메라 쪽으로 더 나간 상태) · 왼쪽 180 · 위 270 (덜 나간 상태) 로 화면 폭의 0.08–0.13 옮긴 자리. 전체 각 24판 · 각도 × 방향 각 6판 · 같은 방향 3 연속 없음.
 - 손목 화면 단계 (`pin: true`, `sg_viewer.pin_state`, 점 8 개): 숄더팬 → 그리퍼 → **노란 프레임에 맞추세요** (첫 맞춤, 한 번) → **손목을 수직으로** (|기울기| ≤ 8°, 한 번) → **다시 프레임에 맞추세요** (상단 프레임 · 높이 +3 ± 1.5 cm · 수직, 0.3 s) → **손목을 돌리세요** (큐브 회전 ≤ 5°, 0° 큐브는 건너뜀, 노랑은 계속 보임) → **수직으로 내려가세요** (주황 · 지나침 경고) → 그대로 유지 0.7 s → 닫으세요. 판정 · 자동 동작 아님.
 - 값: `sg50.pin` (첫 맞춤 허용 uv 0.05 · 크기 0.12, 다시 맞춤 uv 0.04 · 크기 0.10, 수직 8°, wait 0.3 s, hold 0.7 s). 상단 프레임 · 높이 · 정답조건은 기존 `sg50.hover` · `end_condition` 그대로.
-- 스티커: 큐브 검출 · 주황 프레임 비교는 빨간 영역만 써서 스티커 없이도 동작. 다만 큐브 넓이는 스티커 구멍을 뺀 값이라 (스티커 / 큐브 넓이 중앙 0.09, 오늘 실물 run 20 장면), 스티커를 떼면 크기 값이 약 +4.4 % 로 읽힘 → 연습 판 뒤 닫기 자리 목표를 스티커 없는 큐브로 다시 잡을 것 (`sg_sticker.py set-ref --kind target --session practice/sg_pin_pilot --episodes …`).
+- 스티커: 큐브 검출 · 주황 프레임 비교는 빨간 영역만 써서 스티커 없이도 동작. 다만 큐브 넓이는 스티커 구멍을 뺀 값이라 (스티커 / 큐브 넓이 중앙 0.09, 오늘 실물 run 20 장면), 스티커를 떼면 크기 값이 약 +4.4 % 로 읽힘 → 연습 판 뒤 닫기 자리 목표를 스티커 없는 큐브로 다시 잡을 것 (`sg_sticker.py set-ref --kind target --session projects/05_sg_spatial/t25_sg_pin_p1 --episodes …`).
 - 시험: `tests/test_sg_pin.py` 14/14 (계획 9 · 절차 단계 [합성 상태] 5), 기존 `test_sg_rot.py` 22/22 · `test_sg_guide.py` 8 PASS. 실제 카메라 · 로봇으로는 아직 안 돌려 봄.
 
 ### 46-1. 2026-11-12 오후: 본 수집은 예비3 방식으로 (사용자: "잘린데서 돌아오기 이런거를 인위적으로 넣는거보다 큐브를 보고 움직이는게 맞는거 같아 · 96개의 데이터를 해보고 나서 hil 으로 추가")
 
-- 연습 4판 (practice/sg_pin_pilot, 위 단계 절차) 재생: 회전은 첫 맞춤 전에 이미 됨 (ep0 · ep2 손목 회전 +19 · −21°), 도착 때 이미 수직, ep1 은 첫 맞춤을 건너뜀, '닫으세요' 뒤 2.6 s 정지 (2판), 닫기까지 24–36 s.
-- 접근 중 재추론 (main_k8/sgb01_real_eval/stuck_probe/p2): sgb01 은 접근 구간 (큐브 크기 0.55–0.95, 화면 끝에 안 잘림) 에서 큐브를 옮기면 따라감 — 좌우 31 % · 앞뒤 27 % (1.6 s, 사람 장면 37 · 21 %). 화면 끝에 잘린 잡기 직전 장면에서는 반응 0 (p1).
-- 그룹 `sg_pin` (main_k8/sg_pin): 절차 안내 · 노란 프레임 없음 (`procedure_guide` · `pin` 뺌), 시작 S0 고정, 주황 닫기 자리 하나. 자리 · 각도는 그대로 96판 (K 8 × 각도 4 + 영역 8 × K#p# 8). 계획 다시 만듦 (이전 것은 .bak_20261112_130012).
+- 연습 4판 (projects/05_sg_spatial/t25_sg_pin_p1, 위 단계 절차) 재생: 회전은 첫 맞춤 전에 이미 됨 (ep0 · ep2 손목 회전 +19 · −21°), 도착 때 이미 수직, ep1 은 첫 맞춤을 건너뜀, '닫으세요' 뒤 2.6 s 정지 (2판), 닫기까지 24–36 s.
+- 접근 중 재추론 (projects/05_sg_spatial/e05_sg_m13/stuck_probe/p2): m13(옛 sgb01) 은 접근 구간 (큐브 크기 0.55–0.95, 화면 끝에 안 잘림) 에서 큐브를 옮기면 따라감 — 좌우 31 % · 앞뒤 27 % (1.6 s, 사람 장면 37 · 21 %). 화면 끝에 잘린 잡기 직전 장면에서는 반응 0 (p1).
+- 그룹 `d19` (projects/05_sg_spatial/d19_sg_pin): 절차 안내 · 노란 프레임 없음 (`procedure_guide` · `pin` 뺌), 시작 S0 고정, 주황 닫기 자리 하나. 자리 · 각도는 그대로 96판 (K 8 × 각도 4 + 영역 8 × K#p# 8). 계획 다시 만듦 (이전 것은 .bak_20261112_130012).
 - 오전 단계 절차는 그룹 `sg_pin_staged` 로 남김 (시험용, 수집에 안 씀).
 - 닫기 자리 목표 `ref-v8` "닫기자리_스티커없음" (활성): 연습 ep0 · ep1 · ep3 닫기 직전 — u 0.332 · v 0.690 · 넓이 36,935 px · 기울기 +0.7°. ref-v5 대비 du −0.007 · dv −0.009 · 크기 비 1.044.
 - 시험: test_sg_pin.py 15/15. test_sg_rot.py 20/22 — 떨어진 2 항목 (height_comp_procedure · hover_procedure) 은 스티커 있는 예비3 판을 ref-v8 로 재생하기 때문 (ref-v5 활성일 때 22/22). test_sg_guide.py 8 PASS.
 
-## 47. 2026-11-13 방해물 조건 `sg_pin_dis` 64판 (사용자: "방해물 조건일때도 수집하고 싶은데 64편 계획 설계 · d2 를 참고")
+## 47. 2026-11-13 방해물 조건 `sg_pin_dis` 64판 (사용자: "방해물 조건일때도 수집하고 싶은데 64편 계획 설계 · d15 를 참고")
 
-- 물건 = d2 T3 와 같음: 2.5 cm 색 큐브 노랑 · 주황 · 파랑 · 초록 (색마다 5 개). 과제 문장은 깨끗한 판과 같음.
+- 물건 = d15 T3 와 같음: 2.5 cm 색 큐브 노랑 · 주황 · 파랑 · 초록 (색마다 5 개). 과제 문장은 깨끗한 판과 같음.
 - 빨강 자리 = `sg_pin` 의 영역 무작위 64 곳 (K#p#) 을 다시 씀, 각도는 같은 자리의 깨끗한 판과 다르게 (한 칸 밀기 0→L30→R30→45→0, 각도마다 16판). 화면 · 절차 · 시작 자세 = `sg_pin`.
-- 방해물 (`sg50.distractors`, `sg_plan.assign_distractors`): 개수 2–6 (13 · 13 · 13 · 13 · 12, d2 T3 무작위 판 비율). 가장 가까운 방해물 = 거리 near 5–7 cm / far 9–14 cm 32판씩 × 방향 (큐브 기준 로봇 쪽 · 상자 쪽 · 로봇 왼쪽 · 오른쪽) 15–17판씩, 나머지는 그보다 1.5 cm 넘게 먼 무작위 자리. 방해물끼리 ≥3.5 cm, 큐브에서 ≥5 cm. 색은 전체에서 고르게 (63–64 개씩), 한 판에 같은 색 ≤2. 방해물 각도는 정하지 않음.
-  - d2 T3 무작위 판과 다른 점: 방해물 자리를 계획표가 정함 (d2 는 자유 배치).
+- 방해물 (`sg50.distractors`, `sg_plan.assign_distractors`): 개수 2–6 (13 · 13 · 13 · 13 · 12, d15 T3 무작위 판 비율). 가장 가까운 방해물 = 거리 near 5–7 cm / far 9–14 cm 32판씩 × 방향 (큐브 기준 로봇 쪽 · 상자 쪽 · 로봇 왼쪽 · 오른쪽) 15–17판씩, 나머지는 그보다 1.5 cm 넘게 먼 무작위 자리. 방해물끼리 ≥3.5 cm, 큐브에서 ≥5 cm. 색은 전체에서 고르게 (63–64 개씩), 한 판에 같은 색 ≤2. 방해물 각도는 정하지 않음.
+  - d15 T3 무작위 판과 다른 점: 방해물 자리를 계획표가 정함 (d15 는 자유 배치).
 - 계획 칸 `distractors` ('색:x,y;…', r12_common.PLAN_FIELDS 끝에 추가) · `note` 에 요약. front 화면: 준비 때 색 원 + 색 이름, 녹화 중 가는 점선 네모 (`sg_viewer.draw_front`).
-- 손목 큐브 검출과 주황: 검출 빨강 범위 = H 160–180 · 0–1. d2 T3 14판 116 장면 (그리퍼 연 뒤 ~ 닫기 전): 큐브 검출 96 %, 검출된 덩어리 색 중앙 H 175 (p5 174 · p95 177), 주황 쪽 (H > 6) 0 장면. 주황 · 노랑이 손목 화면에 크게 보인 16 장면에서도 0.
-- 그룹: `sg_pin_dis` (main_k8/sg_pin_dis, 64판) · `sg_pin_dis_pilot` (practice/sg_pin_dis_pilot, 3판). 시험 `tests/test_sg_dis.py` 9/9, `test_sg_pin.py` 16/16. near / far 가 손목 화면에 실제로 들어오는지는 연습 판에서 확인할 것.
+- 손목 큐브 검출과 주황: 검출 빨강 범위 = H 160–180 · 0–1. d15 T3 14판 116 장면 (그리퍼 연 뒤 ~ 닫기 전): 큐브 검출 96 %, 검출된 덩어리 색 중앙 H 175 (p5 174 · p95 177), 주황 쪽 (H > 6) 0 장면. 주황 · 노랑이 손목 화면에 크게 보인 16 장면에서도 0.
+- 그룹: `sg_pin_dis` (projects/05_sg_spatial/_plans/sg_pin_dis, 64판) · `t28(옛 sg_pin_dis_pilot)` (projects/05_sg_spatial/t28_sg_pindis_p1, 3판). 시험 `tests/test_sg_dis.py` 9/9, `test_sg_pin.py` 16/16. near / far 가 손목 화면에 실제로 들어오는지는 연습 판에서 확인할 것.

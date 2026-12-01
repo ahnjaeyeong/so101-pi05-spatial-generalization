@@ -1,4 +1,4 @@
-# 배치표 — practice/redbox_t1k_pilot (`t1_known`)
+# 배치표 — projects/02_rb_redbox/t01_rb_t1k (`t1_known`)
 
 - 과제 문장: "pick up the red cube and put it in the brown box"
 - 그룹 `t1_known` · T1 · Known · 목표 유효 8편 · seed 1101 · 만든 시각 2026-10-13 17:46:44 · layout_plan.py v1

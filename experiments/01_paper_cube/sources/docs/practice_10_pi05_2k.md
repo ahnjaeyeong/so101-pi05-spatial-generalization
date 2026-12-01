@@ -1,9 +1,9 @@
-# practice_10 · π0.5 연습 학습과 실물 평가 정리
+# d01(옛 practice_10) · π0.5 연습 학습과 실물 평가 정리
 
 - 기간: 2026-10-02 (학습) ~ 2026-10-06 (오프라인 확인·실물 평가)
-- 세션: `practice/practice_10` · 데이터 `oxr/so101_cubebox_practice10` · 체크포인트 `train/pi05_2k/checkpoints/002000`
+- 세션: `projects/01_cm_cubemark/d01_cm_p10` · 데이터 `oxr/so101_cubebox_practice10` · 체크포인트 `train/pi05_2k/checkpoints/002000`
 - 목적: 성능이 아니라 **학습 → 실물 실행까지 끝까지 도는지** 확인
-- 자세한 기록(명령 원문, 시각별 로그): [`practice/practice_10/notes.md`](../practice/practice_10/notes.md)
+- 자세한 기록(명령 원문, 시각별 로그): [`projects/01_cm_cubemark/d01_cm_p10/notes.md`](../practice/practice_10/notes.md)
 
 ## 요약
 - **학습은 끝까지 돌았다.** 2000스텝, 1시간 25분, loss 0.139 → 0.020. 체크포인트(설정·가중치·정규화 파일)도 모두 저장됐다.
@@ -39,10 +39,10 @@
 ```bash
 PYTHONDONTWRITEBYTECODE=1 $HOME/so101-env/bin/lerobot-train \
   --dataset.repo_id=oxr/so101_cubebox_practice10 \
-  --dataset.root=$HOME/so101_runs/practice/practice_10/dataset \
+  --dataset.root=$HOME/so101_runs/projects/01_cm_cubemark/d01_cm_p10/dataset \
   --policy.type=pi05 --policy.pretrained_path=lerobot/pi05_base --policy.push_to_hub=false \
   --policy.dtype=bfloat16 --policy.gradient_checkpointing=true \
-  --output_dir=$HOME/so101_runs/practice/practice_10/train/pi05_2k --job_name=pi05_2k \
+  --output_dir=$HOME/so101_runs/projects/01_cm_cubemark/d01_cm_p10/train/m01_cm_p10_full_2k --job_name=pi05_2k \
   --batch_size=4 --steps=2000 --log_freq=50 --save_freq=2000 --num_workers=4 --wandb.enable=false
 ```
 
@@ -92,7 +92,7 @@ PYTHONDONTWRITEBYTECODE=1 $HOME/so101-env/bin/lerobot-train \
 ## 4. 실물 평가
 
 ### 실행 방법
-`practice/practice_10/eval/run_rollout.sh <tag> <추론 옵션>` 하나로 아래를 모두 한다.
+`projects/01_cm_cubemark/d01_cm_p10/eval/run_rollout.sh <tag> <추론 옵션>` 하나로 아래를 모두 한다.
 - `lerobot-rollout --strategy.type=episodic`으로 실행하면서 관측·정책 action을 dataset으로 녹화한다.
 - RTC 지연과 제한 경고를 DEBUG 로그로 남긴다 (`rollout_logged.py`).
 - 끝나면 흔들림 지표와 그래프를 자동으로 만든다.
@@ -105,7 +105,7 @@ PYTHONDONTWRITEBYTECODE=1 $HOME/so101-env/bin/lerobot-train \
 - `q` / `Esc`: 이번 판을 저장하고 종료한다.
 
 ```bash
-cd $HOME/so101_runs/practice/practice_10/eval
+cd $HOME/so101_runs/projects/01_cm_cubemark/d01_cm_p10/eval
 ./run_rollout.sh rtc_fast --policy.num_inference_steps=5 --inference.type=rtc \
   --inference.rtc.execution_horizon=20 --inference.queue_threshold=40
 ```
@@ -173,7 +173,7 @@ cd $HOME/so101_runs/practice/practice_10/eval
    - 저장된 판이 없는 실행 폴더 5개(09:42, 09:47, 09:51, 09:56, 10:39)
    - 이어 학습용 optimizer 상태 15 GB
 
-## 7. 파일 위치 (`practice/practice_10/` 기준)
+## 7. 파일 위치 (`projects/01_cm_cubemark/d01_cm_p10/` 기준)
 
 | 파일 | 내용 |
 |---|---|
