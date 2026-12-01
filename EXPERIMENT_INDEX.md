@@ -3,7 +3,7 @@
 상태 코드: `COMPLETED` · `PARTIAL` (계획 일부만 실행) · `NOT_EVALUATED` (학습은 했으나 평가 없음) · `IN_PROGRESS` · `PAUSED` · `STOPPED` (중단) · `PLANNED` (설계만).
 "보고서 ID" 는 [`docs/`](docs/) 의 S1-01 등과 같다.
 
-## 실험 폴더 (21)
+## 실험 폴더 (22)
 | ID | 이름 | 기간 | 보고서 ID | 데이터 | 모델 / 체크포인트 | 상태 | 핵심 결과 (상세는 폴더) |
 |---|---|---|---|---|---|---|---|
 | [EXP-01](experiments/01_paper_cube/README.md) | 종이 큐브 초기 (practice_10/50, E0_J_0) | 10-02 ~ 10-13 | S1-01~06, S1-09 | d01(옛 practice_10) (10), d02(옛 practice_50) (50) | full FT 2k / 15k | COMPLETED | 실물 1/7; 3/3 (분석 판정), 3/8 (사람) |
@@ -27,6 +27,7 @@
 | [EXP-19](experiments/19_clean96_sgp01/README.md) | clean96 수집 + m15(옛 sgp01) 학습 + 실물 16 판 | 11-12 ~ 11-13 | — | d19(옛 sg_pin) 96 편 (녹화 101) | m15 020000 | COMPLETED | [사실] 실물 0° 6/8 (K 2/4 · U 4/4, 60 s) · 회전 6/8 (120 s) [사람]; 접근 중 가장자리 걸림 0–9% |
 | [EXP-20](experiments/20_inference_setting_test/README.md) | m15 추론 설정 시험 (queue 18 · horizon 15) · 그리퍼 열림 사고 | 11-13 | — | — | m15 020000 | COMPLETED | [사실] 1/4 [사람]; K4 좌우 오차 +0.097 → ±0.003 이나 29–33 s 머묾; 출발 지연 2 판 |
 | [EXP-21](experiments/21_k4_angle_rotation/README.md) | K4 각도 대조 · 시연 회전 방향 전수조사 · 손목 회전 권장 UI · 방해물 연습 | 11-13 | — | d19 96 편 (조사) · t28(옛 sg_pin_dis_pilot) 3 편 | m15 020000 | COMPLETED (방해물 64 편 PLANNED) | [사실] K4 L30 3/3 (머묾 10–22 s) vs 0° 2/3 (55–70 s) [사람]; 상대 각 ≥ 35° 시연 20 편 방향 + 12 · − 8 |
+| [EXP-23](experiments/23_reason_vla_p1_measure/README.md) | Reasoning-VLA P1 — 측정 기준 (front 카메라 → 로봇 좌표 · FK 보정) | 11-19 ~ 11-30 | — | 측정 기록 (P1-alt 놓기 37 · 자 9 줄 · 수직 14 자세) | — (정책 학습 없음) | COMPLETED | [사실] 카메라 지도 자 50 mm 간격 |오차| 0.57 mm · 200 mm 누적 최대 2.14 (P1-validated); FK − 실제 맞춤 잔차 중앙 10.92 → 보정 뒤 4.92 mm; pan 배율 1.0388, FK 수직 −12.2° |
 
 ## 학습 실행 (13)
 | run_id | 실험 | 상태 | 설정 |
@@ -47,4 +48,4 @@
 전체 표: [configs/training/RUNS.csv](configs/training/RUNS.csv) · 체크포인트 32개 경로·SHA-256: [configs/checkpoints/CHECKPOINTS.csv](configs/checkpoints/CHECKPOINTS.csv)
 
 ## 계획만 있는 실험
-Held-out H 녹화 (32편) · A2 평가 / A2r / A0′ / A3 · 재학습 정책 로봇 평가 (정책당 16회) · 필터 A/B 남은 12판 · R1/R2 본 수집 · SG50 본 수집 (48 편 계획) · d15+R2 단독 FT · m11 반복 실물 평가 (그리퍼 시작 통제 · 모델 교대) · HIL 실물 안전 확인·파일럿 · d1/d3 (T2 녹화 필요) · VLM 학습 비교 — [docs/06](docs/06_HIL_및_향후실험.md) 6절.
+EXP-22 번호는 m15 11-13 · 11-16 추가 실물 판 기록용으로 비워 둠 (CHANGELOG 11-16) · Reasoning-VLA 수집 · SFT · RL (EXP-23 다음) · Held-out H 녹화 (32편) · A2 평가 / A2r / A0′ / A3 · 재학습 정책 로봇 평가 (정책당 16회) · 필터 A/B 남은 12판 · R1/R2 본 수집 · SG50 본 수집 (48 편 계획) · d15+R2 단독 FT · m11 반복 실물 평가 (그리퍼 시작 통제 · 모델 교대) · HIL 실물 안전 확인·파일럿 · d1/d3 (T2 녹화 필요) · VLM 학습 비교 — [docs/06](docs/06_HIL_및_향후실험.md) 6절.

@@ -2,6 +2,12 @@
 
 형식: 날짜 · 바뀐 것 · 관련 실험 ID. 새 실험·결과·정정이 생길 때마다 위에 추가한다.
 
+## 2026-12-01 — EXP-23 Reasoning-VLA P1 측정 기준 (branch: records/exp22-reason-vla-p1, records/reorg-ids-20261201 위)
+- **EXP-23 신규** `experiments/23_reason_vla_p1_measure/`: front 카메라 → 로봇 베이스 지도 (자 9 줄 + 렌즈 왜곡, 50 mm 간격 |오차| 0.57 mm, P1-validated) · FK 와 실제 차이 (맞춤 잔차 중앙 10.92 mm → 2 차 보정 4.92 mm) · 놓기 흔들림 짝 비교 (서보 P 32, 리프트 고정 비키기). 정책 학습 없음. 상위 실험 (Reasoning-VLA: 풀이 텍스트 + 검증 가능한 보상 RL) 의 질문 · 설계 요약 포함.
+- EXP-22 번호는 11-16 에 예약한 대로 비워 둠 (m15 추가 실물 판).
+- 원본 사본 (`sources/`) 없음 — `projects/07_rv_reason_vla` 는 작업 중이라 끝난 뒤 매핑.
+- `EXPERIMENT_INDEX.md` (22 실험), `CLAUDE.md` 원본 위치를 2026-12-01 정리 구조로.
+
 ## 2026-11-16 — Hugging Face 공개 · 프로젝트 페이지에 링크와 오른쪽 자리 한계 추가 (branch: page/hf-links-20261116)
 - Hugging Face 저장소 3 개 공개: 데이터셋 `so101-cube-spatial-clean96` · `so101-cube-spatial-eval-rollouts`, 모델 `pi05-so101-cube-spatial-clean96` (Gemma `NOTICE` 추가). `README.md` 8 절을 링크로.
 - `README.md` 7 절: 11-13 · 11-16 추가 실물 판 요약 — 오른쪽 자리 15 판 중 3 [사람], 왼쪽 · 정면 25 판 중 22, 학습에 없는 자리 (왼쪽 · 정면) 7 판 중 7. 실험 기록 (EXP-22) 은 아직 쓰지 않음 — 원본은 `projects/05_sg_spatial/e06_sg_m15/eval/rollouts/20261113_17*` · `20261116_*`.
