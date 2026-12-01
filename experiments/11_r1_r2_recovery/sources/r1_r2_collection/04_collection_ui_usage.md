@@ -1,9 +1,9 @@
 # 04. 수집 UI 사용법
 
-모든 명령은 `~/so101-env/bin/python` 으로. 아래 `T=~/so101_runs/main_k8/r1_r2_collection/tools`.
+모든 명령은 `~/so101-env/bin/python` 으로. 아래 `T=~/code/so101_ui/tools`.
 
 ```bash
-T=~/so101_runs/main_k8/r1_r2_collection/tools
+T=~/code/so101_ui/tools
 ```
 
 ## 0. 로봇 없이 먼저 보기 (Preview)
@@ -13,7 +13,7 @@ T=~/so101_runs/main_k8/r1_r2_collection/tools
 ~/so101-env/bin/python $T/r12_collect.py preview --type R1 --source dummy   # 만든 그림 + 고정 관절값
 ```
 - 로봇·리더·카메라·lerobot 을 불러오지 않고 dataset 도 쓰지 않는다. 기록은 `/tmp/r12_preview_<시각>/` 에만.
-- 영상·관절값 = 기존 녹화 `main_k8/redbox_t1_known` episode 5 의 review 영상과 state/action 재생 (읽기만). 큐브 위치는 계획과 무관. 창 위에 PREVIEW 표시.
+- 영상·관절값 = 기존 녹화 `projects/03_k8_relayout/d11_k8_t1_known` episode 5 의 review 영상과 state/action 재생 (읽기만). 큐브 위치는 계획과 무관. 창 위에 PREVIEW 표시.
 - 키는 실제와 같다. 영상이 쉬는 자세일 때 → 를 누르면 시작 자세 검사로 막히고, 팔이 그리퍼를 연 채 내려간 구간에서 → 가 통과한다.
 - 옵션: `--episodes N` (기본 3), `--no-viewer`, `--scale 0.85`, `--viewer-geometry +20+60`.
 
@@ -21,19 +21,19 @@ T=~/so101_runs/main_k8/r1_r2_collection/tools
 
 ```bash
 ~/so101-env/bin/python $T/r12_collect.py check        # 파일·장치 경로·캘리브레이션 한계·lerobot 함수 모양 확인 (장치 안 엶)
-cat ~/so101_runs/main_k8/r1_realign_pilot/r12_sheet.md # R1 계획표 (16편)
-cat ~/so101_runs/main_k8/r2_pregrasp_pilot/r12_sheet.md # R2 계획표 (32편)
+cat ~/so101_runs/projects/04_r12_recovery/_plans/r1_realign_pilot/r12_sheet.md # R1 계획표 (16편)
+cat ~/so101_runs/projects/04_r12_recovery/_plans/r2_pregrasp_pilot/r12_sheet.md # R2 계획표 (32편)
 ```
 수량·문구를 바꿨으면 녹화 전에: `~/so101-env/bin/python $T/r12_collect.py plan --group r2_pilot --force`
 
 ## 2. 녹화 (사용자가 직접 — 토크가 켜지고 팔이 움직임)
 
 ```bash
-~/so101-env/bin/python $T/r12_collect.py record --session main_k8/r2_pregrasp_pilot --num 8
-~/so101-env/bin/python $T/r12_collect.py record --session main_k8/r1_realign_pilot  --num 8
+~/so101-env/bin/python $T/r12_collect.py record --session projects/04_r12_recovery/_plans/r2_pregrasp_pilot --num 8
+~/so101-env/bin/python $T/r12_collect.py record --session projects/04_r12_recovery/_plans/r1_realign_pilot  --num 8
 ```
 - `--num` 을 빼면 계획의 남은 판을 모두. 이어 찍기는 같은 명령 (dataset 이 있으면 자동으로 `--resume=true`).
-- lerobot 옵션(포트·id·카메라·과제 문장·`episode_time_s 45`)은 도구가 d2 와 같게 넣는다. 실제 명령은 실행마다 세션 `notes.md` 에 적힌다.
+- lerobot 옵션(포트·id·카메라·과제 문장·`episode_time_s 45`)은 도구가 d15(옛 d2) 와 같게 넣는다. 실제 명령은 실행마다 세션 `notes.md` 에 적힌다.
 - 실행하면: 녹화 전 점검(twin_ws 컨테이너, 카메라 v4l2 값 — 읽기만) → 체크리스트 Enter → 영상 창이 뜨고 터미널에서 lerobot 이 리더·팔로워·카메라를 연결.
 - 다른 옵션: `--camera-mode manual`, `--no-viewer`, `--scale 0.85`, `--viewer-geometry +20+60`.
 
@@ -52,13 +52,13 @@ cat ~/so101_runs/main_k8/r2_pregrasp_pilot/r12_sheet.md # R2 계획표 (32편)
 ## 3. 실행 뒤
 
 ```bash
-~/so101-env/bin/python $T/r12_collect.py status --session main_k8/r2_pregrasp_pilot   # 시나리오별 저장/목표, 다음 판, 결과 입력 수
-~/so101-env/bin/python $T/r12_collect.py qa     --session main_k8/r2_pregrasp_pilot   # → <세션>/qa/r12_qa_report.md (dataset 읽기만)
-~/so101-env/bin/python $T/r12_collect.py label  --session main_k8/r2_pregrasp_pilot --episode 7 --result 2 --retry 1 --notes "..."
-~/so101-env/bin/python $T/r12_collect.py exclude --session main_k8/r2_pregrasp_pilot --episodes 7 --reason "큐브 밀림"
+~/so101-env/bin/python $T/r12_collect.py status --session projects/04_r12_recovery/_plans/r2_pregrasp_pilot   # 시나리오별 저장/목표, 다음 판, 결과 입력 수
+~/so101-env/bin/python $T/r12_collect.py qa     --session projects/04_r12_recovery/_plans/r2_pregrasp_pilot   # → <세션>/qa/r12_qa_report.md (dataset 읽기만)
+~/so101-env/bin/python $T/r12_collect.py label  --session projects/04_r12_recovery/_plans/r2_pregrasp_pilot --episode 7 --result 2 --retry 1 --notes "..."
+~/so101-env/bin/python $T/r12_collect.py exclude --session projects/04_r12_recovery/_plans/r2_pregrasp_pilot --episodes 7 --reason "큐브 밀림"
 ```
-- 자동 후처리 (record_ui 와 같음): `review_videos/episode_NNN.mp4`, `setup_photos/`, `notes.md` 결과 표, `main_k8/README.md` 세션 줄. 그리고 `r12_episodes.csv`, `r12_plan.csv` 상태 갱신.
-- `exclude` 는 dataset 을 바꾸지 않는다. 계획에 같은 시나리오 재촬영 줄이 붙고, 학습 때 제외 목록으로 뺀다 (d2 의 release 복사본 방식).
+- 자동 후처리 (record_ui 와 같음): `review_videos/episode_NNN.mp4`, `setup_photos/`, `notes.md` 결과 표, `common/docs/history/main_k8_README.md` 세션 줄. 그리고 `r12_episodes.csv`, `r12_plan.csv` 상태 갱신.
+- `exclude` 는 dataset 을 바꾸지 않는다. 계획에 같은 시나리오 재촬영 줄이 붙고, 학습 때 제외 목록으로 뺀다 (d15 의 release 복사본 방식).
 
 ## 4. 문제가 생기면
 
@@ -74,11 +74,11 @@ cat ~/so101_runs/main_k8/r2_pregrasp_pilot/r12_sheet.md # R2 계획표 (32편)
 ## 5. 2026-11-02 (3차 지시서) R1 수집 방법
 
 ```bash
-T=~/so101_runs/main_k8/r1_r2_collection/tools
+T=~/code/so101_ui/tools
 ~/so101-env/bin/python $T/r12_collect.py menu                                           # R1/R2 시나리오·진행률
 ~/so101-env/bin/python $T/r12_collect.py preview --type R1                               # 로봇 없이 같은 화면
-bash ~/so101_runs/main_k8/r1_r2_collection/trial_practice.sh r1                          # 시험 4편 (practice/r1_try2)
-~/so101-env/bin/python $T/r12_collect.py record --session main_k8/r1_realign_pilot      # 본 파일럿 16편
+bash ~/code/so101_ui/trial_practice.sh r1                          # 시험 4편 (projects/04_r12_recovery/t08_r12_r1_try2)
+~/so101-env/bin/python $T/r12_collect.py record --session projects/04_r12_recovery/_plans/r1_realign_pilot      # 본 파일럿 16편
 ```
 
 판마다:
@@ -94,8 +94,8 @@ R2 는 §2 그대로 (준비 단계에서 손목 화면 주황 시작 영역).
 ## 6. 2026-11-02 (4차) R1-A/B 수집
 
 ```bash
-bash ~/so101_runs/main_k8/r1_r2_collection/trial_practice.sh r1                          # 시험 4편 (practice/r1_try3: A·B1·B2·B3)
-~/so101-env/bin/python ~/so101_runs/main_k8/r1_r2_collection/tools/r12_collect.py record --session main_k8/r1_realign_pilot
+bash ~/code/so101_ui/trial_practice.sh r1                          # 시험 4편 (projects/04_r12_recovery/_plans/r1_try3: A·B1·B2·B3)
+~/so101-env/bin/python ~/code/so101_ui/tools/r12_collect.py record --session projects/04_r12_recovery/_plans/r1_realign_pilot
 ```
 1. 준비 (녹화 안 함): 큐브를 놓는다 (F 자리는 표시가 없으니 지도·front 화면 점을 보고 대략). 그리퍼를 연다.
 2. 시나리오의 오차 상태를 만든다 — A: 팔 거의 접은 채 Pan 을 주황 쪽 · B1: 팔을 펴며 주황 쪽(멀어짐)으로 움직여 멈춤 · B2: 반대쪽에서 와서 초록 선을 지나 멈춤 · B3: 편 팔로 주황 쪽, 손목 화면에 큐브 없게 (front 는 보임). 편 팔에서는 그리퍼를 탁자에서 띄우고 상자·탁자에 닿지 않게.

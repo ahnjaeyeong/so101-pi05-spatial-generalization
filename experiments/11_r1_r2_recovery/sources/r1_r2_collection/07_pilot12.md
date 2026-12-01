@@ -10,7 +10,7 @@
 
 | 필요 기능 | 쓰는 것 | 이번에 바꾼 것 |
 |---|---|---|
-| Front/Wrist 실시간 화면 · 관절 상태 · 리더−팔로워 차이 | `r12_viewer.py` (Tk) + `record_ui.py` 터미널 배너 (d2 녹화와 같은 흐름) | 파일럿 시작 조건 칸 · 녹화 상태 줄 · 명령 보호 표시 |
+| Front/Wrist 실시간 화면 · 관절 상태 · 리더−팔로워 차이 | `r12_viewer.py` (Tk) + `record_ui.py` 터미널 배너 (d15(옛 d2) 녹화와 같은 흐름) | 파일럿 시작 조건 칸 · 녹화 상태 줄 · 명령 보호 표시 |
 | 현재 시나리오 (큰 글씨) | 시나리오 `label` → 영상 창 맨 위 | 파일럿 시나리오 3 개 추가 (설정) |
 | 녹화 시작 · 중지 · 저장 · 버리기 · 결과 (1/2/3) · 메모 · 종료 | 기존 키 (→ ← 1 2 3 m Esc) · lerobot 0.6.2 `record()` 그대로 | 없음 |
 | 준비 단계 (녹화 안 함) · 시작 자세 안전 검사 (BLOCK) | `r12_record_entry.py` | 없음 (완화 없음) |
@@ -30,14 +30,14 @@
 
 | 그룹 | 세션 · repo_id | 시나리오 | 편수 | 시작 상태 (준비 단계, 녹화 안 함) | 녹화하는 행동 |
 |---|---|---|---|---|---|
-| pilot12_r1 | `main_k8/r12_pilot12_r1` · `oxr/so101_k8_r12_pilot12_r1` | R1-FOLD-OVER | 4 (K1 · K4 왼쪽, K3 · K6 오른쪽 → 복구 방향 좌우 2/2) | 팔 접힘 · 쉬는 자세 pan 에서 큐브 쪽으로 돌려 큐브 방향을 20 · 25° 지나쳐 멈춤 · 그리퍼 닫힘 그대로 · 손목 큐브 가장자리/안 보여도 됨 · front 보임 | Pan 을 되돌려 재정렬 → 팔 펴며 접근 → 파지 → 상자 → 쉬는 자세 |
-| pilot12_r2p | `main_k8/r12_pilot12_r2p` · `oxr/so101_k8_r12_pilot12_r2p` | R2-P-AHEAD 2 · R2-P-DEPTH 2 (기존 AHEAD · DEPTH 복사 + 그리퍼 열림 조건) | 4 | 그리퍼 열림 · 파지 높이 근처 팔 정지 · 큐브가 손가락 앞 / 일부 진입 | 연 채 접근 깊이 · 높이 · 정렬 보정 → 한 번 닫기 → 작업 완료 |
-| pilot12_r2o | `main_k8/r12_pilot12_r2o` · `oxr/so101_k8_r12_pilot12_r2o` | R2-O-REOPEN | 4 | 그리퍼 닫힘 (쉬는 자세 그대로 접근, 빈 파지 동작 없음) · 큐브 앞 파지 높이 근처 팔 정지 · 큐브에 닿지 않음 | 먼저 충분히 열기 (약 30) → 연 채 추가 접근 · 정렬 → 한 번 닫기 → 작업 완료 |
+| pilot12_r1 | `projects/04_r12_recovery/t09_r12_p12_r1` · `oxr/so101_k8_r12_pilot12_r1` | R1-FOLD-OVER | 4 (K1 · K4 왼쪽, K3 · K6 오른쪽 → 복구 방향 좌우 2/2) | 팔 접힘 · 쉬는 자세 pan 에서 큐브 쪽으로 돌려 큐브 방향을 20 · 25° 지나쳐 멈춤 · 그리퍼 닫힘 그대로 · 손목 큐브 가장자리/안 보여도 됨 · front 보임 | Pan 을 되돌려 재정렬 → 팔 펴며 접근 → 파지 → 상자 → 쉬는 자세 |
+| pilot12_r2p | `projects/04_r12_recovery/t10_r12_p12_r2p` · `oxr/so101_k8_r12_pilot12_r2p` | R2-P-AHEAD 2 · R2-P-DEPTH 2 (기존 AHEAD · DEPTH 복사 + 그리퍼 열림 조건) | 4 | 그리퍼 열림 · 파지 높이 근처 팔 정지 · 큐브가 손가락 앞 / 일부 진입 | 연 채 접근 깊이 · 높이 · 정렬 보정 → 한 번 닫기 → 작업 완료 |
+| pilot12_r2o | `projects/04_r12_recovery/_plans/r12_pilot12_r2o` · `oxr/so101_k8_r12_pilot12_r2o` | R2-O-REOPEN | 4 | 그리퍼 닫힘 (쉬는 자세 그대로 접근, 빈 파지 동작 없음) · 큐브 앞 파지 높이 근처 팔 정지 · 큐브에 닿지 않음 | 먼저 충분히 열기 (약 30) → 연 채 추가 접근 · 정렬 → 한 번 닫기 → 작업 완료 |
 
 - R1 의 지나침 크기는 20 · 25° 이다. 계획 |pan| 최대 69.6° 이고, 실패 때의 −109° 는 재현하지 않는다. K7 · K8 은 지나치면 92° 를 넘어 쓰지 않는다.
 - 주황 선 · 손목 시작 영역은 안내일 뿐 녹화를 막지 않는다. 막는 것은 안전 조건뿐이다.
 - 세 그룹은 세션 · dataset · repo_id 가 각각 따로다. R2-P 와 R2-O 를 나눠 학습할 수 있다.
-- 과제 문장 · 카메라 · fps · features 는 d2 와 같다 (가짜 장치 시험에서 info.json 비교).
+- 과제 문장 · 카메라 · fps · features 는 d15 와 같다 (가짜 장치 시험에서 info.json 비교).
 
 계획 (`~/so101_runs/main_k8/r12_pilot12_*/r12_plan.csv`, `r12_sheet.md`):
 
@@ -81,7 +81,7 @@
 | 결과 · 유효성 | first_grasp_success, final_success, valid, invalid_reason, operator_notes, guard_events, frames, loop_hz_mean |
 | 재현 정보 | code_version (git HEAD), config_sha256, config_extends_sha256, recorded_at, attempt_id |
 
-- 관절 state/action 은 dataset parquet 에 있다 (LeRobot v3.0, d2 와 같은 features).
+- 관절 state/action 은 dataset parquet 에 있다 (LeRobot v3.0, d15 와 같은 features).
 - 기존 `r12_episodes.csv` 도 그대로 만든다.
 
 ## 5. 파일럿 QA (§9) — `r12_collect.py qa --config …` → `qa/r12_qa_report.md` §5 · `qa/r12_pilot_qa.csv`
@@ -97,7 +97,7 @@ dataset 을 읽기만 해서 다시 잰다.
 | Q5 한 번의 닫힘으로 파지 | 닫힘 사건 1 번 (열린 정점에서 max(8, 35 %) 하강 3 프레임) · 첫 파지 입력 성공 |
 | Q6 불필요한 동작 | 닫기 전 팔 관절 경로/순 변위 ≤ 2.5 · R1 Pan 방향 바뀜 ≤ 2 |
 | Q7 시간 일치 | 무결성 표 (영상 구간 = 판 길이 · 녹화 중 센 프레임 = 저장 줄 수 · frame_index 연속) + 판 timestamp 간격 |
-| Q8 d2 와 독립 보존 | dataset 이 d2 · d2 구성 세션 밖 · repo_id 다름 |
+| Q8 d15 와 독립 보존 | dataset 이 d15 · d15 구성 세션 밖 · repo_id 다름 |
 
 - 분류: `exclude` (제외 · 녹화 중 보호 사건) / `review` / `candidate_needs_review`.
 - 성공 판도 바로 '학습 적합' 으로 분류하지 않는다. candidate 도 사람 검토가 필요하다.
@@ -122,7 +122,7 @@ dataset 을 읽기만 해서 다시 잰다.
 
 | 시험 | 결과 | 내용 |
 |---|---|---|
-| `tests/test_pilot12.py` (새) | PASS 39/39 | A 단위 24: 설정 · 계획 · 시작 조건 · 동시 프로세스 · 닫힘 세기 · QA 규칙. B 실제 lerobot `record()` + 가짜 팔로워 (명령을 따라감) · 리더 15: 시작 프레임 PNG · Pan 제한 · 무효 자동 버림 · 고정 · 풀림 · 막힘 · d2 형식 · 기본 설정 보호 꺼짐 |
+| `tests/test_pilot12.py` (새) | PASS 39/39 | A 단위 24: 설정 · 계획 · 시작 조건 · 동시 프로세스 · 닫힘 세기 · QA 규칙. B 실제 lerobot `record()` + 가짜 팔로워 (명령을 따라감) · 리더 15: 시작 프레임 PNG · Pan 제한 · 무효 자동 버림 · 고정 · 풀림 · 막힘 · d15 형식 · 기본 설정 보호 꺼짐 |
 | `tests/test_preview_pilot12.py` (새) | PASS 15 | 실제 `r12_collect.py preview --config` 를 pty 로 R1 · R2-P · R2-O 각 2판: 체크리스트 · 흐름 · pilot_start · r12_pilot_episodes.csv · R2-O 닫힘 경고 없음 · 실행 기록 + 파일럿 QA (가짜 장치 dataset) |
 | 기존 `test_units.py` | 72/76 (변경 전과 같음) | 실패 4 건은 11-03 r2_pilot 40 편 설정 변경 뒤부터 있던 옛 기대값 (32 편 · K 마다 4 · 각도마다 8 · 깊이 범주) — 이번 변경과 무관, 시험 파일 그대로 |
 | 기존 `test_errors.py` · `test_entry_stub.py` · `test_preview_flow.py` · `test_preview_r1.py` | 6/6 · 19/19 · 13 · 11 | 변경 전과 같음 |
@@ -137,7 +137,7 @@ dataset 을 읽기만 해서 다시 잰다.
    - 넘으면 팔로워가 멈추고, 녹화 중이면 그 판은 무효가 된다.
    - 첫 1–2 판에서 화면의 '리더−팔로워' 값을 보고, 너무 자주 걸리면 `hold_gap_deg` 를 조정한다 (안전 쪽으로만).
 2. **보호 · 탭의 30 Hz 루프 영향은 실물에서 미측정.** 가짜 장치에서는 29.9–30.0 Hz, 작업 시간 평균 1.3 ms 였다.
-3. **종료 (Esc) 때 토크가 꺼진다** (lerobot `disable_torque_on_disconnect`, d2 녹화와 같음). 팔을 쉬는 자세에 둔 뒤 끝낸다 (체크리스트에 있음).
+3. **종료 (Esc) 때 토크가 꺼진다** (lerobot `disable_torque_on_disconnect`, d15 녹화와 같음). 팔을 쉬는 자세에 둔 뒤 끝낸다 (체크리스트에 있음).
 4. **동시 명령 검사는 녹화 시작 때 한 번이다.** 녹화 중 다른 터미널에서 eval_ui 등을 띄우면 막지 못한다 (포트 충돌로 실패할 가능성이 높음). 녹화 중에는 다른 로봇 프로그램을 실행하지 않는다.
 5. **R2-O 준비 자세.** 닫힌 그리퍼로 큐브 앞까지 가는 동안 손가락 · 큐브 접촉은 관절값으로 판정하지 않는다. 눈으로 확인한다.
    - 접촉 · 밀림이 있으면 그 판은 ← 로 버린다.

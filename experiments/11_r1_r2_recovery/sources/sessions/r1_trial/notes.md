@@ -1,7 +1,7 @@
-# r1_trial (practice)
+# t06(옛 r1_trial) (practice)
 
-- 세션 폴더: `$HOME/so101_runs/practice/r1_trial`
-- dataset: `$HOME/so101_runs/practice/r1_trial/dataset` (lerobot 원본 — 녹화 후 수정 금지)
+- 세션 폴더: `$HOME/so101_runs/projects/04_r12_recovery/t06_r12_r1_trial`
+- dataset: `$HOME/so101_runs/projects/04_r12_recovery/t06_r12_r1_trial/dataset` (lerobot 원본 — 녹화 후 수정 금지)
 - 만든 날: 2026-11-02
 
 ## 설정
@@ -24,18 +24,18 @@ record_ui.py 가 실행마다 아래에 기록을 추가한다. **판별 메모*
 - 체크리스트 추가: 첫 판(episode 0) 큐브를 K3 에 각도 ↺30° 로 놓았나요? — Enter 로 확인
 - 체크리스트 추가: 준비 단계(노란 배너)에서 리더로 시작 자세를 만든 뒤 → — 그 전 움직임은 녹화되지 않아요 — Enter 로 확인
 - 체크리스트 추가: → 뒤 '저장 중'(파란 배너) 동안 리더 팔을 그대로 두기 — 저장이 끝나면 그 자세에서 바로 녹화 시작 — Enter 로 확인
-- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d2 와 같음) — Enter 로 확인
+- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d15(옛 d2) 와 같음) — Enter 로 확인
 
 **명령**
 ```bash
-$HOME/so101-env/bin/python $HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_collect.py record --session practice/r1_trial
+$HOME/so101-env/bin/python $HOME/code/so101_ui/tools/r12_collect.py record --session projects/04_r12_recovery/t06_r12_r1_trial
 ```
 실제 실행 (lerobot-record 대신 r12_record_entry.py — lerobot record() 그대로 + 준비 단계·화면 탭):
 ```bash
-$HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_record_entry.py --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_r1_trial '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=3 --dataset.root=$HOME/so101_runs/practice/r1_trial/dataset
+$HOME/code/so101_ui/tools/r12_record_entry.py --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_r1_trial '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=3 --dataset.root=$HOME/so101_runs/projects/04_r12_recovery/t06_r12_r1_trial/dataset
 ```
 - 원본 로그: `~/.local/state/record_ui/record_20261102_105602.log`
-- 계획: `~/so101_runs/practice/r1_trial/r12_plan.csv` · 이번 실행 episode 0–2
+- 계획: `~/so101_runs/projects/04_r12_recovery/t06_r12_r1_trial/r12_plan.csv` · 이번 실행 episode 0–2
 
 **결과** <!-- results:20261102_105602 -->
 - 종료: 정상 (코드 0) · 후처리 2026-11-02 10:57
@@ -131,18 +131,18 @@ Cadence summary — whole run, 5 episodes · target 30 Hz (33.3 ms budget per ti
 - 체크리스트 추가: 첫 판(episode 0) 큐브를 K3 에 각도 ↺30° 로 놓았나요? — Enter 로 확인
 - 체크리스트 추가: 준비 단계(노란 배너)에서 리더로 시작 자세를 만든 뒤 → — 그 전 움직임은 녹화되지 않아요 — Enter 로 확인
 - 체크리스트 추가: → 뒤 '저장 중'(파란 배너) 동안 리더 팔을 그대로 두기 — 저장이 끝나면 그 자세에서 바로 녹화 시작 — Enter 로 확인
-- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d2 와 같음) — Enter 로 확인
+- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d15 와 같음) — Enter 로 확인
 
 **명령**
 ```bash
-$HOME/so101-env/bin/python $HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_collect.py record --session practice/r1_trial
+$HOME/so101-env/bin/python $HOME/code/so101_ui/tools/r12_collect.py record --session projects/04_r12_recovery/t06_r12_r1_trial
 ```
 실제 실행 (lerobot-record 대신 r12_record_entry.py — lerobot record() 그대로 + 준비 단계·화면 탭):
 ```bash
-$HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_record_entry.py --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_r1_trial '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=3 --dataset.root=$HOME/so101_runs/practice/r1_trial/dataset
+$HOME/code/so101_ui/tools/r12_record_entry.py --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_r1_trial '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=3 --dataset.root=$HOME/so101_runs/projects/04_r12_recovery/t06_r12_r1_trial/dataset
 ```
 - 원본 로그: `~/.local/state/record_ui/record_20261102_110026.log`
-- 계획: `~/so101_runs/practice/r1_trial/r12_plan.csv` · 이번 실행 episode 0–2
+- 계획: `~/so101_runs/projects/04_r12_recovery/t06_r12_r1_trial/r12_plan.csv` · 이번 실행 episode 0–2
 
 **결과** <!-- results:20261102_110026 -->
 - 종료: 정상 (코드 0) · 후처리 2026-11-02 11:01
@@ -167,18 +167,18 @@ $HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_record_entry.py --robot.type
 - 체크리스트 추가: 첫 판(episode 0) 큐브를 K3 에 각도 ↺30° 로 놓았나요? — Enter 로 확인
 - 체크리스트 추가: 준비 단계(노란 배너)에서 리더로 시작 자세를 만든 뒤 → — 그 전 움직임은 녹화되지 않아요 — Enter 로 확인
 - 체크리스트 추가: → 뒤 '저장 중'(파란 배너) 동안 리더 팔을 그대로 두기 — 저장이 끝나면 그 자세에서 바로 녹화 시작 — Enter 로 확인
-- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d2 와 같음) — Enter 로 확인
+- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d15 와 같음) — Enter 로 확인
 
 **명령**
 ```bash
-$HOME/so101-env/bin/python $HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_collect.py record --session practice/r1_trial
+$HOME/so101-env/bin/python $HOME/code/so101_ui/tools/r12_collect.py record --session projects/04_r12_recovery/t06_r12_r1_trial
 ```
 실제 실행 (lerobot-record 대신 r12_record_entry.py — lerobot record() 그대로 + 준비 단계·화면 탭):
 ```bash
-$HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_record_entry.py --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_r1_trial '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=3 --dataset.root=$HOME/so101_runs/practice/r1_trial/dataset
+$HOME/code/so101_ui/tools/r12_record_entry.py --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_r1_trial '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=3 --dataset.root=$HOME/so101_runs/projects/04_r12_recovery/t06_r12_r1_trial/dataset
 ```
 - 원본 로그: `~/.local/state/record_ui/record_20261102_110655.log`
-- 계획: `~/so101_runs/practice/r1_trial/r12_plan.csv` · 이번 실행 episode 0–2
+- 계획: `~/so101_runs/projects/04_r12_recovery/t06_r12_r1_trial/r12_plan.csv` · 이번 실행 episode 0–2
 
 **결과** <!-- results:20261102_110655 -->
 - 종료: 정상 (코드 0) · 후처리 2026-11-02 11:17

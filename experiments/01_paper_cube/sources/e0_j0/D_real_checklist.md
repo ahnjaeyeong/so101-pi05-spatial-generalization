@@ -42,12 +42,12 @@ bash scripts/dev_down.sh            # 기대: OK: processes=0 zombies=0 containe
 | 카메라 자동 3/1/0 | `for d in /dev/cam_front /dev/cam_wrist; do v4l2-ctl -d $d -C auto_exposure,white_balance_automatic,exposure_dynamic_framerate; done` | 둘 다 3 / 1 / 0 |
 | 장면 | 학습 때처럼 놓습니다: 흰 탁자, 갈색 박스 왼쪽, 빨간 큐브(53 mm) 오른쪽 앞. 큐브 위치는 사진이나 메모로 남깁니다 | — |
 | 팔 | 접힌 휴식 자세, 토크 off. 자세는 기록만 합니다 | — |
-| **③ 전 덤프** | `PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/so101_boxpick/scripts/servo_dump.py --arm follower` | `저장: …_follower.json` → **BEFORE** 경로로 적어 둡니다 |
+| **③ 전 덤프** | `PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/code/so101_boxpick/scripts/servo_dump.py --arm follower` | `저장: …_follower.json` → **BEFORE** 경로로 적어 둡니다 |
 
 ## 1. 정책 서버 (T1)
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/so101_boxpick/e0_j0/policy_server.py
+PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/code/so101_boxpick/e0_j0/policy_server.py
 #   기대: [policy] loaded in ~166 s … → [policy] listening 172.17.0.1:5555 …
 ```
 
@@ -112,7 +112,7 @@ bash scripts/e0j0_goal.sh --hold-only table1
 ```
 
 1. **시작 자세** (0.3 rad/s). 자기 점검이 이미 이 자세에 두므로 보통 거의 안 움직입니다. ③a-0 정지 뒤라면 그 자리에서 돌아옵니다.
-   - 목표: practice_50 29번 편 첫 자세 `[70.9, 15.8, 34.1, 74.3, 6.8, 0.6]`. 50편 첫 자세 중앙값에 가장 가까운 실제 편입니다.
+   - 목표: d02(옛 practice_50) 29번 편 첫 자세 `[70.9, 15.8, 34.1, 74.3, 6.8, 0.6]`. 50편 첫 자세 중앙값에 가장 가까운 실제 편입니다.
    - TCP는 휴식 자세와 거의 같은 자리이고 1 cm 위입니다. 큐브와는 13.9 cm 떨어져 있습니다.
 2. **정책** (30 Hz)
    - lerobot rollout 기준으로, 출발은 1–1.4 s, 집게 열기는 5–6.5 s쯤입니다. 클립은 측정값 기준 8°입니다.
@@ -159,11 +159,11 @@ bash scripts/e0j0_goal.sh --hold-only table1
    - 기대: `OK: processes=0 zombies=0 container=removed`.
 4. `docker ps --format '{{.Names}}'` → 아무것도 안 나와야 합니다.
 5. **12 V를 끄고** 5 s 뒤 **다시 켭니다**(트윈이 쓴 Goal_Velocity 등 RAM 값을 지웁니다).
-6. **재투입 뒤 덤프**: `PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/so101_boxpick/scripts/servo_dump.py --arm follower` → **AFTER** 경로.
-7. **레지스터 확인**: `/usr/bin/python3 ~/so101_boxpick/e0_j0/check_restored.py <BEFORE> <AFTER>`
+6. **재투입 뒤 덤프**: `PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/code/so101_boxpick/scripts/servo_dump.py --arm follower` → **AFTER** 경로.
+7. **레지스터 확인**: `/usr/bin/python3 ~/code/so101_boxpick/e0_j0/check_restored.py <BEFORE> <AFTER>`
    - 기대: 6개 모두 `OK  Goal_Velocity=0 Torque_Enable=0`, 마지막 줄 `결과: PASS`.
    - `Goal_Velocity`(레지스터 46)가 0이 아니면 12 V를 다시 끄고 켭니다. 그래도 FAIL이면 lerobot을 쓰기 전에 알려 주세요.
-8. 기록 모으기: `/usr/bin/python3 ~/so101_boxpick/e0_j0/collect_runs.py`. 시험 기록은 `~/so101_runs/e0_j0/runs/trial_<시각>.jsonl`에 남습니다.
+8. 기록 모으기: `/usr/bin/python3 ~/code/so101_boxpick/e0_j0/collect_runs.py`. 시험 기록은 `~/so101_runs/projects/06_pl_place/e01_pl_e0j0_hybrid/runs/trial_<시각>.jsonl`에 남습니다.
 
 ## 8. ③a 반복 — 큐브 위치를 바꿔 가며 (2026-10-08 오후 추가)
 
@@ -172,7 +172,7 @@ bash scripts/e0j0_goal.sh --hold-only table1
 **세션** — 한 번 띄우고 여러 번 돌립니다.
 ```bash
 # T1 정책 서버 (떠 있으면 그대로)
-PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/so101_boxpick/e0_j0/policy_server.py
+PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/code/so101_boxpick/e0_j0/policy_server.py
 # T2 실물 기동 (TTY, 12 V 옆) → 자기 점검 6줄 OK → READY
 cd ~/Ros2_e0j0 && bash scripts/e0j0_up.sh real
 ```
@@ -243,7 +243,7 @@ cd ~/Ros2_e0j0 && bash scripts/e0j0_goal.sh --slip-log --cube "기본 0.19,-0.04
 **세션**: 8절과 같습니다. **T2는 새로 띄워야 합니다** — 새 코드는 실행기가 뜰 때 읽습니다. 빌드는 이미 되어 있습니다.
 ```bash
 # T1 정책 서버 (떠 있으면 그대로 둡니다)
-PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/so101_boxpick/e0_j0/policy_server.py
+PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/code/so101_boxpick/e0_j0/policy_server.py
 # T2 실물 기동 (TTY, 12 V 옆) → 자기 점검 6줄 OK → READY
 cd ~/Ros2_e0j0 && bash scripts/e0j0_up.sh real
 ```

@@ -1,4 +1,4 @@
-# rft01 실물 평가 파일럿 준비 (`main_k8/rft01_real_pilot`)
+# m11(옛 rft01) 실물 평가 파일럿 준비 (`projects/04_r12_recovery/e03_r12_m11_pilot`)
 
 작성 2026-11-05.
 - 표기: [사실] 파일 · 코드 · 측정값 · [가짜 장치] FakeBus · FakeCam 시험 결과 · [재추론] 저장 관측을 다시 넣은 오프라인 출력 · [계획] 설계만.
@@ -9,9 +9,9 @@
 
 | 경로 | 내용 | 새로 / 재사용 |
 |---|---|---|
-| `eval/rollout_logged.py` | shim. R2 세션 shim (`r2_grasp_diagnostic/eval/rollout_logged.py` → d2 rollout_logged + r2_safety) 을 수정 없이 불러오고, 그 위에 `fault_latch` 를 건다 | 새 (20 줄) |
+| `eval/rollout_logged.py` | shim. R2 세션 shim (`r2_grasp_diagnostic/eval/rollout_logged.py` → d15(옛 d2) rollout_logged + r2_safety) 을 수정 없이 불러오고, 그 위에 `fault_latch` 를 건다 | 새 (20 줄) |
 | `eval/fault_latch.py` | 추론 오류 래치 (§3.3) | 새 |
-| `eval/arm_filter.py` · `pose_check.py` · `analyze_rollout.py` · `plot_rollout.py` | d2 `eval/` 로 가는 symlink | 재사용 |
+| `eval/arm_filter.py` · `pose_check.py` · `analyze_rollout.py` · `plot_rollout.py` | d15 `eval/` 로 가는 symlink | 재사용 |
 | `config/pilot_plan.csv` | 시행표 8 행. r2_safety 배치 계획 형식 + trial · model · pair · phase 열 | 새 |
 | `config/models.env` | 두 체크포인트 경로 · SHA-256 · 과제 문장 · 판 최대 60 s | 새 |
 | `scripts/run_trial.sh` | 시행 1 개 실행 (게이트 → SHA 확인 → manifest → eval_ui) | 새 (eval_ui 호출) |
@@ -20,7 +20,7 @@
 | `scripts/c01_verify_models.py` · `c02_history.py` | 체크포인트 검증 · 과거 기록표 | 새 |
 | `tests/test_fake_pilot_e2e.py` · `test_units.py` · `run_all.sh` | 가짜 장치 · 단위 시험 | 새 |
 
-- 수정하지 않은 파일: `so101_boxpick/scripts/eval_ui.py`, R2 세션 `eval/` · `scripts/` · `tests/`, d2 `eval/`, 체크포인트, 데이터셋.
+- 수정하지 않은 파일: `so101_boxpick/scripts/eval_ui.py`, R2 세션 `eval/` · `scripts/` · `tests/`, d15 `eval/`, 체크포인트, 데이터셋.
 - `so101_boxpick` git HEAD `490a5da`. `scripts/eval_ui.py` 는 그 저장소에서 추적되지 않는 파일 (`??`) 이다. 그래서 run 마다 manifest 에 코드 파일별 SHA-256 을 남긴다 (§5).
 
 ## 1. 실제 사용 가능한 평가 명령 [사실]
@@ -28,14 +28,14 @@
 `scripts/run_trial.sh <N>` 이 만드는 명령 (`CHECK=1` 로 확인, 2026-11-05 09:41–09:42 시행 1 · 2 `CHECK_OK`):
 
 ```bash
-cd ~/so101_boxpick
-ROLLOUT_DIAG=1 python3 scripts/eval_ui.py --session main_k8/rft01_real_pilot \
+cd ~/code/so101_boxpick
+ROLLOUT_DIAG=1 python3 scripts/eval_ui.py --session projects/04_r12_recovery/e03_r12_m11_pilot \
   --ckpt <BL 또는 FT 절대 경로>/pretrained_model \
   --task "pick up the red cube and put it in the brown box" \
   --tag t<NN>_<ft|bl>_<자리> --episodes 1 --episode-time 60 \
   --inference.rtc.prefix_attention_schedule=EXP --inference.queue_threshold=30 \
   --arm_filter=false --rollout_guard=warn --r2_safety=stop \
-  --r2_safety.plan=$HOME/so101_runs/main_k8/rft01_real_pilot/config/pilot_plan.csv --r2_safety.plan_start=<N> \
+  --r2_safety.plan=$HOME/so101_runs/projects/04_r12_recovery/e03_r12_m11_pilot/config/pilot_plan.csv --r2_safety.plan_start=<N> \
   --fault_latch=stop
 ```
 
@@ -49,8 +49,8 @@ CHECK_OK 출력 (두 모델 같음):
 
 | 항목 | 11-03 R2 | 이번 파일럿 |
 |---|---|---|
-| 세션 | `main_k8/r2_grasp_diagnostic` | `main_k8/rft01_real_pilot` |
-| 체크포인트 | d2 020000 | 시행표에 따라 d2 020000 / rft01 001000 |
+| 세션 | `projects/04_r12_recovery/e02_r12_grasp_diag` | `projects/04_r12_recovery/e03_r12_m11_pilot` |
+| 체크포인트 | m06(옛 d2) 020000 | 시행표에 따라 m06 020000 / m11 001000 |
 | 실행당 판 | 4 | 1 (시행마다 모델을 바꾸기 때문) |
 | 판 최대 시간 | 3600 s (사람이 → 로 끝냄) | 60 s (두 모델 같은 종료 기준) |
 | 배치 계획 | `r2_plan.csv` | `pilot_plan.csv` (`plan_start=N`) |
@@ -61,7 +61,7 @@ CHECK_OK 출력 (두 모델 같음):
 
 | 검사 | 결과 | 값 |
 |---|---|---|
-| M1 SHA-256 재계산 | PASS | BL `6c46dee79b167c48ad24b6af739157dc22636505c4c838815a4bf3656a364886` · FT `620c45988a35b77e76b5c0869c560697d9d095143aceee33b98946a7db712af9` (= recovery_ft 기록) |
+| M1 SHA-256 재계산 | PASS | BL `6c46dee79b167c48ad24b6af739157dc22636505c4c838815a4bf3656a364886` · FT `620c45988a35b77e76b5c0869c560697d9d095143aceee33b98946a7db712af9` (= m11 기록) |
 | M2 000500 보존 | PASS | `c0e3c88b135eb43354909eea3d0b30415d16106e108c0ad55744c62614c0cbbd` (이번 파일럿에서 실행하지 않음) |
 | M3 config.json 차이 | PASS | `pretrained_path`, `optimizer_lr` 2.5e-5 → 1e-5, `scheduler_warmup_steps` 1000 → 50, `scheduler_decay_steps` 30000 → 1000 만 다름. chunk_size 50 · n_action_steps 50 · QUANTILES (state · action) · image 224² · tokenizer_max_length 200 · dtype bfloat16 같음 |
 | M4 processor json | PASS | `policy_preprocessor.json` · `policy_postprocessor.json` byte 동일 |
@@ -70,7 +70,7 @@ CHECK_OK 출력 (두 모델 같음):
 | M7 Action 범위 [재추론] | **FAIL** (미리 정한 규칙) | 아래 |
 
 M7 방법:
-- recovery_ft 오프라인 재추론 배열 (`d2/recovery_ft/eval/raw/{d2_020000,rft01_001000}/{q02,vd_b,vd_h}.npz`, 같은 상태 · 같은 noise) 에서 관절별 예측 범위를 비교했다. G 11,360 chunk · U 9,824 chunk.
+- m11 오프라인 재추론 배열 (`d2/recovery_ft/eval/raw/{d2_020000,rft01_001000}/{q02,vd_b,vd_h}.npz`, 같은 상태 · 같은 noise) 에서 관절별 예측 범위를 비교했다. G 11,360 chunk · U 9,824 chunk.
 - 규칙 v2: FT 의 min / max 가 BL 의 min − 5° … max + 5° 안, chunk 안 step 간 최대 변화 ≤ BL 의 1.25 배, |pan| > 104 비율 ≤ BL + 1 %p.
   - 규칙 v1 (학습 action 범위 ± 5°) 은 BL 자체도 pan −132° 를 예측해 비교 기준이 안 되어 v2 로 바꿨다. v1 기록: `logs/c01_verify_models_rule_v1.json`.
 
@@ -92,7 +92,7 @@ M7 방법:
 
 ### 3.1 추론 · 필터 [사실]
 
-| 항목 | d2 표준 실물 (11-03 R2) | 파일럿 BL | 파일럿 FT |
+| 항목 | d15 표준 실물 (11-03 R2) | 파일럿 BL | 파일럿 FT |
 |---|---|---|---|
 | inference | RTC guided, EXP, h20, mgw 10 | 같음 | 같음 |
 | num_inference_steps | 5 | 5 | 5 |
@@ -195,7 +195,7 @@ M7 방법:
 - 같게 두는 것: 큐브 자리 · 각도 (쌍 안), 시작 자세 (기존 쉬는 자세, eval_ui 가 연결 순간 자세를 처음 자세로 잡음), 카메라 · 캘리브레이션, 과제 문장, 종료 기준 (판 최대 60 s, 상자에 넣으면 →, 자동 정지, 위험 시 Ctrl+C).
 - 시행 1 = FT 1 회 (Phase 2). 결과를 기록하고 `gate.sh go` 를 해야 시행 2 가 열린다.
 
-과거 기록 (d2 020000, 시작 사진 판정 Known, `logs/c02_history.md`) [기록]:
+과거 기록 (m06 020000, 시작 사진 판정 Known, `logs/c02_history.md`) [기록]:
 
 | 조건 | arm_filter false (현재 표준) | arm_filter true |
 |---|---|---|
@@ -219,7 +219,7 @@ M7 방법:
 |---|---|---|
 | run ID | eval_ui run 폴더 이름 `<YYYYMMDD_HHMMSS>_<1k\|20k>_t<NN>_<ft\|bl>_<자리>` (시각이 들어가 고유) | [기록] |
 | 모델 · checkpoint SHA | `<run>/trial_manifest.json` (실행 직전 재계산한 SHA-256) · `results/run_ledger.csv` | [기록] |
-| 코드 commit SHA | manifest `so101_boxpick_git.head` + `code_sha256` (eval_ui.py · 두 shim · fault_latch · r2_safety · r2_live · r2_place_viewer · d2 rollout_logged · arm_filter · diag_log · cube_coords · 계획 · models.env · run_trial.sh 각 SHA-256). trials.csv 에는 묶음 digest | [기록] |
+| 코드 commit SHA | manifest `so101_boxpick_git.head` + `code_sha256` (eval_ui.py · 두 shim · fault_latch · r2_safety · r2_live · r2_place_viewer · d15 rollout_logged · arm_filter · diag_log · cube_coords · 계획 · models.env · run_trial.sh 각 SHA-256). trials.csv 에는 묶음 digest | [기록] |
 | 큐브 위치 · 각도 | `r2_safety.csv` plan_check (시작 front 사진 측정, 계획과 2 cm 넘거나 각도 코드가 다르면 ⚠) · `reports/<run>/episodes.csv` | [기록] |
 | 로봇 시작 관절값 | dataset 첫 frame `observation.state` · `pose_check.txt` | [기록] |
 | Front · Wrist 영상 | `<run>/dataset/videos/` · `diag/obs/` (모델 입력 PNG) | [기록] |
@@ -275,13 +275,13 @@ M7 방법:
 | R2 세션 `tests/run_all_tests.sh` (offline 1–8 · 안전 규칙 재적용 · 가짜 eval_ui e2e T9–T13, 코드 수정 없음) | TESTS_ALL_PASS (PASS 33) | `logs/tests/r2_session_tests_20261105.log` · `r2_grasp_diagnostic/logs/tests_20261105_105850/` |
 | c01 체크포인트 검증 | M1–M6 PASS · M7 FAIL (§2 와 같은 값) | `logs/c01_verify_models_rerun_20261105.log` |
 
-- R2 세션 (`main_k8/r2_grasp_diagnostic`) 의 평가 경로는 바꾸지 않았다. 그 세션으로 평가하면 지금도 v1 처럼 자동 복귀한다.
-- v2 는 이 파일럿 세션 (`--session main_k8/rft01_real_pilot`) 에만 적용된다.
+- R2 세션 (`projects/04_r12_recovery/e02_r12_grasp_diag`) 의 평가 경로는 바꾸지 않았다. 그 세션으로 평가하면 지금도 v1 처럼 자동 복귀한다.
+- v2 는 이 파일럿 세션 (`--session projects/04_r12_recovery/e03_r12_m11_pilot`) 에만 적용된다.
 
 ### 6.1 v1 기록 — `tests/run_all.sh` 2026-11-05 09:48–10:0x → TESTS_ALL_PASS (로그 `logs/tests/run_20261105_094837/`). v1 은 종료 때 자동 복귀했다 (아래 HOMING 표시).
 
 방법 [가짜 장치]:
-- `eval_ui.child_main` (실물과 같은 자식 경로) → 이 세션 shim → lerobot-rollout episodic · RTC · **rft01 001000** (GPU).
+- `eval_ui.child_main` (실물과 같은 자식 경로) → 이 세션 shim → lerobot-rollout episodic · RTC · **m11 001000** (GPU).
 - 장치: R2 세션 `tests/fake_robot.py` 를 그대로 쓴다. 3 중 차단 · `/nonexistent` 경로 · MOCK_OK assert.
 - 가짜 카메라 = B1 기록 영상 (K1).
 - 옵션 = run_trial.sh 와 같다. 다른 점은 viewer · live off, 판 20 s 뿐이다.
@@ -329,7 +329,7 @@ M7 방법:
 9. M7: FT 가 일부 상태 (U8 · K7) 에서 BL 보다 wrist_flex 를 약 8° 낮게 예측했다 [재추론]. 파일럿 자리는 아니다.
 10. `--episodes 1` 이라 eval_ui 의 '초기화 중 P/F' 단계 대신 판 종료 뒤 판정 질문이 나온다. r2_safety 의 '다음 판 자리' 안내 줄은 다음 시행 행을 보여 주지만, 다음 시행은 새 프로세스다.
 
-11. (11-05 시행 1 에서 확인) `post_trial.sh` 1 단계 `p00b_verify_run.py` (d2 스크립트, 수정하지 않음) 는 실행 설정 점검에 `checkpoints/020000` 문자열을 요구한다 (79 행). FT 시행 (1 · 4 · 5 · 8) 에서는 `F4 실행 설정 … checkpoint 020000 ✗ → VERIFY_FAIL 1` 이 항상 나온다. 나머지 F1–F11 은 따로 본다. 체크포인트 확인은 trial_manifest 의 SHA-256 이 맡는다.
+11. (11-05 시행 1 에서 확인) `post_trial.sh` 1 단계 `p00b_verify_run.py` (d15 스크립트, 수정하지 않음) 는 실행 설정 점검에 `checkpoints/020000` 문자열을 요구한다 (79 행). FT 시행 (1 · 4 · 5 · 8) 에서는 `F4 실행 설정 … checkpoint 020000 ✗ → VERIFY_FAIL 1` 이 항상 나온다. 나머지 F1–F11 은 따로 본다. 체크포인트 확인은 trial_manifest 의 SHA-256 이 맡는다.
 
 ## 8. 사용자 실행 순서
 

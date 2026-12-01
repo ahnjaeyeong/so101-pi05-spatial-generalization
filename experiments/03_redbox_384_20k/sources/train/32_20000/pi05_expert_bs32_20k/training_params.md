@@ -5,11 +5,11 @@
 | 구분 | 항목 | 값 | 설명 |
 |---|---|---|---|
 | 실행 | 학습 이름 | pi05_expert_bs32_20k |  |
-| 실행 | 학습 폴더 | $HOME/so101_runs/main/redbox_all/train/32_20000/pi05_expert_bs32_20k |  |
+| 실행 | 학습 폴더 | $HOME/so101_runs/projects/02_rb_redbox/d10_rb_all/train/m05_rb_all_exp_30k/pi05_expert_bs32_20k |  |
 | 실행 | 시간 | 2026-10-15 17:52:04 → 2026-10-18 02:31:22 (56시간 39분, 종료 코드 0) | launch 스크립트의 .time 파일 |
 | 실행 | 속도 | 10.19 s/step | 마지막 진행 표시 기준 |
 | 데이터 | dataset repo_id | oxr/so101_redbox_all |  |
-| 데이터 | dataset 위치 | $HOME/so101_runs/main/redbox_all/dataset |  |
+| 데이터 | dataset 위치 | $HOME/so101_runs/projects/02_rb_redbox/d10_rb_all/dataset |  |
 | 데이터 | 과제 문장 | pick up the red cube and put it in the brown box / put all the red cubes in the brown box | rollout 때 이 문장을 그대로 써야 한다 |
 | 데이터 | 사용 에피소드 | 384 / 384 (전체) |  |
 | 데이터 | 전체 프레임 (=샘플) | 188530 | 30 fps 기준 프레임 하나가 학습 샘플 하나 |

@@ -1,7 +1,7 @@
-# r1_try2 (practice)
+# t08(옛 r1_try2) (practice)
 
-- 세션 폴더: `$HOME/so101_runs/practice/r1_try2`
-- dataset: `$HOME/so101_runs/practice/r1_try2/dataset` (lerobot 원본 — 녹화 후 수정 금지)
+- 세션 폴더: `$HOME/so101_runs/projects/04_r12_recovery/t08_r12_r1_try2`
+- dataset: `$HOME/so101_runs/projects/04_r12_recovery/t08_r12_r1_try2/dataset` (lerobot 원본 — 녹화 후 수정 금지)
 - 만든 날: 2026-11-02
 
 ## 설정
@@ -23,23 +23,23 @@ record_ui.py 가 실행마다 아래에 기록을 추가한다. **판별 메모*
 - 체크리스트(팔로워 전원 재투입 / 카메라·박스 위치 / 리더 팔·손 안 보임): Enter 로 확인
 - 체크리스트 추가: 이 세션은 R1 = Pan 재탐색·재정렬이에요. 손가락이 큐브 옆으로 조금 어긋난 장면은 R2 세션에서 찍어요 — Enter 로 확인
 - 체크리스트 추가: 잘못된 시작 자세는 준비 단계(녹화 안 함)에서 만들어요: 팔을 접은 채 Pan 을 주황 선으로 → (접근 중간이면) 그다음 팔을 폄. 녹화는 고쳐 돌아오는 동작만 — Enter 로 확인
-- 체크리스트 추가: 그리퍼는 d2 와 같이 열어 둔 채 시작. 탁자·상자 충돌, 케이블 당김, 관절이 끝에 닿아 미는 자세면 오차를 줄이거나 그 판을 건너뛰기 — Enter 로 확인
+- 체크리스트 추가: 그리퍼는 d15(옛 d2) 와 같이 열어 둔 채 시작. 탁자·상자 충돌, 케이블 당김, 관절이 끝에 닿아 미는 자세면 오차를 줄이거나 그 판을 건너뛰기 — Enter 로 확인
 - 체크리스트 추가: 손목 화면에 큐브가 안 보이는 판도 front 에는 큐브가 보여야 해요 — Enter 로 확인
 - 체크리스트 추가: 첫 판(episode 0) 큐브를 K6 에 각도 ↻30° 로 놓았나요? — Enter 로 확인
 - 체크리스트 추가: 준비 단계(노란 배너)에서 리더로 시작 자세를 만든 뒤 → — 그 전 움직임은 녹화되지 않아요 — Enter 로 확인
 - 체크리스트 추가: → 뒤 '저장 중'(파란 배너) 동안 리더 팔을 그대로 두기 — 저장이 끝나면 그 자세에서 바로 녹화 시작 — Enter 로 확인
-- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d2 와 같음) — Enter 로 확인
+- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d15 와 같음) — Enter 로 확인
 
 **명령**
 ```bash
-$HOME/so101-env/bin/python $HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_collect.py record --session practice/r1_try2
+$HOME/so101-env/bin/python $HOME/code/so101_ui/tools/r12_collect.py record --session projects/04_r12_recovery/t08_r12_r1_try2
 ```
 실제 실행 (lerobot-record 대신 r12_record_entry.py — lerobot record() 그대로 + 준비 단계·화면 탭):
 ```bash
-$HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_record_entry.py --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_r1_try2 '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=4 --dataset.root=$HOME/so101_runs/practice/r1_try2/dataset
+$HOME/code/so101_ui/tools/r12_record_entry.py --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_r1_try2 '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=45 --dataset.reset_time_s=3600 --dataset.num_episodes=4 --dataset.root=$HOME/so101_runs/projects/04_r12_recovery/t08_r12_r1_try2/dataset
 ```
 - 원본 로그: `~/.local/state/record_ui/record_20261102_135216.log`
-- 계획: `~/so101_runs/practice/r1_try2/r12_plan.csv` · 이번 실행 episode 0–3
+- 계획: `~/so101_runs/projects/04_r12_recovery/t08_r12_r1_try2/r12_plan.csv` · 이번 실행 episode 0–3
 
 **결과** <!-- results:20261102_135216 -->
 - 종료: 정상 (코드 0) · 후처리 2026-11-02 14:08

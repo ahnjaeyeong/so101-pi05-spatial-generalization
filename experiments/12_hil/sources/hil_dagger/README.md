@@ -2,7 +2,7 @@
 
 보고서: `docs/02_ui_보고서.md` (수집자 화면) · `docs/01_v2_보고서.md` (v2 안전 변경, 우선) · `docs/00_보고서.md` (v1 조사). 2026-11-04 작성, 실물 미시험.
 
-- 수집 = 설치된 lerobot 0.6.2 `lerobot-rollout --strategy.type=dagger` (교정만 녹화) + `tools/hil_dagger_entry.py` (런타임 adapter, lerobot · d2 파일 수정 없음).
+- 수집 = 설치된 lerobot 0.6.2 `lerobot-rollout --strategy.type=dagger` (교정만 녹화) + `tools/hil_dagger_entry.py` (런타임 adapter, lerobot · d15(옛 d2) 파일 수정 없음).
 - 실물 명령: `tools/run_hil.sh <tag>`. 사용자가 직접 실행하고, 실물 시험 승인 전에는 실행하지 않는다. `DRY=1` 을 붙이면 명령만 출력한다.
 - 세션 QA: `python tools/hil_qa.py sessions/<세션>`.
 - 가짜 장치 시험 전체: `tests/run_all.sh`. CPU 전용이며 실물 · GPU · 사용자 키보드를 차단한다. 약 4 분 걸리고 결과는 `tests/_out/FACTS.md` 에 나온다.

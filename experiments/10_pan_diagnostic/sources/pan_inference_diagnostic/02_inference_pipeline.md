@@ -1,4 +1,4 @@
-# 02 추론 경로 — 정책 입력에서 서보 명령까지 (d2 020000 실물 실행)
+# 02 추론 경로 — 정책 입력에서 서보 명령까지 (m06(옛 d2) 020000 실물 실행)
 
 작성 2026-10-29. 코드 위치는 설치된 lerobot 0.6.2 (`~/so101-env/lib/python3.12/site-packages/lerobot/`, 이하 `lr/`) 와 `d2/eval/` 기준이다.
 시간 값은 세 가지로 나눠 적는다: **[설정]** 설정값으로 계산, **[로그]** 기존 실물 로그에서 측정 (`tables/p01_*`, `p02b_timing.json`), **[코드]** 코드에서 도출 (기록 없음).
@@ -7,7 +7,7 @@
 
 | 단계 | 스레드 | 내용 | 위치 |
 |---|---|---|---|
-| 실행기 | — | `run_rollout.sh` → `rollout_logged.py` (lerobot-rollout 를 감쌈) 또는 `eval_ui.py --child` (같은 rollout_logged.install 을 import) | `d2/eval/run_rollout.sh:43-67`, `~/so101_boxpick/scripts/eval_ui.py:143-153` |
+| 실행기 | — | `run_rollout.sh` → `rollout_logged.py` (lerobot-rollout 를 감쌈) 또는 `eval_ui.py --child` (같은 rollout_logged.install 을 import) | `d2/eval/run_rollout.sh:43-67`, `~/code/so101_boxpick/scripts/eval_ui.py:143-153` |
 | 정책 적재 | main | `PI05Policy.from_pretrained`, RTC 면 `policy.config.rtc_config = cfg.inference.rtc` + `init_rtc_processor()` | `lr/rollout/context.py:289, 348-357` |
 | 관측 | control | `robot.get_observation()`: `sync_read("Present_Position")` 후 카메라마다 `read_latest()` (백그라운드 스레드가 받아 둔 최신 프레임, 나이 ≤ 500 ms 만 허용) | `lr/robots/so_follower/so_follower.py:204-226`, `lr/cameras/opencv/camera_opencv.py:585-611` |
 | 관측 전달 | control | `robot_observation_processor` → `engine.notify_observation(obs)` (최신 관측 하나만 보관, 덮어씀) | `lr/rollout/strategies/core.py:177-178`, `lr/rollout/inference/rtc.py` notify_observation |
@@ -22,11 +22,11 @@
 | 녹화 | control | dataset frame = 그 틱 관측 + **필터 뒤** action (clamp 전) | `lr/rollout/strategies/episodic.py:286-290` |
 | clamp | control | `send_action`: `sync_read("Present_Position")` 를 **한 번 더** 읽고 `goal ∈ present ± max_relative_target(8°)` 로 자름 → `sync_write("Goal_Position")` | `so_follower.py:229-254`, `lr/robots/utils.py:93-116` |
 
-## 2. 실제 설정 (기존 d2 실물 실행 2 회, `command.txt`·`debug.log` argv 로 확인)
+## 2. 실제 설정 (기존 d15(옛 d2) 실물 실행 2 회, `command.txt`·`debug.log` argv 로 확인)
 
 | 항목 | 20261026_135128_20k_t1_try3 | 20261026_140246_20k_t1_try3_filt | 근거 |
 |---|---|---|---|
-| 체크포인트 | d2 020000 | d2 020000 | debug.log argv |
+| 체크포인트 | m06 020000 | m06 020000 | debug.log argv |
 | inference.type | rtc | rtc | argv |
 | rtc.mode | guided (기본) | guided (기본) | `configuration_rtc.py` 기본값 |
 | execution_horizon | 20 | 20 | argv |
@@ -42,8 +42,8 @@
 | 카메라 | front · wrist 640×480 30 fps MJPG, warmup 기본 (학습 녹화는 4 s) | 같음 | argv |
 | 판 수 | 2 판 저장 | 3 판 저장 | dataset |
 
-- eval_ui 의 기본값은 `queue_threshold=40`, schedule 기본 LINEAR 이다 (`eval_ui.py:77-82`). d2 평가 명령 (`평가_명령.md`) 은 EXP · queue 30 · `--arm_filter=true` 를 덮어쓴다. 2026-10-29 `--check` 로 확인한 값: RTC guided, EXP, max_guidance_weight 10.0, execution_horizon 20, queue_threshold 30, max_relative_target 8.0, fps 30, arm_filter α 0.5.
-- d2 eval_ui 실행 기록은 없다 (`eval/rollouts/` 에 위 2 회뿐).
+- eval_ui 의 기본값은 `queue_threshold=40`, schedule 기본 LINEAR 이다 (`eval_ui.py:77-82`). d15 평가 명령 (`평가_명령.md`) 은 EXP · queue 30 · `--arm_filter=true` 를 덮어쓴다. 2026-10-29 `--check` 로 확인한 값: RTC guided, EXP, max_guidance_weight 10.0, execution_horizon 20, queue_threshold 30, max_relative_target 8.0, fps 30, arm_filter α 0.5.
+- d15 eval_ui 실행 기록은 없다 (`eval/rollouts/` 에 위 2 회뿐).
 
 ## 3. 시간
 

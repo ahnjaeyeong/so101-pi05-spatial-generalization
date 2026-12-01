@@ -241,18 +241,18 @@ bash scripts/dev_down.sh --real          # 실물 구동 모드였다면 반드�
 docker ps --format '{{.Names}}'          # 비어 있어야 한다 (record_ui.py 도 이것을 점검한다)
 # 12 V 전원을 껐다가 켠다 (Goal_Velocity·Acceleration SRAM 초기화) — 팔을 받친다
 ls -l /dev/serial/by-id/                 # 팔로워·리더 번호 다시 확인
-PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/so101_boxpick/scripts/servo_dump.py --arm follower
-#   → 여섯 서보 Goal_Velocity(46) = 0 인지 본다. (읽기 전용 덤프. 결과 JSON 이 ~/so101_boxpick/docs/servo_dumps/ 에 생긴다)
+PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python ~/code/so101_boxpick/scripts/servo_dump.py --arm follower
+#   → 여섯 서보 Goal_Velocity(46) = 0 인지 본다. (읽기 전용 덤프. 결과 JSON 이 ~/code/so101_boxpick/docs/servo_dumps/ 에 생긴다)
 ```
 - **카메라**: 다음 lerobot 작업 조건에 맞춘다.
-  - 수집·테스트 기본(`~/so101_runs/camera_settings.md` 결정)은 자동이다.
+  - 수집·테스트 기본(`~/so101_runs/common/camera_settings/camera_settings.md` 결정)은 자동이다.
     ```bash
     for d in /dev/cam_front /dev/cam_wrist; do
       v4l2-ctl -d $d -c auto_exposure=3 -c white_balance_automatic=1 -c exposure_dynamic_framerate=0
       v4l2-ctl -d $d -C auto_exposure,white_balance_automatic,exposure_dynamic_framerate
     done
     ```
-  - practice_10 정책을 평가할 때는 학습 조건인 수동 156/4600을 쓴다. 모드를 먼저 수동으로 바꾼 다음 값을 넣는다.
+  - m01(옛 practice_10) 정책을 평가할 때는 학습 조건인 수동 156/4600을 쓴다. 모드를 먼저 수동으로 바꾼 다음 값을 넣는다.
 - **P 게인**: lerobot이 연결하면서 16으로 되돌린다. 따로 할 일은 없다. 확인하려면 위 덤프의 P_Coefficient를 본다.
 
 ### 4-3. lerobot → 트윈으로 갈 때

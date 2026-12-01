@@ -1,7 +1,7 @@
-# QA 보고서 — practice/practice_50
+# QA 보고서 — projects/01_cm_cubemark/d02_cm_p50
 
-- 생성: 2026-10-06 15:06 · `python3 $HOME/so101_boxpick/scripts/check_dataset.py practice/practice_50`
-- dataset: `$HOME/so101_runs/practice/practice_50/dataset` (읽기만 함) · 확인 이미지: `qa/`
+- 생성: 2026-10-06 15:06 · `python3 $HOME/code/so101_boxpick/scripts/check_dataset.py projects/01_cm_cubemark/d02_cm_p50`
+- dataset: `$HOME/so101_runs/projects/01_cm_cubemark/d02_cm_p50/dataset` (읽기만 함) · 확인 이미지: `qa/`
 - 기준 에피소드 시간: 60초 (record_ui 실행 정보)
 
 ## 1. 형식

@@ -3,7 +3,7 @@
 작성 2026-11-02, 읽기 전용 조사. 파일을 읽기만 했고 학습·로봇 실행·프로세스 조작은 하지 않았다.
 신뢰도 표기: **A** = 로그·파일에서 측정된 값, **B** = 연구자의 실물 관찰(사람이 쓴 메모·판정), **C** = 분석에서 나온 가설·해석, **D** = 계획. 찾지 못한 것은 "미확인"으로 적었다.
 
-경로 주의: 과제 지시의 `~/so101_runs/redbox_all/eval/`에는 오프라인 분석(P0, 필터 검증, 속도, 공식 대 커스텀, 체크포인트 비교)만 있다. 실물 평가·rollout·census는 `~/so101_runs/main/redbox_all/eval/`에 있다. 둘은 다른 폴더다.
+경로 주의: 과제 지시의 `~/so101_runs/projects/02_rb_redbox/a02_rb_vibration/eval/`에는 오프라인 분석(P0, 필터 검증, 속도, 공식 대 커스텀, 체크포인트 비교)만 있다. 실물 평가·rollout·census는 `~/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/`에 있다. 둘은 다른 폴더다.
 
 ---
 
@@ -35,7 +35,7 @@
 
 ## E0. 데이터셋: redbox T1/T2/T3 × Known/Random
 
-- **실험 ID/이름**: `main/redbox_t{1,2,3}_{known,random}` 6세션 → 병합 `main/redbox_all/dataset` (repo `oxr/so101_redbox_all`)
+- **실험 ID/이름**: `main/redbox_t{1,2,3}_{known,random}` 6세션 → 병합 `projects/02_rb_redbox/d10_rb_all/dataset` (repo `oxr/so101_redbox_all`)
 - **날짜(시각)** (A, notes.md 녹화 기록 헤더):
   - T1-K: 2026-10-14 10:52 ~ 15:28 (5회 실행, 13:10 실행은 저장 0편으로 중단)
   - T1-R: 2026-10-14 11:11 ~ 15:56 실행 (11:11 실행은 저장 0편으로 중단)
@@ -55,13 +55,13 @@
 | T2-R | 같음 | 64 | 46,401 | 13.1–39.4 / 24.2 | 2개 24 · 3개 24 · 4개 16 (계획 184, census 측정 182) | 0 | 자유 배치, 서로 중심 3.5cm 넘게 |
 | T3-K | T1과 같은 문장 | 64 | 18,985 | 7.5–13.1 / 9.9 | 1 (K1–K4 각 16편) | 1개 16편 · 2개 24 · 3개 24 (합 136, 노랑·주황·파랑·초록 각 34), 빨강이 안 쓰는 K에 | K1–K4 |
 | T3-R | 같음 | 64 | 22,241 | 8.4–20.2 / 11.6 | 1 | 2개 12 · 3개 13 · 4개 13 · 5개 13 · 6개 13 (계획 합 258: 노랑 65·주황 65·파랑 64·초록 64; census 측정 253) | 자유 배치, 붙여 놓아도 됨 |
-| **합 (redbox_all)** | 과제 2개 | **384** | **188,530** | | | | |
+| **합 (d10(옛 redbox_all))** | 과제 2개 | **384** | **188,530** | | | | |
 
   - 병합 순서 (A, 병합 데이터셋 episodes 메타에서 64편 단위 프레임 합으로 확인): T1-K(ep 0–63), T1-R, T2-K, T2-R, T3-K, T3-R(ep 320–383).
   - 형식: LeRobot v3.0, fps 30, `observation.images.front`·`observation.images.wrist` 640×480 AV1, state·action 6 (shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll, gripper), robot_type so_follower.
   - 녹화 조건 (A, notes.md): 리더 팔 텔레오퍼레이션, 팔로워 P16/I0/D32, `max_relative_target=None`, use_degrees, episode_time 45 s (T1·T3) / 75 s (T2), 카메라 auto 노출, 30 Hz 실효 29.89–29.90 Hz.
   - QA (A, qa_report.md): 6세션 모두 "학습에 써도 되는 판 64개, 확인 필요 0개". 단 "육안 확인 칸이 아직 비어 있다 — 자동 검사만 반영된 판정".
-- **K 좌표** (A, `~/so101_boxpick/config/redbox_layouts.yaml`): 탁자 평면 cm (원점 = 10-13 보정 때 상자 앞 벽 바깥면 오른쪽 아래 모서리, x = 앞, y = 왼쪽)
+- **K 좌표** (A, `~/code/so101_boxpick/config/redbox_layouts.yaml`): 탁자 평면 cm (원점 = 10-13 보정 때 상자 앞 벽 바깥면 오른쪽 아래 모서리, x = 앞, y = 왼쪽)
 
 | K | xy (cm) | front 화면 px (640×480) | 설명 | 로봇 기준 (추정 base, E12 문서) |
 |---|---|---|---|---|
@@ -93,16 +93,16 @@
 | 전체 | 370/380 | 178 | 192 | 141 | 122 | 107 |
 
   - 측정 방법: HSV 빨강 윤곽 → homography로 탁자 평면 → minAreaRect, 로봇→큐브 방향 기준 [−45°, 45°). 정책 평가에서 손목 회전과 비교해 중앙 6.7° 차이로 검증.
-- **수집 중 변경** (A, config 주석·README): T2는 처음 빨강 3개 고정이었으나 10-14 사용자 결정으로 2–4개 섞기로 바뀜 (README: "계획 변경 (빨강 2~4개) — 2편 삭제", `~/so101_runs/_deleted/redbox_t2_known_3cube_20261014_161637` 존재). T3 방해 물체는 10-15에 파랑·초록 2개 고정에서 색·개수 섞기로 바뀜. 최소 간격 10 → 8 → 3.5 cm로 줄임.
+- **수집 중 변경** (A, config 주석·README): T2는 처음 빨강 3개 고정이었으나 10-14 사용자 결정으로 2–4개 섞기로 바뀜 (README: "계획 변경 (빨강 2~4개) — 2편 삭제", `~/so101_runs/_trash/_deleted/redbox_t2_known_3cube_20261014_161637` 존재). T3 방해 물체는 10-15에 파랑·초록 2개 고정에서 색·개수 섞기로 바뀜. 최소 간격 10 → 8 → 3.5 cm로 줄임.
 - **한계**: 육안 QA 미실시. 큐브 yaw·조명은 통제 안 됨. 로봇 base 미측정. 한 사람이 텔레오퍼레이션했다고 가정(census 한계 절).
-- **근거 파일**: `/home/user/so101_runs/main/redbox_t1_known/notes.md` (다른 5세션도 같은 이름), `/home/user/so101_runs/main/redbox_t*/qa_report.md`, `/home/user/so101_runs/main/redbox_t*/layout_meta.json`, `/home/user/so101_runs/main/redbox_t*/qa/positions.csv`, `/home/user/so101_runs/main/redbox_t{1,2,3}_random/qa/heatmap.png`, `/home/user/so101_runs/main/redbox_all/dataset/meta/info.json`, `/home/user/so101_boxpick/config/redbox_layouts.yaml`, `/home/user/so101_runs/main/README.md`, `/home/user/so101_runs/main/redbox_all/eval/train_roll_census/학습데이터_위치분포_손목회전_리포트.md`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/d04_rb_t1_known/notes.md` (다른 5세션도 같은 이름), `/home/user/so101_runs/main/redbox_t*/qa_report.md`, `/home/user/so101_runs/main/redbox_t*/layout_meta.json`, `/home/user/so101_runs/main/redbox_t*/qa/positions.csv`, `/home/user/so101_runs/main/redbox_t{1,2,3}_random/qa/heatmap.png`, `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/dataset/meta/info.json`, `/home/user/code/so101_boxpick/config/redbox_layouts.yaml`, `/home/user/so101_runs/common/docs/history/main_README.md`, `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/train_roll_census/학습데이터_위치분포_손목회전_리포트.md`
 
 ---
 
 ## E1. 학습: pi05_expert_bs32_20k
 
 - **날짜**: 2026-10-15 17:52:04 시작 → 2026-10-18 02:31:22 종료, rc=0, 56시간 39분 (A, `.time`)
-- **목적**: redbox_all 384편으로 π0.5 미세조정. 사용자 요청: 20000 스텝, 배치 32, 비전 동결, expert만 학습 (메모리 기록).
+- **목적**: d10 384편으로 π0.5 미세조정. 사용자 요청: 20000 스텝, 배치 32, 비전 동결, expert만 학습 (메모리 기록).
 - **모델**: 시작 가중치 `lerobot/pi05_base`, policy pi05. 학습 파라미터 693,422,112 / 전체 4,143,404,816.
 - **학습 설정** (A, run 스크립트, training_params.md, `checkpoints/020000/pretrained_model/train_config.json`):
 
@@ -140,7 +140,7 @@
 - **체크포인트**: 005000, 010000, 015000, 020000 (각 약 11 GB, 메모리 기록).
 - **평가**: 실물은 20k만 (E2, E8, E11, E12). 5k/10k/15k는 오프라인만 (E4).
 - **한계**: 검증(held-out) 에피소드를 떼지 않고 384편 전부 학습. 학습 loss만 기록, 검증 loss 없음.
-- **근거 파일**: `/home/user/so101_runs/main/redbox_all/train/32_20000/run_pi05_expert_bs32_20k.sh`, `/home/user/so101_runs/main/redbox_all/train/32_20000/launch_pi05_expert_bs32_20k.sh`, `/home/user/so101_runs/main/redbox_all/train/32_20000/pi05_expert_bs32_20k.log`, `/home/user/so101_runs/main/redbox_all/train/32_20000/pi05_expert_bs32_20k.time`, `/home/user/so101_runs/main/redbox_all/train/32_20000/pi05_expert_bs32_20k/training_params.md`, `/home/user/so101_runs/main/redbox_all/train/32_20000/pi05_expert_bs32_20k/checkpoints/020000/pretrained_model/train_config.json`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/train/m05_rb_all_exp_30k/run_pi05_expert_bs32_20k.sh`, `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/train/m05_rb_all_exp_30k/launch_pi05_expert_bs32_20k.sh`, `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/train/m05_rb_all_exp_30k/pi05_expert_bs32_20k.log`, `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/train/m05_rb_all_exp_30k/pi05_expert_bs32_20k.time`, `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/train/m05_rb_all_exp_30k/pi05_expert_bs32_20k/training_params.md`, `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/train/m05_rb_all_exp_30k/pi05_expert_bs32_20k/checkpoints/020000/pretrained_model/train_config.json`
 
 ---
 
@@ -160,7 +160,7 @@
 - **정성 관찰** (B, 메모리 기록 "user saw whole-arm vibration"): 팔 전체 진동. 파일 안의 사람 원문 메모는 찾지 못함.
 - **결과 해석 (원문)**: 진동은 서보 자체 발진이 아니라 정책이 내는 잡음 섞인 목표를 서보가 따라가는 것. chunk 안 고주파 잡음 + sync chunk 경계 불연속 두 가지가 섞임 (C).
 - **다음 실험으로 이어진 이유**: 진동 원인 분리 (E3, E4), 해결 계획 (E5).
-- **근거 파일**: `/home/user/so101_runs/main/redbox_all/eval/rollouts/20261019_091114_20k_t1_test1/command.txt`, `.../analysis.json`, `.../console.log`, `.../pose_check.txt`, `/home/user/so101_runs/redbox_all/eval/vibration_fix_plan_20261019.md`, `/home/user/so101_runs/redbox_all/eval/offline_ckpt_compare/results.md`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/rollouts/20261019_091114_20k_t1_test1/command.txt`, `.../analysis.json`, `.../console.log`, `.../pose_check.txt`, `/home/user/so101_runs/projects/02_rb_redbox/a02_rb_vibration/eval/vibration_fix_plan_20261019.md`, `/home/user/so101_runs/projects/02_rb_redbox/a02_rb_vibration/eval/offline_ckpt_compare/results.md`
 
 ---
 
@@ -180,9 +180,9 @@
   - 정규화 폭: redbox 체크포인트는 실제 q01–q99의 1.1–1.4배. wrist_roll 실제 사용 범위 146° (레퍼런스 50°의 3배). 정규화 단위로 바꿔도 redbox 20k 잡음은 cubemark 모델의 2.6–5.3배.
   - 작업별 분포 차이 (Wasserstein-1 / 전체 폭) 0.01–0.11.
 - **결과 해석 (원문)**: H1 기각 (redbox가 더 깨끗하고 더 빠를 뿐). H2 근거 없음. H3 해당 에피소드 없음. H4 일부만 설명 (1.1–1.5배). "나머지 약 3배는 학습 결과(학습 설정 또는 데이터 다양성)에서 나온다" (C).
-- **다음 실험 제안 (D)**: A = redbox_all bs8 3k expert-only 대조군 (약 2.3 h), B = T1만, C = 레퍼런스 bs8 3k, D = 실제 분위수 정규화. **이 단계 기간 안에 실행된 흔적은 찾지 못함** (bs8 redbox 학습 폴더 없음, `~/so101_runs/reference/aswin_all` 없음).
+- **다음 실험 제안 (D)**: A = d10 bs8 3k expert-only 대조군 (약 2.3 h), B = T1만, C = 레퍼런스 bs8 3k, D = 실제 분위수 정규화. **이 단계 기간 안에 실행된 흔적은 찾지 못함** (bs8 redbox 학습 폴더 없음, `~/so101_runs/reference/aswin_all` 없음).
 - **한계**: 리더 팔 장비 차이 미검증, 영상 미검토, 재학습 없음.
-- **근거 파일**: `/home/user/so101_runs/reference/analysis_20261019/report.md`, `/home/user/so101_runs/reference/analysis_20261019/summary_table.md`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/a03_rb_ref_sponge/report.md`, `/home/user/so101_runs/projects/02_rb_redbox/a03_rb_ref_sponge/summary_table.md`
 
 ---
 
@@ -204,7 +204,7 @@
 
 - **해석**: 학습이 길수록 오프라인 파지 자세 오차는 줄지만 (6.47 → 5.43°) 잡음은 줄지 않음 (0.92–1.09°). expert-only cubemark 3k는 매끄러움 → "expert-only 자체가 원인은 아님" (메모리 기록, C).
 - **한계**: 학습 데이터 위의 정확도라 일반화 지표 아님. 실물과 연결된 체크포인트는 20k뿐.
-- **근거 파일**: `/home/user/so101_runs/redbox_all/eval/offline_ckpt_compare/results.md`, `/home/user/so101_runs/redbox_all/eval/offline_ckpt_compare/rb_0{05,10,15,20}000.json`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/a02_rb_vibration/eval/offline_ckpt_compare/results.md`, `/home/user/so101_runs/projects/02_rb_redbox/a02_rb_vibration/eval/offline_ckpt_compare/rb_0{05,10,15,20}000.json`
 
 ---
 
@@ -214,7 +214,7 @@
 - **측정 사실 (A)**: chunk 안 고주파 잡음 0.92–1.09°; 8° 넘는 점프 sync 20k 11.2회/분, 최대 31.1°, 15건 모두 chunk 경계; 사람 조작 데이터도 |A−S|>8° 프레임 27.2% (lift 12.4%, elbow 11.5%; 녹화 때 max_relative_target=None); 20k 파지 자세 오차 5.4°.
 - **외부 사례**: lerobot #2559 (가설만, 수치 없음), jinnymo/so101-pi05-base (VLASH ramp), lerobot #3794/PR #3893 (EMA 0.25 + 1.25°/프레임, 수치 없음, 미병합), #3122 (진동 사례 아님), RTC 문서.
 - **계획 (D)**: P0 오프라인 재생 → P1 실물 T1 1–3판 (진동 확인용, "파지 성공은 기대하지 않음") → P2 재학습 (검증 에피소드 24편 = 그룹별 4편 분리, 전체 학습, relative action·trained RTC 후보).
-- **근거 파일**: `/home/user/so101_runs/redbox_all/eval/vibration_fix_plan_20261019.md`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/a02_rb_vibration/eval/vibration_fix_plan_20261019.md`
 
 ---
 
@@ -237,7 +237,7 @@
   - clamp 분석 (실제 rollout): 693/2404 (28.8%), clamp 구간 119개 중 90개는 추종 지연 누적으로 시작. "8° 제한이 사실상 관절 속도 상한(약 50–60°/s)으로 작동".
 - **해석 (원문)**: chunk 안 잡음은 모든 방식에서 남음 (모델 자체 잡음). RTC h20 EXP s5가 균형점. "clamp는 추론 방식으로 거의 줄지 않는다 (35 → 27%)". 모델 자체 파지 오차 약 5–6°가 "파지 실패의 주원인" (C).
 - **한계 (원문)**: 열린 루프라 성공률·안전성 확정 불가, 상대 비교용. ramp 파지 오차 신뢰 불가. T1 rollout 1편 + 사람 6편뿐.
-- **근거 파일**: `/home/user/so101_runs/redbox_all/eval/p0_offline_replay/report.md`, `/home/user/so101_runs/redbox_all/eval/p0_offline_replay/tables.md`, `/home/user/so101_runs/redbox_all/eval/p0_offline_replay/clamp_summary.json`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/a02_rb_vibration/eval/p0_offline_replay/report.md`, `/home/user/so101_runs/projects/02_rb_redbox/a02_rb_vibration/eval/p0_offline_replay/tables.md`, `/home/user/so101_runs/projects/02_rb_redbox/a02_rb_vibration/eval/p0_offline_replay/clamp_summary.json`
 
 ---
 
@@ -248,7 +248,7 @@
 - **검증** (A): `test_filter.py` 27/27 → 수정 후 32/32. P0 시뮬과 최대 차이 3.1e-6°. 사람 시연 24편 (T1/T2/T3 각 8편) 재생에서 필터 후 경계 점프 0건, 잡음 0.42–0.48° (목표 0.4°에 약간 못 미침), 파지 오차 증가 T1 +0.40, T2 +0.21, T3 −0.01°. 사람 빠른 동작 속도 유지율 97.6–98.6%.
 - **실물 첫 시도** (A, rollout `20261019_132149_20k_t1_rtc20_filt`): `--rollout_guard=stop`에서 시작 0.5초 만에 `GUARD STOP starve` (15틱 명령 없음). 원인 = RTC 첫 chunk 콜드 스타트 0.72초 (22틱). 정책 명령 0개, 저장 프레임 없음. 수정: 첫 명령 전은 `startup` 규칙 (150틱 = 5초).
 - **한계 (원문)**: 열린 루프, 감시의 실제 검출 능력 미검증, 정책의 과속 지시를 깎아 궤적이 바뀔 수 있음.
-- **근거 파일**: `/home/user/so101_runs/redbox_all/eval/filter_validation/report.md`, `/home/user/so101_runs/redbox_all/eval/filter_validation/test_results.json`, `/home/user/so101_runs/main/redbox_all/eval/rollouts/20261019_132149_20k_t1_rtc20_filt/console.log`, `/home/user/so101_runs/main/redbox_all/eval/arm_filter.py`, `/home/user/so101_runs/main/redbox_all/eval/rollout_logged.py`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/a02_rb_vibration/eval/filter_validation/report.md`, `/home/user/so101_runs/projects/02_rb_redbox/a02_rb_vibration/eval/filter_validation/test_results.json`, `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/rollouts/20261019_132149_20k_t1_rtc20_filt/console.log`, `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/arm_filter.py`, `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/rollout_logged.py`
 
 ---
 
@@ -264,7 +264,7 @@
   - 첫 파지 실패 순간: T1 첫 — 그리퍼 연 시간 0.43 s, 닫을 때 팔 속도 lift/elbow 56/36 °/s, 닫기 전 1 s 추종 오차 lift 30.3°·elbow 16.4°. 재시도 성공 — 연 시간 1.47 s, 팔 속도 6/6 °/s. 사람 T1 첫 파지 연 시간 중앙 3.9 s (최소 0.97 s).
 - **실패 사례·해석** (C, 정정 포함): T1형 = "팔이 도착하기 전에 그리퍼가 닫힘" (lift·elbow 지연). T2형 = 처음엔 "손목 방향 약 40° 어긋남"으로 해석했다가 **14:15 정정**: 큐브는 손가락과 거의 평행(1–7°), 원인은 **얕은 파지 깊이**. 재시도 성공은 정책이 손목 카메라로 큐브를 다시 보고 자세를 고친 것으로 해석 (T2 재시도 roll +41°).
 - **한계 (원문)**: 1판 안 2회, 통계적 결론 아님.
-- **근거 파일**: `/home/user/so101_runs/main/redbox_all/eval/rollouts/20261019_132729_20k_t1_rtc20_filt/grasp_analysis/README.md`, `.../analysis.json`, `.../command.txt`, `.../filter_log.csv`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/rollouts/20261019_132729_20k_t1_rtc20_filt/grasp_analysis/README.md`, `.../analysis.json`, `.../command.txt`, `.../filter_log.csv`
 
 ---
 
@@ -285,7 +285,7 @@
   - 팔만 감속하면 그리퍼가 11–15프레임 일찍 닫힘. 추종 오차 기반 대기는 해로움.
 - **해석 (원문)**: 감속은 clamp·추종을 줄이지만 목표 자세 정확도(약 9°)는 그대로. T2형(얕은 파지)은 "속도와 무관한 모델 정확도 문제" → 재학습 과제 (C). 80% 동기 감속 1순위 추천 (D).
 - **실물 s80** (A, `20261019_144241_20k_t1_rtc20_filt_s80`, `--exec_speed=0.8` 추가): 2,663프레임, clamp 경고 575, RTC 추론 107회 (평균 363 ms), 명령 반전 0.98–1.98 /s. official_vs_custom 보고서: "이번 실행에서도 첫 닫힘이 빈손 (11.4 s)". 최종 성공 여부: **미확인** (메모리에 "later held ~47.8 s (needs video check)"만 있음).
-- **근거 파일**: `/home/user/so101_runs/redbox_all/eval/speed_scaling/report.md`, `/home/user/so101_runs/main/redbox_all/eval/rollouts/20261019_144241_20k_t1_rtc20_filt_s80/analysis.json`, `.../command.txt`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/a02_rb_vibration/eval/speed_scaling/report.md`, `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/rollouts/20261019_144241_20k_t1_rtc20_filt_s80/analysis.json`, `.../command.txt`
 
 ---
 
@@ -296,7 +296,7 @@
 - **방법** (A): 두 명령을 lerobot 파서로 RolloutConfig로 만들어 175개 필드 비교. `test_abc_path.py` 5/5. 실패 rollout 132729에 대한 반사실 서보 시뮬레이션.
 - **결과** (A): 정책 68개 필드·RTC·fps·로봇·카메라·task 문장 모두 같음. 다른 것은 strategy(base/episodic)와 녹화뿐. 필터 끈 커스텀 = 공식 send_next_action (차이 0.0). 필터를 빼도 닫는 순간 팔 위치 차 ≤1.7°. seed만 바꿔도 파지 자세 4.4–5.3° 차이.
 - **해석 (원문)**: "1/1 대 0/3은 Fisher p = 0.25로 차이를 말할 수 없다". 필터가 실패 원인일 가능성 낮음 (C). 제안: 같은 위치에서 A′(필터 없음) 대 C(필터) 각 5회 이상 번갈아 → E11로 이어짐.
-- **근거 파일**: `/home/user/so101_runs/redbox_all/eval/official_vs_custom/report.md`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/a02_rb_vibration/eval/official_vs_custom/report.md`
 
 ---
 
@@ -332,7 +332,7 @@
 - **결과 해석 (원문)**: "팔 관절 필터는 성공률을 바꾸지 않는다 (명령은 매끄러워짐). 켜도 되고 꺼도 됨." "성공을 가르는 것은 필터가 아니라 큐브 위치 일반화 (K 에서 2 cm 벗어나면 성공 절반)와 세션 간 변동." 보호 정지 A 8판: wrist_roll 168.5° 근처에서 멈춤 (4판도 168.4°).
 - **한계**: 위치별 5판, 구간 넓음. 필터 효과 검정력 낮음.
 - **다음 실험으로**: 위치 일반화가 로봇 기하(정면) 때문인지 카메라(화면 위치) 때문인지 → E12 공간 평가.
-- **근거 파일**: `/home/user/so101_runs/main/redbox_all/eval/eval_ab/20261019_A_vs_B/study.json`, `.../plan.csv`, `.../results/report.md`, `.../results/analysis_20261019.md`, `.../results/space_report.md`, `.../results/trials.csv`, `.../results/trial_positions_poses.csv`, `.../runs/20261019_165403/command.txt`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/eval_ab/20261019_A_vs_B/study.json`, `.../plan.csv`, `.../results/report.md`, `.../results/analysis_20261019.md`, `.../results/space_report.md`, `.../results/trials.csv`, `.../results/trial_positions_poses.csv`, `.../runs/20261019_165403/command.txt`
 
 ---
 
@@ -402,7 +402,7 @@
 - **결과 해석 (원문)**: "확실히 잘 잡는 곳은 K3 위와 K3 주변뿐". "실패와 가장 관련 있는 것은 정책이 손목을 얼마나 돌리는가". "큐브가 돌아간 각도 자체, 그리고 front 카메라 가림은 성공과 관계가 없었다". front 가림이 많을수록 오히려 성공이 높음 → "팔이 큐브 위에 제대로 와서 가린 결과로 보임" (C). 원인 후보: 학습 데이터의 한쪽 회전 습관 + 큰 회전 구간 데이터 부족 (C).
 - **다음 단계 제안 (D)**: 왼쪽에서 +방향 회전 시연 보강, 큐브 각도 고르게, 20 cm 안쪽·K 사이 자유 배치 보강, 손목 목표 90° 주기 후처리, 남은 20판 완료, base 실측.
 - **한계 (원문)**: 위치 그룹마다 6–13판, 손목 회전과 위치가 얽힘, 큐브 각도 측정 ±10°, 판정은 사람.
-- **근거 파일**: `/home/user/so101_runs/main/redbox_all/eval/eval_space/20261020_space/study.json`, `.../plan.csv`, `.../results/space_report.md`, `.../results/space_report_pooled.md`, `.../results/공간일반화_분석_20261020.md`, `.../results/analysis_yaw_roll_20261020.md`, `.../zones_guide.png`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/eval_space/20261020_space/study.json`, `.../plan.csv`, `.../results/space_report.md`, `.../results/space_report_pooled.md`, `.../results/공간일반화_분석_20261020.md`, `.../results/analysis_yaw_roll_20261020.md`, `.../zones_guide.png`
 
 ---
 
@@ -430,7 +430,7 @@
   - 옆 큐브 5 cm 안이면 45° 넘게 돔 21/42 (50%) 대 8 cm 밖 53/190 (28%), p=0.010.
 - **해석 (원문)**: "평균으로는 T1 이 전체와 비슷하지만, T1 만으로 전체를 대표한다고 보기는 어렵다." 구성 보정 뒤에도 T3는 더 많이, T2-K는 덜 돌림 → 그룹(과제·녹화 시점) 자체 차이. T3는 마지막(10-15 오후)에 녹화, 뒤쪽 절반이 더 돌림 (C).
 - **한계 (원문)**: base 추정값, 큐브 방향은 비스듬한 front 화면 측정, 파지 검출은 그리퍼 각도만, T2-R 55편 ambiguous.
-- **근거 파일**: `/home/user/so101_runs/main/redbox_all/eval/train_roll_census/train_roll_report.md`, `/home/user/so101_runs/main/redbox_all/eval/train_roll_census/학습데이터_위치분포_손목회전_리포트.md`, `.../first_grasps.csv`, `.../positions_all_red.csv`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/train_roll_census/train_roll_report.md`, `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/train_roll_census/학습데이터_위치분포_손목회전_리포트.md`, `.../first_grasps.csv`, `.../positions_all_red.csv`
 
 ---
 
@@ -447,7 +447,7 @@
   - 처음 큐브 각도와 ③의 상관: 학습 ρ=0.02 (p=0.64), 정책 ρ=−0.19 (p=0.12). 정책 0–15° 큐브는 ③ 10° 안 52%, 30–45°는 78%.
   - 접근 중 큐브 회전 (② − ①): 학습 중앙 1.5°, 정책 1.2°.
 - **한계 (원문)**: ③은 원근 보정 없음, ②는 측정 가능한 판이 적고 평균 0.6 s 앞 프레임.
-- **근거 파일**: `/home/user/so101_runs/main/redbox_all/eval/pregrasp_angles/파지직전_큐브그리퍼각도_리포트.md`, `/home/user/so101_runs/main/redbox_all/eval/pregrasp_angles/pregrasp_angles.csv`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/pregrasp_angles/파지직전_큐브그리퍼각도_리포트.md`, `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/pregrasp_angles/pregrasp_angles.csv`
 
 ---
 
@@ -471,7 +471,7 @@
   - 계획 위치별 분류 6 비율: K3 8/12, K4 7/14, K1 3/14, K2 1/13.
   - 관절 기반 추정 도달 위치–큐브 거리 중앙: 학습 0.91 cm, 정책 성공 0.77 cm, 실패 1.56 cm.
 - **해석**: 실패 판에서 가장 많은 것은 "앞쪽 덜 감" (14/35). 메모리 요약 "most failures close short (cube ahead)" (C).
-- **근거 파일**: `/home/user/so101_runs/main/redbox_all/eval/pregrasp_review/파지직전_검토_리포트.md`, `.../pregrasp_review.csv`, `.../pregrasp_review_train.csv`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/pregrasp_review/파지직전_검토_리포트.md`, `.../pregrasp_review.csv`, `.../pregrasp_review_train.csv`
 
 ---
 
@@ -491,7 +491,7 @@
 
   - 1000스텝 구간 평균: 20–21k 0.0233, 24–25k 0.0229, 29–30k 0.0232 (20k 직전 19–20k 0.0232와 같은 수준).
 - **오프라인 평가**: 30k 체크포인트의 오프라인 정확도·잡음 비교는 찾지 못함 (offline_ckpt_compare에 rb_030000 없음).
-- **근거 파일**: `/home/user/so101_runs/main/redbox_all/train/32_20000/run_pi05_expert_bs32_resume30k.sh`, `.../launch_pi05_expert_bs32_resume30k.sh`, `.../pi05_expert_bs32_resume30k.log`, `.../pi05_expert_bs32_resume30k.time`, `/home/user/so101_runs/main/redbox_all/train/32_20000/pi05_expert_bs32_20k/checkpoints/030000/pretrained_model/train_config.json`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/train/m05_rb_all_exp_30k/run_pi05_expert_bs32_resume30k.sh`, `.../launch_pi05_expert_bs32_resume30k.sh`, `.../pi05_expert_bs32_resume30k.log`, `.../pi05_expert_bs32_resume30k.time`, `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/train/m05_rb_all_exp_30k/pi05_expert_bs32_20k/checkpoints/030000/pretrained_model/train_config.json`
 
 ---
 
@@ -511,7 +511,7 @@
   - Mann–Whitney: 거리 p=3.5e-29, |roll 변화| p=3.9e-71 (>30° 비율 레퍼런스 0.5% 대 우리 50.5%), wrist_flex p=5.1e-119.
   - 작업 구간 wrist_roll 5–95% 폭: 레퍼런스 30.2°, 우리 115.7°.
 - **한계 (원문)**: base 좌표 각자 기준, 탁자 높이·카메라·물체(스펀지 대 2.5 cm 큐브) 다름, 레퍼런스 FK 미검증, 캘리브레이션 기준 불확실성 (homing 기준으로 바꾸면 거리 중앙 28.3 → 32.6, 21.5 → 26.2 cm).
-- **근거 파일**: `/home/user/so101_runs/reference/range_compare_20261021/report.md`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/a04_rb_range_compare/report.md`
 
 ---
 
@@ -543,7 +543,7 @@
 - **정성 관찰** (B, plan.csv 메모): 28판 Z3 "를 박스랑 겹쳐서 인식이 안된듯" (60 s 시간 초과).
 - **결과 해석**: 비교 보고서는 수치만 제시. "30k 에서는 |Δroll| <30° 구간의 첫 파지 성공이 낮음 … 20k 의 '작게 돌면 성공' 관계가 30k 에서는 나타나지 않음." 메모리 요약: "first grasp 55%→30%, final same".
 - **한계**: 각 40판, 20판 미실행, 시작 자세·날짜 차이를 통제하지 않음, 판정은 사람.
-- **근거 파일**: `/home/user/so101_runs/main/redbox_all/eval/eval_space/20261022_space_30k/study.json`, `.../plan.csv`, `.../results/비교_20k_vs_30k_20261022.md`, `.../results/space_report.md`, `.../results/cmp_20k_30k.py`, `.../trials/*/trial.json`
+- **근거 파일**: `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/eval_space/20261022_space_30k/study.json`, `.../plan.csv`, `.../results/비교_20k_vs_30k_20261022.md`, `.../results/space_report.md`, `.../results/cmp_20k_30k.py`, `.../trials/*/trial.json`
 
 ---
 

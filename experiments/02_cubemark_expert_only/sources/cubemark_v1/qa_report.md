@@ -1,7 +1,7 @@
-# QA 보고서 — main/cubemark_v1
+# QA 보고서 — projects/01_cm_cubemark/d03_cm_v1
 
-- 생성: 2026-10-12 18:04 · `python3 $HOME/so101_boxpick/scripts/check_dataset.py main/cubemark_v1`
-- dataset: `$HOME/so101_runs/main/cubemark_v1/dataset` (읽기만 함) · 확인 이미지: `qa/`
+- 생성: 2026-10-12 18:04 · `python3 $HOME/code/so101_boxpick/scripts/check_dataset.py projects/01_cm_cubemark/d03_cm_v1`
+- dataset: `$HOME/so101_runs/projects/01_cm_cubemark/d03_cm_v1/dataset` (읽기만 함) · 확인 이미지: `qa/`
 - 기준 에피소드 시간: 60초 (record_ui 실행 정보)
 
 ## 1. 형식

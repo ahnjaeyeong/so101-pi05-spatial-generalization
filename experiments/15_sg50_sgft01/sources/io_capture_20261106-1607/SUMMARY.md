@@ -23,10 +23,10 @@
 
 | 항목 | 값 | 근거 파일 |
 |---|---|---|
-| 실행 명령 | `/home/user/so101-env/bin/python /home/user/so101-env/bin/lerobot-train --dataset.repo_id=oxr/so101_sg50_pilot3 --dataset.root=/home/user/so101_runs/practice/sg50_pilot3/train/sgft01_p3_10k_s2001/dataset --dataset.episodes=[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42] --policy.path=/home/user/so101_runs/main_k8/d2/train/32_20000/pi05_expert_bs32_20k/checkpoints/020000/pretrained_model --policy.push_to_hub=false --policy.dtype=bfloat16 --policy.train_expert_only=true --policy.freeze_vision_encoder=true --policy.gradient_checkpointing=true --policy.optimizer_lr=1e-5 --policy.scheduler_warmup_steps=50 --policy.scheduler_decay_steps=10000 --policy.scheduler_decay_lr=2.5e-6 --output_dir=/home/user/so101_runs/practice/sg50_pilot3/train/sgft01_p3_10k_s2001/run --job_name=sgft01_p3_10k_s2001 --batch_size=32 --steps=10000 --log_freq=50 --save_freq=2500 --num_workers=4 --seed=2001 --wandb.enable=false` | train/cmdline.txt |
-| 학습 로그 | /home/user/so101_runs/practice/sg50_pilot3/train/sgft01_p3_10k_s2001/train.log | train/cmdline.txt |
-| train_config.json | /home/user/so101_runs/practice/sg50_pilot3/train/sgft01_p3_10k_s2001/run/checkpoints/last/pretrained_model/train_config.json | train/train_config.json |
-| 정책 종류 | pi05 (pretrained /home/user/so101_runs/main_k8/d2/train/32_20000/pi05_expert_bs32_20k/checkpoints/020000/pretrained_model, dtype bfloat16) | train/train_config.json |
+| 실행 명령 | `/home/user/so101-env/bin/python /home/user/so101-env/bin/lerobot-train --dataset.repo_id=oxr/so101_sg50_pilot3 --dataset.root=/home/user/so101_runs/projects/05_sg_spatial/d18_sg_p3/train/m12_sg_p3_ft_10k/dataset --dataset.episodes=[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42] --policy.path=/home/user/so101_runs/projects/03_k8_relayout/d15_k8_t1t3/train/m06_k8_t1t3_exp_20k/pi05_expert_bs32_20k/checkpoints/020000/pretrained_model --policy.push_to_hub=false --policy.dtype=bfloat16 --policy.train_expert_only=true --policy.freeze_vision_encoder=true --policy.gradient_checkpointing=true --policy.optimizer_lr=1e-5 --policy.scheduler_warmup_steps=50 --policy.scheduler_decay_steps=10000 --policy.scheduler_decay_lr=2.5e-6 --output_dir=/home/user/so101_runs/projects/05_sg_spatial/d18_sg_p3/train/m12_sg_p3_ft_10k/run --job_name=sgft01_p3_10k_s2001 --batch_size=32 --steps=10000 --log_freq=50 --save_freq=2500 --num_workers=4 --seed=2001 --wandb.enable=false` | train/cmdline.txt |
+| 학습 로그 | /home/user/so101_runs/projects/05_sg_spatial/d18_sg_p3/train/m12_sg_p3_ft_10k/train.log | train/cmdline.txt |
+| train_config.json | /home/user/so101_runs/projects/05_sg_spatial/d18_sg_p3/train/m12_sg_p3_ft_10k/run/checkpoints/last/pretrained_model/train_config.json | train/train_config.json |
+| 정책 종류 | pi05 (pretrained /home/user/so101_runs/projects/03_k8_relayout/d15_k8_t1t3/train/m06_k8_t1t3_exp_20k/pi05_expert_bs32_20k/checkpoints/020000/pretrained_model, dtype bfloat16) | train/train_config.json |
 | 학습 범위 | train_expert_only=True, freeze_vision_encoder=True | train/train_config.json |
 | 배치 크기 / num_workers | 32 / 4 (persistent_workers=True, prefetch_factor=4) | train/train_config.json |
 | 총 스텝 / save_freq / log_freq | 10000 / 2500 / 50 | train/train_config.json |
@@ -42,7 +42,7 @@
 
 | 항목 | 값 | 근거 파일 |
 |---|---|---|
-| 위치 | /home/user/so101_runs/practice/sg50_pilot3/train/sgft01_p3_10k_s2001/dataset | train/train_config.json |
+| 위치 | /home/user/so101_runs/projects/05_sg_spatial/d18_sg_p3/train/m12_sg_p3_ft_10k/dataset | train/train_config.json |
 | 포맷 | LeRobot codebase v3.0 | dataset/info.json |
 | 에피소드 수 / 총 프레임 / fps | 43 / 35,998 / 30 (≈0 h 20 m 00 s 분량) | dataset/info.json |
 | 카메라 수·해상도·코덱 | 2대: front 640×480 av1 g=2; wrist 640×480 av1 g=2 | dataset/info.json |

@@ -2,9 +2,9 @@
 
 작업 지시: "R1/R2 수집 UI — 네모 그림 중심 시각 가이드 구현".
 - 기존 `r12_viewer.py` 창에 **수집자 모드**를 더했다. 시나리오 설정에 `visual_guide` 가 있으면 이 모드가 기본 화면이다 (지금은 R2-P-AHEAD · R2-P-DEPTH).
-- 09 의 화면 (d2 참고 썸네일 · 관절 · 궤적) 은 **디버그 모드**로 남았다. F4 로 바꾼다.
+- 09 의 화면 (d15(옛 d2) 참고 썸네일 · 관절 · 궤적) 은 **디버그 모드**로 남았다. F4 로 바꾼다.
 - 녹화 · 저장 흐름, 기존 키, 영상 · 관절 기록 형식, 명령 보호 (`r12_record_entry.py`) 는 바꾸지 않았다.
-- 실물 연결 · 녹화 · 추론 · 학습은 하지 않았다. 실물 R2-P 세션 (`main_k8/r12_pilot12_r2p`) 은 읽기만 했다 (시험에서 파일 해시로 확인).
+- 실물 연결 · 녹화 · 추론 · 학습은 하지 않았다. 실물 R2-P 세션 (`projects/04_r12_recovery/t10_r12_p12_r2p`) 은 읽기만 했다 (시험에서 파일 해시로 확인).
 - 브랜치: `ui-collector-schematic` (`pilot12-r1-r2p-r2o` c668a57 에서 나눔).
 - 합의된 네모 그림 시안 이미지는 이 작업에서 보지 못했다. 지시서 글을 기준으로 그렸다.
 
@@ -21,11 +21,11 @@
 | 아래 띠 | `지금:` (크게) · `다음:` · `이후:` · `✗ 하지 말 것:` · 단계 출처 (자동 / 수동 + 근거) · 녹화 시간 · 결과 · 학습 판정 · 키 |
 
 - 1920×1080 기준 `--scale 0.8` 에서 창은 1610×955 정도다 (2560×1440 에서 찍음).
-- 그림 기하는 실제 손목 영상에 맞췄다: d2 '다 열림' 프레임 평균 손가락 끝 왼쪽 u≈0.07 v≈0.72 · 오른쪽 u≈0.63 v≈0.66, 닫기 영역 가운데 u 0.344 v 0.707, 큐브는 멀수록 작게.
+- 그림 기하는 실제 손목 영상에 맞췄다: d15 '다 열림' 프레임 평균 손가락 끝 왼쪽 u≈0.07 v≈0.72 · 오른쪽 u≈0.63 v≈0.66, 닫기 영역 가운데 u 0.344 v 0.707, 큐브는 멀수록 작게.
 - 화면이 작으면 (창이 화면 폭 98 % · 높이 93 % 를 넘으면) 영상 · 그림 · 글 폭을 함께 줄인다. 최소 영상 폭은 256 px 이다.
 - 배율 0.6 아래 (작은 화면) 에서는 2 줄의 단계 띠 · 실패 그림 띠 · 부가 글을 숨긴다 (1 줄 3 칸 · Front · 닫기 안내 · 지금/다음 은 그대로). 최소 영상 폭 224 px.
 - 시험: `R12_SCREEN=1280x720` → 1031×639.
-- 디버그 모드 수치 (관절 · 리더/팔로워 · u/v · 넓이 · 갱신 주기 · 제어 주기 · 내부 시나리오 · d2 참고) 는 수집자 모드에 나오지 않는다.
+- 디버그 모드 수치 (관절 · 리더/팔로워 · u/v · 넓이 · 갱신 주기 · 제어 주기 · 내부 시나리오 · d15 참고) 는 수집자 모드에 나오지 않는다.
 
 ## 2. 그림 언어 (`tools/r12_schematic.py`, `screenshots/collector_schematic_sheet.png`)
 
@@ -103,7 +103,7 @@
 | F5 · F6 · 그림 클릭 · F7 | 단계 이전 · 다음 · 고르기 · 자동 | 창 전용 |
 | F9 · 오른쪽 그림 클릭 | 관찰 그림 바꾸기 | 창 전용 |
 | F10 · 닫기 안내 칸 클릭 | 정렬 확인함 (C) 켜기/끄기 | 창 전용 |
-| F8 | (디버그) 다음 d2 참고 후보 | 창 전용 |
+| F8 | (디버그) 다음 d15 참고 후보 | 창 전용 |
 | → ← Esc 1 2 3 0 m p c F2 F3 | 기존 그대로 | |
 
 - 창 전용 키는 `keys.in` 에 쓰지 않는다 (시험으로 확인).
@@ -118,7 +118,7 @@
 ## 9. 성능 (화면만 · 녹화 프로세스와 별개 프로세스)
 
 `tests/test_collector_preview.py` (`tests/results/ui_run_collector_preview.txt`).
-- 조건: Fake Robot preview (`r12_fake_record.py`, d2 녹화 재생) · `pilot12_r2p` · 2 판 × 녹화 12 s · `--scale 0.8` · 디스플레이 :1 (2560×1440).
+- 조건: Fake Robot preview (`r12_fake_record.py`, d15 녹화 재생) · `pilot12_r2p` · 2 판 × 녹화 12 s · `--scale 0.8` · 디스플레이 :1 (2560×1440).
 
 | 영상 창 | 기록 주기 loop_hz_mean (판 0, 1) | 늦은 틱 | 프레임 | 카메라 같은 프레임 반복 | 창 한 번 그리기 (중앙 / p95) | 창 크기 |
 |---|---|---|---|---|---|---|
@@ -198,10 +198,10 @@
 ## 12. 명령
 
 ```bash
-C=~/so101_runs/main_k8/r1_r2_collection; P="--config $C/config/r12_pilot12.yaml"; PY=~/so101-env/bin/python
+C=~/code/so101_ui; P="--config $C/config/r12_pilot12.yaml"; PY=~/so101-env/bin/python
 $PY $C/tools/r12_collect.py preview --group pilot12_r2p $P --episodes 2 --scale 0.8          # 로봇 없이 수집자 모드 (F4 디버그)
-cd $C && PYTHONDONTWRITEBYTECODE=1 $PY tests/render_saved_episode.py --session main_k8/r12_pilot12_r2p --episode 0 --frame 195 --state REC --hist 195 --out /tmp/ep0_f195.png   # 저장 판으로 화면 한 장
-$PY $C/tools/r12_collect.py record --session main_k8/r12_pilot12_r2p $P --num 2 --scale 0.8    # 실물 (사용자만)
+cd $C && PYTHONDONTWRITEBYTECODE=1 $PY tests/render_saved_episode.py --session projects/04_r12_recovery/t10_r12_p12_r2p --episode 0 --frame 195 --state REC --hist 195 --out /tmp/ep0_f195.png   # 저장 판으로 화면 한 장
+$PY $C/tools/r12_collect.py record --session projects/04_r12_recovery/t10_r12_p12_r2p $P --num 2 --scale 0.8    # 실물 (사용자만)
 cd $C && PYTHONDONTWRITEBYTECODE=1 $PY tests/test_collector.py && PYTHONDONTWRITEBYTECODE=1 $PY tests/test_collector_preview.py
 ```
 
@@ -231,7 +231,7 @@ R1 (Pan 지나침 → 복구):
 ## 14. 알려진 한계
 
 - 자동 관찰은 손목 2D 위치뿐이다. 깊이 · 높이 · 접촉은 측정하지 않는다 (ep0 f150: 2D 로는 영역 안이었지만 첫 닫힘은 빈 파지).
-- 닫기 영역 (참고 위치) 은 d2 사람 닫기 시작 분포다. 손가락과의 실제 관계를 보증하지 않는다.
+- 닫기 영역 (참고 위치) 은 d15 사람 닫기 시작 분포다. 손가락과의 실제 관계를 보증하지 않는다.
 - F9 · F10 · 수동 단계 선택은 화면 상태일 뿐 기록하지 않는다 (사건 없음).
 - 실물 30 Hz 루프에서 이 창의 영향은 측정하지 않았다. 측정은 Fake Robot (preview) 뿐이다.
 - 화면 찍기는 디스플레이 :1 에서 했다. 찍기 전에 창을 맨 위로 올린다. 이 작업 중 한 장에 다른 창이 겹쳐 찍혀 지웠다.

@@ -54,4 +54,4 @@
 - rollout 별 명령 (action) vs 실제 (state) 프레임 표: `**/dataset_state_action.csv`; 2 MB 넘는 로그는 `*.condensed.log` (원본 해시는 `ARCHIVE_MANIFEST.csv`).
 
 ## 원본 자료
-[`sources/`](sources/) (offline_redbox_all_eval, rollouts, eval_ab, eval_space_20k, pregrasp_*), 원본 `/home/user/so101_runs/redbox_all/eval/`, `/home/user/so101_runs/main/redbox_all/eval/`.
+[`sources/`](sources/) (offline_redbox_all_eval, rollouts, eval_ab, eval_space_20k, pregrasp_*), 원본 `/home/user/so101_runs/projects/02_rb_redbox/a02_rb_vibration/eval/`, `/home/user/so101_runs/projects/02_rb_redbox/d10_rb_all/eval/`.

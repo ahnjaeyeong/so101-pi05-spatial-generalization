@@ -6,7 +6,7 @@
 
 | 항목 | 값 |
 |---|---|
-| 체크포인트 | d2 020000 |
+| 체크포인트 | m06(옛 d2) 020000 |
 | 추론 | RTC guided EXP, h 20, mgw 10, denoise 5, queue_threshold 30, fps 30 |
 | clamp | max_relative_target 8 |
 | 기록 | `ROLLOUT_DIAG=1`, `--rollout_guard=warn` (감시 경고만 남기고 명령은 바꾸지 않음 — 필터를 끈 쪽에서도 filter_log · diag 를 남기려고 두 묶음 모두 켬) |
@@ -49,12 +49,12 @@
 ## 4. 명령
 
 ```bash
-cd ~/so101_boxpick
+cd ~/code/so101_boxpick
 # S1 · S4 (A, 필터 켬)
-ROLLOUT_DIAG=1 python3 scripts/eval_ui.py --session main_k8/d2 --tag filt_on --episodes 4 \
+ROLLOUT_DIAG=1 python3 scripts/eval_ui.py --session projects/03_k8_relayout/d15_k8_t1t3 --tag filt_on --episodes 4 \
   --inference.rtc.prefix_attention_schedule=EXP --inference.queue_threshold=30 --arm_filter=true --rollout_guard=warn
 # S2 · S3 (B, 필터 끔)
-ROLLOUT_DIAG=1 python3 scripts/eval_ui.py --session main_k8/d2 --tag filt_off --episodes 4 \
+ROLLOUT_DIAG=1 python3 scripts/eval_ui.py --session projects/03_k8_relayout/d15_k8_t1t3 --tag filt_off --episodes 4 \
   --inference.rtc.prefix_attention_schedule=EXP --inference.queue_threshold=30 --arm_filter=false --rollout_guard=warn
 ```
 
@@ -92,7 +92,7 @@ ROLLOUT_DIAG=1 python3 scripts/eval_ui.py --session main_k8/d2 --tag filt_off --
 ## 6. 실행 뒤 점검 · 분석 (Claude, 읽기만)
 
 ```bash
-cd ~/so101_runs/main_k8/d2/pan_inference_diagnostic/scripts
+cd ~/so101_runs/projects/03_k8_relayout/a11_k8_pan_inference/scripts
 for R in <S1> <S2> <S3> <S4>; do
   nice -n 19 env PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python p05_replay_check.py $R/diag
   PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python p00b_verify_run.py $R --expect_filter <true|false>

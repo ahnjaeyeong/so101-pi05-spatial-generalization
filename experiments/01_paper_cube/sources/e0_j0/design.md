@@ -5,8 +5,8 @@
 - 근거:
   - `~/Ros2` arm-jetson `43d25ef`: `twin_executor/goal_executor_node.py`, `branch.py`, `twin_backend/soarm_driver_node.py`, `servo_map.py`, `twin_world/kinematic_world_node.py`, `twin_bringup/launch/demo.launch.py`, `config/constants.yaml`, `sites/thor/*`, `docs/design_notes_scene_execution_review_D1_D7.md`
   - lerobot 0.6.2 (`~/so101-env`)
-  - practice_50 데이터셋(50 에피소드, 30 fps)과 학습·평가 스크립트
-- 오프라인 분석 스크립트(URDF FK를 numpy로 다시 짠 것)는 scratchpad에만 있다. 구현 단계에서 `~/so101_boxpick/e0_j0/tools/`로 옮긴다.
+  - d02(옛 practice_50) 데이터셋(50 에피소드, 30 fps)과 학습·평가 스크립트
+- 오프라인 분석 스크립트(URDF FK를 numpy로 다시 짠 것)는 scratchpad에만 있다. 구현 단계에서 `~/code/so101_boxpick/e0_j0/tools/`로 옮긴다.
 
 ## 0. 한눈에
 
@@ -25,17 +25,17 @@ dev_goal.sh 0.21 0.11 --deadline 90
                │ TCP 172.17.0.1:<port> (docker0) — 표준 라이브러리 소켓, 길이-접두 프레임
 ┌──────────────▼──────────────────────────────┐
 │ 호스트 ~/so101-env : e0j0_policy_server.py   │  pi05 15000 체크포인트, RTC(실물 평가와 같은 값)
-│ (~/so101_boxpick/e0_j0/, 설치 없음)           │
+│ (~/code/so101_boxpick/e0_j0/, 설치 없음)           │
 └─────────────────────────────────────────────┘
 ```
 
-- **체크포인트**: `~/so101_runs/practice/practice_50/train/pi05_15k/checkpoints/015000/pretrained_model`.
+- **체크포인트**: `~/so101_runs/projects/01_cm_cubemark/d02_cm_p50/train/m02_cm_p50_full_15k/checkpoints/015000/pretrained_model`.
   2026-10-07 실물 평가 3회가 이 15000 스텝을 썼다. 평가 조건: `--policy.num_inference_steps=5 --inference.type=rtc --inference.rtc.execution_horizon=20 --inference.queue_threshold=40 --robot.max_relative_target=8`, fps 30.
 - **과제 문장**: `"pick up the red cube and put it in the brown box"` (데이터셋 meta와 같음).
 
 ### 바로 알아야 할 걸림돌 (지금 그대로면 실패)
 
-1. **명령 상한**: 드라이버의 wrist_flex 상한이 arm #1 표 때문에 **89.7°**다. practice_50 행동의 **61.8%가 거부**된다. Thor EEPROM 창으로 바꾸면 0%다(§3-3).
+1. **명령 상한**: 드라이버의 wrist_flex 상한이 arm #1 표 때문에 **89.7°**다. d02 행동의 **61.8%가 거부**된다. Thor EEPROM 창으로 바꾸면 0%다(§3-3).
 2. **넘겨받는 자세에서 IK 해가 없을 수 있다**: 3 cm 들렸을 때 wrist_flex 중앙값이 95°다. E0-lite IK는 URDF 한계 ±95°에서 이송 여유 0.1 rad를 요구한다. 그래서 E0-lite의 "현재 자세 그대로 수직 들기"(C27)가 대부분 `ik_infeasible`이다. **들기는 top-down 자세로 다시 풀어야 한다**(§2-4).
 3. **실물 모드의 가상 세계는 큐브가 registry 자리에 있다고 가정한다**. π0.5가 다른 자리에서 잡으면 `attach_state`가 IN_GRIPPER가 되지 않는다. 그래서 E0-lite의 "물고 있으면 재개"(C26) 경로를 **그대로는 탈 수 없다**. 넘겨주기 판정은 E0_J_0이 직접 한다.
 4. **이송 중 조임이 풀린다(arm-jetson)**: 이름을 주지 않은 관절은 드라이버와 실행기 keepalive가 **측정값**으로 채운다. 그러면 큐브를 쥔 집게의 목표가 현재 위치가 돼서 쥐는 힘이 0이 된다. main은 "이송 중 조임 유지"로 고쳤다. E0_J_0은 넘겨준 뒤 모든 명령에 집게 조임 목표를 넣는다.
@@ -136,7 +136,7 @@ ACCEPT(goal) → VALIDATE(frame·object·reach·IK place 가지 사전 확인)
 
 ### 2-3. 넘겨주기 판정 (데이터로 정한 값)
 
-practice_50 50 에피소드를 오프라인으로 분석했다. URDF FK, 트윈과 같은 변환을 썼다.
+d02 50 에피소드를 오프라인으로 분석했다. URDF FK, 트윈과 같은 변환을 썼다.
 
 | 항목 | 값 |
 |---|---|
@@ -212,13 +212,13 @@ TCP 높이 기준을 registry 대신 **넘겨줄 때 기록한 실측**으로 �
 - **응답**: `{"seq":n, "chunk":[[6]×50], "infer_ms":…, "model":"pi05_15k@015000"}`.
 - `type:"hello"`로 체크포인트·과제·버전을 확인하고, `type:"reset"`으로 RTC 상태를 비운다.
 - **요청 빈도**: 큐 40 미만일 때 → 약 3 Hz. 이미지 1.84 MB × 3 Hz는 bridge 네트워크에 부담이 없다.
-- **서버**(`~/so101_boxpick/e0_j0/e0j0_policy_server.py`, so101-env로 실행):
+- **서버**(`~/code/so101_boxpick/e0_j0/e0j0_policy_server.py`, so101-env로 실행):
   - 체크포인트에서 `make_pre_post_processors`, policy 로드(bf16, cuda), `num_inference_steps=5`.
   - 요청마다 `preprocessor → predict_action_chunk(batch, inference_delay=d, prev_chunk_left_over=직전 chunk[k:], execution_horizon=20) → postprocessor`.
   - RTC prefix를 만드는 규칙은 lerobot `rollout/inference/rtc.py`의 `_rtc_loop`를 그대로 옮긴다(정규화 공간 여부 포함, 구현 때 대조).
   - 한 번에 한 클라이언트만 받는다.
   - **바인드는 `172.17.0.1`만**이다. pickle을 쓰지 않으므로(JSON + 원시 바이트) 신뢰 문제도 줄어든다.
-- **가짜 정책 서버**(sim용): 같은 프로토콜로, practice_50 에피소드 n의 행동을 틱 번호로 잘라 chunk로 돌려준다. GPU를 쓰지 않는다.
+- **가짜 정책 서버**(sim용): 같은 프로토콜로, d02 에피소드 n의 행동을 틱 번호로 잘라 chunk로 돌려준다. GPU를 쓰지 않는다.
 
 ### 3-2. 관절 변환 (트윈 ↔ lerobot)
 
@@ -238,7 +238,7 @@ TCP 높이 기준을 registry 대신 **넘겨줄 때 기록한 실측**으로 �
 **같은 자세에서 확인하는 방법**:
 1. **오프라인(장치 없음)**: Thor 캘리브레이션으로 tick 0…4095 전 구간에 두 식을 계산해 `|q − (radians(deg)+Z)| < 1e−9`, 집게 `|degrees(q) − v| < 1e−9`를 단위 테스트로 단정한다.
 2. **실물 읽기 전용**(팔을 접어 두고 손대지 않는다, 토크 off):
-   - ① `~/so101-env/bin/python ~/so101_boxpick/scripts/servo_dump.py --arm follower`로 Present_Position tick 6개를 읽는다(쓰기 0회).
+   - ① `~/so101-env/bin/python ~/code/so101_boxpick/scripts/servo_dump.py --arm follower`로 Present_Position tick 6개를 읽는다(쓰기 0회).
    - ② `dev_down` 상태에서 `dev_up --real-ro` → `dev_ros.sh topic echo /robot/joint_states --once`.
    - 같은 자세에서 ①을 lerobot 식으로 바꾼 값과 ②를 `degrees(q−Z)`로 바꾼 값이 관절마다 **1 tick(0.088°) 이내**인지 본다.
    - 버스는 한 번에 하나만 쓰므로 ①과 ②를 차례로 한다.
@@ -251,7 +251,7 @@ TCP 높이 기준을 registry 대신 **넘겨줄 때 기록한 실측**으로 �
   - wrist_roll = URDF(−157.2°…+162.8°)
   - 집게 = [0, 100]
   - 벽 밖 값이 하나라도 있으면 **메시지 전체 거부**이고, 팔은 직전 목표를 유지한다.
-- **practice_50 행동(30,884 프레임)과 대조**한 결과(lerobot 도):
+- **d02 행동(30,884 프레임)과 대조**한 결과(lerobot 도):
 
 | 관절 | 트윈 벽 (arm #1 ∩ EEPROM) | Thor EEPROM 창 | 데이터 행동 범위 | 벽 밖 |
 |---|---|---|---|---|
@@ -292,7 +292,7 @@ TCP 높이 기준을 registry 대신 **넘겨줄 때 기록한 실측**으로 �
 
 ### 3-5. 카메라
 
-| 항목 | 학습 (practice_50) | 트윈 토픽 | 판정 |
+| 항목 | 학습 (d02) | 트윈 토픽 | 판정 |
 |---|---|---|---|
 | 장치 | front = USB 2.4 (/dev/cam_front = video0), wrist = 2.3.2 (video2) | `/head_camera` = 2.4 (video0), `/wrist_camera` = 2.3.2 (video2) — `dev_cams.sh` OK | 같음. **키 매핑 head → front** |
 | 해상도·코덱·fps | 640×480, MJPG, 30 fps (lerobot OpenCVCamera) | 640×480, MJPG, 30 fps. `uvc_camera_node`가 lerobot `OpenCVCamera`의 연결·설정 순서를 그대로 옮겼다(V4L2, 되읽어 다르면 기동 실패) | 같음 |
@@ -332,10 +332,10 @@ TCP 높이 기준을 registry 대신 **넘겨줄 때 기록한 실측**으로 �
 
 | 무엇 | 어디 | 이유 |
 |---|---|---|
-| 정책 서버, 가짜 정책 서버, 프로토콜(호스트 쪽), 오프라인 분석(넘겨주기 판정 재현·벽 대조·FK) | `~/so101_boxpick/e0_j0/` | so101-env로 실행. ~/Ros2 밖 |
+| 정책 서버, 가짜 정책 서버, 프로토콜(호스트 쪽), 오프라인 분석(넘겨주기 판정 재현·벽 대조·FK) | `~/code/so101_boxpick/e0_j0/` | so101-env로 실행. ~/Ros2 밖 |
 | ROS 패키지 `twin_e0j0`(상속 실행기, 정책 클라이언트, 넘겨주기 판정, 변환·벽 사전 검사, 그림자 모드 엔트리) | `~/Ros2_e0j0/ros2_ws/src/twin_e0j0/` | 컨테이너는 클론의 `ros2_ws`만 본다(`/ws`) |
 | 프로토콜 모듈 | 양쪽에 **같은 파일 사본** + `PROTOCOL_VERSION` 확인(hello) | 컨테이너가 ~/so101_boxpick을 볼 수 없다 |
-| 실행 기록 | `~/so101_runs/e0_j0/runs/<시각>/` | 서버 로그, 노드 로그(넘겨주기 시각·z·g), 저장 프레임 |
+| 실행 기록 | `~/so101_runs/projects/06_pl_place/e01_pl_e0j0_hybrid/runs/<시각>/` | 서버 로그, 노드 로그(넘겨주기 시각·z·g), 저장 프레임 |
 
 ### 4-3. 시험 순서
 

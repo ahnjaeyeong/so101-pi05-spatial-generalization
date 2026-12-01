@@ -1,7 +1,7 @@
-# sg_pin_pilot2 (practice)
+# t26(옛 sg_pin_pilot2) (practice)
 
-- 세션 폴더: `$HOME/so101_runs/practice/sg_pin_pilot2`
-- dataset: `$HOME/so101_runs/practice/sg_pin_pilot2/dataset` (lerobot 원본 — 녹화 후 수정 금지)
+- 세션 폴더: `$HOME/so101_runs/projects/05_sg_spatial/t26_sg_pin_p2`
+- dataset: `$HOME/so101_runs/projects/05_sg_spatial/t26_sg_pin_p2/dataset` (lerobot 원본 — 녹화 후 수정 금지)
 - 만든 날: 2026-11-12
 
 ## 설정
@@ -29,18 +29,18 @@ record_ui.py 가 실행마다 아래에 기록을 추가한다. **판별 메모*
 - 체크리스트 추가: 첫 판(episode 0) 큐브를 K3 에 각도 ↻30° 로 놓았나요? — Enter 로 확인
 - 체크리스트 추가: 준비 단계(노란 배너)에서 리더로 시작 자세를 만든 뒤 → — 그 전 움직임은 녹화되지 않아요 — Enter 로 확인
 - 체크리스트 추가: → 뒤 '저장 중'(파란 배너) 동안 리더 팔을 그대로 두기 — 저장이 끝나면 그 자세에서 바로 녹화 시작 — Enter 로 확인
-- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d2 와 같음) — Enter 로 확인
+- 체크리스트 추가: 필터 없음: 녹화 action = 리더 팔 값 그대로 (d15(옛 d2) 와 같음) — Enter 로 확인
 
 **명령**
 ```bash
-$HOME/so101-env/bin/python $HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_collect.py record --session practice/sg_pin_pilot2 --config $HOME/so101_runs/main_k8/r1_r2_collection/config/sg50.yaml --scale 0.9
+$HOME/so101-env/bin/python $HOME/code/so101_ui/tools/r12_collect.py record --session projects/05_sg_spatial/t26_sg_pin_p2 --config $HOME/code/so101_ui/config/sg50.yaml --scale 0.9
 ```
 실제 실행 (lerobot-record 대신 r12_record_entry.py — lerobot record() 그대로 + 준비 단계·화면 탭):
 ```bash
-$HOME/so101_runs/main_k8/r1_r2_collection/tools/r12_record_entry.py --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_sg_pin_pilot2 '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=60 --dataset.reset_time_s=3600 --dataset.num_episodes=3 --dataset.root=$HOME/so101_runs/practice/sg_pin_pilot2/dataset
+$HOME/code/so101_ui/tools/r12_record_entry.py --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.no_stamp=true --dataset.push_to_hub=false --dataset.repo_id=oxr/so101_sg_pin_pilot2 '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.episode_time_s=60 --dataset.reset_time_s=3600 --dataset.num_episodes=3 --dataset.root=$HOME/so101_runs/projects/05_sg_spatial/t26_sg_pin_p2/dataset
 ```
 - 원본 로그: `~/.local/state/record_ui/record_20261112_130658.log`
-- 계획: `~/so101_runs/practice/sg_pin_pilot2/r12_plan.csv` · 이번 실행 episode 0–2
+- 계획: `~/so101_runs/projects/05_sg_spatial/t26_sg_pin_p2/r12_plan.csv` · 이번 실행 episode 0–2
 
 **결과** <!-- results:20261112_130658 -->
 - 종료: 정상 (코드 0) · 후처리 2026-11-12 13:08

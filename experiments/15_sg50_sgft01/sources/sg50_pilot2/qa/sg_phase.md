@@ -1,4 +1,4 @@
-# SG50 판 단계 확인 — practice/sg50_pilot2
+# SG50 판 단계 확인 — projects/05_sg_spatial/t13_sg_sg50_p2
 
 - dataset 읽기만. 팔로워 관절값 · 리더 그리퍼 명령으로 단계 시각을 찾음 (정의는 tools/sg_phase.py 맨 위). 판정 · 제외 아님.
 - 확인할 것: 그리퍼가 '큐브 찾기' 단계 (Pan 정렬 · 손목으로 큐브를 본 뒤, 큰 팔 뻗기 전) 에서 열렸는지 = '열린 단계' 칸.

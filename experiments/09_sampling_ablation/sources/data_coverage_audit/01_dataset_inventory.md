@@ -1,13 +1,13 @@
-# 01 데이터 구조 · 원본 파일 조사 (d2, 256편)
+# 01 데이터 구조 · 원본 파일 조사 (d15(옛 d2), 256편)
 
 작성 2026-10-29. 읽기 전용 분석 (데이터셋 · 체크포인트 · 학습 run 은 건드리지 않음, 로봇 · GPU 안 씀).
-재현: `cd ~/so101_runs/main_k8/d2/data_coverage_audit/scripts && PYTHONDONTWRITEBYTECODE=1 nice -n 19 ~/so101-env/bin/python a00_tcp_model.py && ... a01_inventory.py && ... a02_timeline.py && ... a08_facts_0102.py && python3 make_reports.py`
+재현: `cd ~/so101_runs/projects/03_k8_relayout/a12_k8_coverage_audit/scripts && PYTHONDONTWRITEBYTECODE=1 nice -n 19 ~/so101-env/bin/python a00_tcp_model.py && ... a01_inventory.py && ... a02_timeline.py && ... a08_facts_0102.py && python3 make_reports.py`
 
 ## 측정 사실 (스크립트 생성: `scripts/a01_inventory.py`, `a00_tcp_model.py`, `a08_facts_0102.py`)
 
 ### 1.1 파일
 
-- 경로 `~/so101_runs/main_k8/d2/dataset` (LeRobot v3.0, robot_type so_follower), 256 편 · 123,342 프레임 · fps 30.
+- 경로 `~/so101_runs/projects/03_k8_relayout/d15_k8_t1t3/dataset` (LeRobot v3.0, robot_type so_follower), 256 편 · 123,342 프레임 · fps 30.
 
 | kind | files | MB |
 |---|---|---|
@@ -33,7 +33,7 @@
 
 
 - 영상: av1 yuv420p, g=2, crf=30, 640×480, 30 fps.
-- 원본 세션 메타 (d2 에는 없음, 세션 폴더에 있음): `layout.csv` (계획 배치 · 각도 · 상태), `qa/positions.csv` (front 첫 화면 큐브 위치 cm), `qa_report.md` (잰 각도 · 손목 필요/돌림), `qa/servo_data.json` (관절 요약), record_ui sidecar 로그 (`~/.local/state/record_ui/record_*.log|json`).
+- 원본 세션 메타 (d15 에는 없음, 세션 폴더에 있음): `layout.csv` (계획 배치 · 각도 · 상태), `qa/positions.csv` (front 첫 화면 큐브 위치 cm), `qa_report.md` (잰 각도 · 손목 필요/돌림), `qa/servo_data.json` (관절 요약), record_ui sidecar 로그 (`~/.local/state/record_ui/record_*.log|json`).
 
 ### 1.3 각 열의 의미 · 단위 (코드 근거)
 

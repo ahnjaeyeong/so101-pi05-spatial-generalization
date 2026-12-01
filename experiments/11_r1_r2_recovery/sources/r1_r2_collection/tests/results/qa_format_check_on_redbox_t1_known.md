@@ -4,7 +4,7 @@
 - 계획 `r12_plan.csv` 32줄 (유효 32) · 저장 66편 · 제외 표시 0편
 - 문제 없음 0/66 (제외 판 빼고)
 
-## 1. d2 와 형식 비교
+## 1. d15(옛 d2) 와 형식 비교
 
 | 항목 | 결과 |
 |---|---|
@@ -18,7 +18,7 @@
 | features.index | 같음 |
 | features.task_index | 같음 |
 | features 이름 집합 | 같음 |
-| fps | 30 (d2 30) 같음 |
-| robot_type | so_follower (d2 so_follower) 같음 |
-| codebase_version | v3.0 (d2 v3.0) 같음 |
-| tasks | ['pick up the red cube and put it in the brown box'] = d2 |
+| fps | 30 (d15 30) 같음 |
+| robot_type | so_follower (d15 so_follower) 같음 |
+| codebase_version | v3.0 (d15 v3.0) 같음 |
+| tasks | ['pick up the red cube and put it in the brown box'] = d15 |

@@ -1,8 +1,8 @@
-# EXP-20 · sgp01 추론 설정 시험 (계획을 더 길게 실행) · 그리퍼 열린 채 시작 사고
+# EXP-20 · m15(옛 sgp01) 추론 설정 시험 (계획을 더 길게 실행) · 그리퍼 열린 채 시작 사고
 
 | 항목 | 내용 |
 |---|---|
-| 실험 ID | **EXP-20** (EXP-19 sgp01 020000, 추론 설정만 바꿈) |
+| 실험 ID | **EXP-20** (EXP-19 m15 020000, 추론 설정만 바꿈) |
 | 날짜 | 2026-11-13 (13:15 – 13:26, 사고 14:01) |
 | 상태 | `COMPLETED` (4 판) |
 | 표기 | [사실] 파일 측정값 · [관찰] 연구자 실물 관찰 · [가설] 분석 해석 |
@@ -16,7 +16,7 @@ EXP-19 의 K4 0° 실패 (좌우로 어긋난 채 43.6 s 머묾) 가 '교정 명
 - 사전 판정 기준: K4 두 판에서 좌우 오차 (du) 가 줄면서 닫으면 지지, 그대로 머물면 기각. K5 (기본 설정 성공 자리) 가 실패하면 부작용.
 
 ## 데이터셋 · 모델
-학습 없음. 모델 = sgp01 020000 ([EXP-19](../19_clean96_sgp01/README.md)).
+학습 없음. 모델 = m15 020000 ([EXP-19](../19_clean96_sgp01/README.md)).
 
 ## 추론 설정
 `--inference.queue_threshold=18 --inference.rtc.execution_horizon=15` (기본 30 · 20). 나머지는 EXP-19 와 같음. 도구: `run_trial.sh` 의 `QT` · `EH` 환경변수 (tag 에 `_qt18eh15`).
@@ -55,5 +55,5 @@ EXP-19 의 K4 0° 실패 (좌우로 어긋난 채 43.6 s 머묾) 가 '교정 명
 
 ## 원본 자료
 - 복사본: [`../19_clean96_sgp01/sources/sgp01_real_eval/`](../19_clean96_sgp01/sources/sgp01_real_eval/) (EXP-19 · 20 · 21 공용) — `eval/rollouts/20261113_131552…_qt18eh15`, `eval/rollouts/20261113_140154…` (중단 세션)
-- 원본 경로: `/home/user/so101_runs/main_k8/sgp01_real_eval`
+- 원본 경로: `/home/user/so101_runs/projects/05_sg_spatial/e06_sg_m15`
 - 이 4 판의 영상은 Hugging Face 에 올리지 않음 (추론 설정이 달라 공개 rollout 22 판에서 제외).

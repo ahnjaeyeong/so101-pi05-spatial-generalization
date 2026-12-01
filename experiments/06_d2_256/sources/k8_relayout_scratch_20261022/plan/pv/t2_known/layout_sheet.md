@@ -1,4 +1,4 @@
-# 배치표 — main_k8/redbox_t2_known (`t2_known`)
+# 배치표 — projects/03_k8_relayout/_plans/redbox_t2_known (`t2_known`)
 
 - 과제 문장: "put all the red cubes in the brown box"
 - 그룹 `t2_known` · T2 · Known · 목표 유효 64편 · seed 2201 · 만든 시각 2026-10-22 14:16:40 · layout_plan.py v1

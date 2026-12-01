@@ -12,7 +12,7 @@
 | 〃 (참고, 다른 모델) | cubemark RTC h20 rollout 0.5–1.3회/분, 최대 10.6–11.4° | cubemark eval rollouts |
 | sync 멈춤 | 50프레임마다 약 0.35 s, 실효 25 Hz | console.log Cadence summary |
 | \|A−S\|>8° 프레임 | rollout 28.8% (693/2404) — chunk 위치와 무관하게 고르게(22–30%), **90%가 빠른 의도 동작 중**, lift 514·elbow 356 | 녹화 데이터 |
-| 〃 사람 조작 데이터 | **27.2%** (lift 12.4%, elbow 11.5%) — 녹화 때는 max_relative_target=None | redbox_all dataset, notes |
+| 〃 사람 조작 데이터 | **27.2%** (lift 12.4%, elbow 11.5%) — 녹화 때는 max_relative_target=None | d10(옛 redbox_all) dataset, notes |
 | 파지 정확도 | 20k 파지 자세 오차 5.4° (wrist_flex 10.6°), 실물 9번 시도 모두 몇 cm 차이로 놓침 | offline v2, 손목 영상 |
 | relative action 정규화 폭 / 절대 정규화 폭 | pan 0.6, lift 1.0, elbow 0.9, wrist_flex 0.9, wrist_roll 0.5, gripper 0.7 | compute_relative_action_stats (메모리에서만 계산) |
 

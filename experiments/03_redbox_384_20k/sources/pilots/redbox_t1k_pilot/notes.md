@@ -1,7 +1,7 @@
-# redbox_t1k_pilot (practice)
+# t01(옛 redbox_t1k_pilot) (practice)
 
-- 세션 폴더: `$HOME/so101_runs/practice/redbox_t1k_pilot`
-- dataset: `$HOME/so101_runs/practice/redbox_t1k_pilot/dataset` (lerobot 원본 — 녹화 후 수정 금지)
+- 세션 폴더: `$HOME/so101_runs/projects/02_rb_redbox/t01_rb_t1k`
+- dataset: `$HOME/so101_runs/projects/02_rb_redbox/t01_rb_t1k/dataset` (lerobot 원본 — 녹화 후 수정 금지)
 - 만든 날: 2026-10-13
 
 ## 설정
@@ -25,15 +25,15 @@ record_ui.py 가 실행마다 아래에 기록을 추가한다. **판별 메모*
 
 **명령**
 ```bash
-python3 $HOME/so101_boxpick/scripts/record_ui.py --session practice/redbox_t1k_pilot --layout auto --target-episodes 8 --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t1k_pilot --dataset.no_stamp=true '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.num_episodes=4 --dataset.episode_time_s=45 --dataset.reset_time_s=120 --dataset.push_to_hub=false
+python3 $HOME/code/so101_boxpick/scripts/record_ui.py --session projects/02_rb_redbox/t01_rb_t1k --layout auto --target-episodes 8 --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t1k_pilot --dataset.no_stamp=true '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.num_episodes=4 --dataset.episode_time_s=45 --dataset.reset_time_s=120 --dataset.push_to_hub=false
 ```
 실제 lerobot 명령:
 ```bash
-$HOME/so101-env/bin/lerobot-record --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t1k_pilot --dataset.no_stamp=true '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.num_episodes=4 --dataset.episode_time_s=45 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.root=$HOME/so101_runs/practice/redbox_t1k_pilot/dataset
+$HOME/so101-env/bin/lerobot-record --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t1k_pilot --dataset.no_stamp=true '--dataset.single_task=pick up the red cube and put it in the brown box' --dataset.num_episodes=4 --dataset.episode_time_s=45 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.root=$HOME/so101_runs/projects/02_rb_redbox/t01_rb_t1k/dataset
 ```
 - 원본 로그: `$HOME/.local/state/record_ui/record_20261013_174749.log`
 - 목표: 유효 8편 (계획 줄 8 = 유효 8 + 제외 0) · 실행 전 0편 · 남은 8편 · 이번 num_episodes=4
-- 배치 계획: `$HOME/so101_runs/practice/redbox_t1k_pilot/layout.csv` (그룹 `t1_known`) · 이번 실행 배치 0=T1K1, 1=T1K4, 2=T1K2, 3=T1K3
+- 배치 계획: `$HOME/so101_runs/projects/02_rb_redbox/t01_rb_t1k/layout.csv` (그룹 `t1_known`) · 이번 실행 배치 0=T1K1, 1=T1K4, 2=T1K2, 3=T1K3
 
 **결과** <!-- results:20261013_174749 -->
 - 종료: 정상 (코드 0) · 후처리 2026-10-13 17:50

@@ -4,9 +4,9 @@
 
 | 실험 | 날짜 | 모델 | 판 | 위치 | 큐브 각도 | 시작 자세 | 필터 | 추론 | 첫 파지 | 최종 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [EXP-01](../../experiments/01_paper_cube/README.md) | 10-06 | practice_10 2k (full FT) | 저장 7 | 미기록 | 미기록 | 학습과 다름 | 없음 | sync / RTC 여러 설정 | — | 1/7 (판정자 미기재) |
-| EXP-01 | 10-07 | practice_50 15k | 3 | 미기록 | 미기록 | — | 없음 | rtc_fast | — | 3/3 (분석) |
-| EXP-01 | 10-13 | practice_50 15k | 8 | 상자·큐브 배치 일부 변경 | 미기록 | — | 없음 | rtc_fast | — | 3/8 (사람) |
+| [EXP-01](../../experiments/01_paper_cube/README.md) | 10-06 | m01(옛 practice_10) 2k (full FT) | 저장 7 | 미기록 | 미기록 | 학습과 다름 | 없음 | sync / RTC 여러 설정 | — | 1/7 (판정자 미기재) |
+| EXP-01 | 10-07 | m02(옛 practice_50) 15k | 3 | 미기록 | 미기록 | — | 없음 | rtc_fast | — | 3/3 (분석) |
+| EXP-01 | 10-13 | m02 15k | 8 | 상자·큐브 배치 일부 변경 | 미기록 | — | 없음 | rtc_fast | — | 3/8 (사람) |
 | [EXP-02](../../experiments/02_cubemark_expert_only/README.md) | 10-13 | cubemark 15k | 2 (+5 삭제) | X 표시 | — | — | 없음 | rtc_fast | — | 판정 없음 |
 | EXP-02 | 10-13 | cubemark 3k expert-only | 8 | X 표시 | — | — | 없음 | rtc_fast | — | 0/8 (사람) |
 | [EXP-04](../../experiments/04_rtc_filter_space_eval/README.md) | 10-19 | redbox 20k | 1 (9 시도) | 미기록 | 미기록 | OK | 없음 | **sync** s10 | 0/9 시도 | — |
@@ -14,17 +14,17 @@
 | EXP-04 | 10-19 | redbox 20k | 40 | K1–K4 ×5 ×2 (29–40판 K 밖 1.6–2.8 cm) | 미통제 | pan −4.0…−1.9 | A 없음 / B 켬 | RTC h20 EXP s5 q30 | A 12/20 · B 11/20 (사람) | A 14/20 · B 15/20 |
 | EXP-04 | 10-20 | redbox 20k | 40 (/60) | K1–K4 + Z1–Z4 | 미통제 (측정) | pan −2.4…−1.4 | 켬 | 〃 | 22/40 (사람) | 30/40 |
 | [EXP-05](../../experiments/05_redbox_30k/README.md) | 10-22 | redbox **30k** | 40 (/60) | 같은 설계·순서 | 미통제 | **pan +2.3…+3.3** | 켬 | 〃 | 12/40 (사람) | 29/40 |
-| [EXP-06](../../experiments/06_d2_256/README.md) | 10-26 | d2 20k | 5 | K 근처 4 + 새 위치 1 | 미기록 | pan −2.3…−2.8 | 끔 2 / 켬 3 | RTC h20 EXP s5 q30 | 판정 없음 | 판정 없음 |
-| [EXP-10](../../experiments/10_pan_diagnostic/README.md) | 10-29 | d2 20k | 12 | K1·K3·K6·K7 + 임의 8 | 0° 계획, 7/11 >10° | **pan +5.4…+7.0 (학습 범위 밖)** | 켬 | 〃 + 계측 | 4/12 (자동) | 4/12 (사람) |
-| EXP-10 | 10-29 | d2 20k | 4 + 4 | K1 | 켬 +31·+31·+31·−45 / 끔 +23·+2·+3·−15 | pan +5.5 / +4.8 | 켬 / 끔 | 〃 | 1/4 · 3/4 (자동) | 2/4 · 3/4 (사람) |
-| [EXP-14](../../experiments/14_rft01_real_pilot/README.md) | 11-05 | **rft01 001000 (FT)** | 8 | K3·K1 (0°·R30·L30) 4 + 파일럿 U2·U7·U8·U1 4 | 계획 각도 (시행 7 측정 실패) | 그리퍼 1–6·8–12 닫힘, **13–16·7 열림** | 끔 | RTC h20 EXP s5 q30 · clamp 8 | 1–7: 3/3 (자동) | **4/8 (사람)** — K 3/4 · U 1/4 |
-| EXP-14 | 11-05 | d2 020000 (BL) | 8 | 같은 쌍 | 〃 | 〃 | 끔 | 〃 | 1–7: 1/4 (자동) | **5/8 (사람)** — K 2/4 · U 3/4 |
-| [EXP-16](../../experiments/16_sgft01_real_eval/README.md) | 11-09 | **sgft01 010000** (d2 → SG50 예비3 40 편) | 8 | K5·K2·K8·K8·K4 + U7·HU7·U1 (계획 HU3 미시험) | 0° | **S0** (쉬는 자세 + 손목 약 90°) | 끔 | RTC h20 EXP s5 q30 · clamp 8 | — | **2/8 (사람)** — K 2/5 · U 0/3 |
-| [EXP-18](../../experiments/18_sgb01_base_control/README.md) | 11-12 | **sgb01 010000** (pi05_base → SG50 예비3 40 편) | 8 | K5·K2·K8·K4 + U7·HU3·HU7·U1 | 0° | S0 | 끔 | RTC h20 EXP s5 q30 · max_rel 8 · over_target 끔 | — | 3/8 (사람) |
-| [EXP-19](../../experiments/19_clean96_sgp01/README.md) | 11-13 | **sgp01 020000** (pi05_base → clean96 96 편) | 8 | K5·K2·K8·K4 + U7·HU3·HU7·U1 | 0° | S0 | 끔 | RTC h20 EXP s5 q30 · max_rel 8 · 판 60 s | — | 6/8 (사람) — K 2/4 · U 4/4 |
-| EXP-19 | 11-13 | sgp01 020000 | 8 | 같은 8 자리 | 45° · L30 · R30 | S0 | 끔 | RTC h20 EXP s5 q30 · max_rel 8 · 판 120 s | — | 6/8 (사람) — 60 s 안 4/8 |
-| [EXP-20](../../experiments/20_inference_setting_test/README.md) | 11-13 | sgp01 020000 | 4 | K4·K5·K4·K8 | 0° | S0 | 끔 | RTC **h15** EXP s5 **q18** · 판 60 s | — | 1/4 (사람) |
-| [EXP-21](../../experiments/21_k4_angle_rotation/README.md) | 11-13 | sgp01 020000 | 6 | K4 | L30 · 0° 번갈아 | S0 | 끔 | RTC h20 EXP s5 q30 · max_rel 8 · 판 120 s | — | 5/6 (사람) — L30 3/3 · 0° 2/3 |
+| [EXP-06](../../experiments/06_d2_256/README.md) | 10-26 | m06(옛 d2) 20k | 5 | K 근처 4 + 새 위치 1 | 미기록 | pan −2.3…−2.8 | 끔 2 / 켬 3 | RTC h20 EXP s5 q30 | 판정 없음 | 판정 없음 |
+| [EXP-10](../../experiments/10_pan_diagnostic/README.md) | 10-29 | m06 20k | 12 | K1·K3·K6·K7 + 임의 8 | 0° 계획, 7/11 >10° | **pan +5.4…+7.0 (학습 범위 밖)** | 켬 | 〃 + 계측 | 4/12 (자동) | 4/12 (사람) |
+| EXP-10 | 10-29 | m06 20k | 4 + 4 | K1 | 켬 +31·+31·+31·−45 / 끔 +23·+2·+3·−15 | pan +5.5 / +4.8 | 켬 / 끔 | 〃 | 1/4 · 3/4 (자동) | 2/4 · 3/4 (사람) |
+| [EXP-14](../../experiments/14_rft01_real_pilot/README.md) | 11-05 | **m11(옛 rft01) 001000 (FT)** | 8 | K3·K1 (0°·R30·L30) 4 + 파일럿 U2·U7·U8·U1 4 | 계획 각도 (시행 7 측정 실패) | 그리퍼 1–6·8–12 닫힘, **13–16·7 열림** | 끔 | RTC h20 EXP s5 q30 · clamp 8 | 1–7: 3/3 (자동) | **4/8 (사람)** — K 3/4 · U 1/4 |
+| EXP-14 | 11-05 | m06 020000 (BL) | 8 | 같은 쌍 | 〃 | 〃 | 끔 | 〃 | 1–7: 1/4 (자동) | **5/8 (사람)** — K 2/4 · U 3/4 |
+| [EXP-16](../../experiments/16_sgft01_real_eval/README.md) | 11-09 | **m12(옛 sgft01) 010000** (d15(옛 d2) → SG50 예비3 40 편) | 8 | K5·K2·K8·K8·K4 + U7·HU7·U1 (계획 HU3 미시험) | 0° | **S0** (쉬는 자세 + 손목 약 90°) | 끔 | RTC h20 EXP s5 q30 · clamp 8 | — | **2/8 (사람)** — K 2/5 · U 0/3 |
+| [EXP-18](../../experiments/18_sgb01_base_control/README.md) | 11-12 | **m13(옛 sgb01) 010000** (pi05_base → SG50 예비3 40 편) | 8 | K5·K2·K8·K4 + U7·HU3·HU7·U1 | 0° | S0 | 끔 | RTC h20 EXP s5 q30 · max_rel 8 · over_target 끔 | — | 3/8 (사람) |
+| [EXP-19](../../experiments/19_clean96_sgp01/README.md) | 11-13 | **m15(옛 sgp01) 020000** (pi05_base → clean96 96 편) | 8 | K5·K2·K8·K4 + U7·HU3·HU7·U1 | 0° | S0 | 끔 | RTC h20 EXP s5 q30 · max_rel 8 · 판 60 s | — | 6/8 (사람) — K 2/4 · U 4/4 |
+| EXP-19 | 11-13 | m15 020000 | 8 | 같은 8 자리 | 45° · L30 · R30 | S0 | 끔 | RTC h20 EXP s5 q30 · max_rel 8 · 판 120 s | — | 6/8 (사람) — 60 s 안 4/8 |
+| [EXP-20](../../experiments/20_inference_setting_test/README.md) | 11-13 | m15 020000 | 4 | K4·K5·K4·K8 | 0° | S0 | 끔 | RTC **h15** EXP s5 **q18** · 판 60 s | — | 1/4 (사람) |
+| [EXP-21](../../experiments/21_k4_angle_rotation/README.md) | 11-13 | m15 020000 | 6 | K4 | L30 · 0° 번갈아 | S0 | 끔 | RTC h20 EXP s5 q30 · max_rel 8 · 판 120 s | — | 5/6 (사람) — L30 3/3 · 0° 2/3 |
 
 ## redbox 20k 위치·요인 (A/B + 공간 80판, 실제 위치 기준, 최종 성공)
 | 구분 | 결과 |

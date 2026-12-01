@@ -1,12 +1,12 @@
-# 07 실물 진단 파일럿 — 사용자 실행 절차 (d2 020000, 계측 켬)
+# 07 실물 진단 파일럿 — 사용자 실행 절차 (m06(옛 d2) 020000, 계측 켬)
 
 작성 2026-10-29. **로봇 실행은 사용자가 직접 한다** (Claude 는 명령을 실행하지 않음). 이 평가는 원인 단계를 가르기 위한 소규모 파일럿이고, 성공률 확정용이 아니다. 기록은 학습에 쓰지 않는다.
 
-## 1. 고정 조건 (기존 d2 평가와 같게)
+## 1. 고정 조건 (기존 d15(옛 d2) 평가와 같게)
 
 | 항목 | 값 | 기존 대비 |
 |---|---|---|
-| 체크포인트 | d2 `train/32_20000/pi05_expert_bs32_20k/checkpoints/020000` | 같음 |
+| 체크포인트 | d15 `train/32_20000/pi05_expert_bs32_20k/checkpoints/020000` | 같음 |
 | 추론 | RTC guided, EXP, execution_horizon 20, max_guidance_weight 10, num_inference_steps 5, queue_threshold 30, fps 30 | try3 · try3_filt 와 같음 |
 | 팔 필터 | `--arm_filter=true` (α 0.5, init state) | try3_filt · `평가_명령.md` 와 같음 |
 | max_relative_target | 8 | 같음 |
@@ -36,7 +36,7 @@
 
 - **U1–U8 은 지정 좌표에 맞추지 않는다.** 이름은 기록용이고, '참고' 는 자리가 한쪽에 몰리지 않게 하려는 대략적 방향일 뿐이다. 실제 좌표는 판마다 시작 front 사진에서 잰다 (09 문서, `scripts/cube_coords.py`).
 - 작업 범위 (이 안에 놓으면 좌표 역산이 '검증 범위' 안이다):
-  - H 적용 범위 x −35 … −5, y −15 … +37 cm 안 (d2 학습 큐브가 있던 범위 + 1 cm). K 에서 멀어도 된다. K 에서 3 cm 넘게 떨어진 자리는 valid_off_K 로 따로 분석한다 (좌표 정확도 미검증).
+  - H 적용 범위 x −35 … −5, y −15 … +37 cm 안 (d15 학습 큐브가 있던 범위 + 1 cm). K 에서 멀어도 된다. K 에서 3 cm 넘게 떨어진 자리는 valid_off_K 로 따로 분석한다 (좌표 정확도 미검증).
   - 상자 앞 벽 바로 앞 띠 (x > −5) 는 피한다. config 상 보정이 덜 정확한 곳이라 invalid_calibration 이 된다.
   - 로봇 바로 앞 '집기 어려운 영역' (config hard_zones: x −34 … −18, y −1.5 … +24.7) 은 피하기를 권한다. 금지는 아니다.
 - K1 · K3 · K6 · K7 은 표시된 자리에 놓는다. 이 4 판의 '사진 좌표 − K 명목' (`photo_minus_K_cm`) 이 이 실행 안의 좌표 역산 점검이 된다. 학습 K 판 128 편에서 이 값은 중앙 0.48 · p90 0.98 · 최대 2.3 cm 였다.
@@ -53,12 +53,12 @@
 ### 3.0 직전 점검 (읽기만, 로봇 · 카메라 장치를 열지 않음)
 
 ```bash
-cd ~/so101_runs/main_k8/d2/pan_inference_diagnostic/scripts
+cd ~/so101_runs/projects/03_k8_relayout/a11_k8_pan_inference/scripts
 PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python p00_preflight.py      # 마지막 줄 ALL_OK 여야 함 (약 1 분)
 ```
 
 - 무엇을 보는가:
-  - d2 020000 파일 sha256 (10-27 기록과 같음).
+  - m06 020000 파일 sha256 (10-27 기록과 같음).
   - 평가 코드 sha256 (rollout_logged `8fcd4b6b`, diag_log `b1425bab`, arm_filter `a5307329`).
   - lerobot 설치 파일 = pip RECORD.
   - eval_ui `--check` 의 RTC · queue · filter · fps · clamp.
@@ -69,8 +69,8 @@ PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python p00_preflight.py      # 마지�
 ### 3.1 1 단계: U3 1 판 (`--episodes 1`)
 
 ```bash
-cd ~/so101_boxpick
-ROLLOUT_DIAG=1 python3 scripts/eval_ui.py --session main_k8/d2 --tag pan_diag --episodes 1 \
+cd ~/code/so101_boxpick
+ROLLOUT_DIAG=1 python3 scripts/eval_ui.py --session projects/03_k8_relayout/d15_k8_t1t3 --tag pan_diag --episodes 1 \
   --inference.rtc.prefix_attention_schedule=EXP --inference.queue_threshold=30 --arm_filter=true
 ```
 
@@ -85,8 +85,8 @@ ROLLOUT_DIAG=1 python3 scripts/eval_ui.py --session main_k8/d2 --tag pan_diag --
 ### 3.2 1 단계 기록 점검 (GPU 를 쓰므로 eval_ui 가 끝난 뒤. 로봇 연결 없음)
 
 ```bash
-cd ~/so101_runs/main_k8/d2/pan_inference_diagnostic/scripts
-RUN1=$(ls -dt ~/so101_runs/main_k8/d2/eval/rollouts/*_pan_diag | head -1); echo $RUN1
+cd ~/so101_runs/projects/03_k8_relayout/a11_k8_pan_inference/scripts
+RUN1=$(ls -dt ~/so101_runs/projects/03_k8_relayout/d15_k8_t1t3/eval/rollouts/*_pan_diag | head -1); echo $RUN1
 nice -n 19 env PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python p05_replay_check.py $RUN1/diag   # GPU 1–2 분: 기록 입력으로 다시 계산 + RTC 끔 반사실
 PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python p00b_verify_run.py $RUN1                       # CPU 수 초: 마지막 줄 VERIFY_OK
 ```
@@ -112,8 +112,8 @@ PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python p00b_verify_run.py $RUN1       
 ### 3.3 2 단계: 나머지 11 판 (`--episodes 11`)
 
 ```bash
-cd ~/so101_boxpick
-ROLLOUT_DIAG=1 python3 scripts/eval_ui.py --session main_k8/d2 --tag pan_diag --episodes 11 \
+cd ~/code/so101_boxpick
+ROLLOUT_DIAG=1 python3 scripts/eval_ui.py --session projects/03_k8_relayout/d15_k8_t1t3 --tag pan_diag --episodes 11 \
   --inference.rtc.prefix_attention_schedule=EXP --inference.queue_threshold=30 --arm_filter=true
 ```
 
@@ -145,7 +145,7 @@ eval_ui 기본: results.md/csv · start_images/ · dataset/ · console.log · de
 
 ## 5. 로깅이 제어에 주는 영향 (오프라인 점검)
 
-`scripts/p04_harness.py` 로 같은 RTC 엔진 · 정책 (d2 020000, RTC guided EXP h20 mgw 10, steps 5, queue_threshold 30, fps 30) · `SOFollower.send_action` (clamp 8° 포함) 을 가짜 팔 (FakeBus · FakeCam, `FeetechMotorsBus.connect` · `OpenCVCamera.connect` 차단, Fake assert) 에 붙여 diag 끔 3 회 · 켬 2 회를 같은 조건 (기록 판 filt/ep1 영상 · state, 450 틱 = 15 s) 으로 돌렸다 (2026-10-29 14:2x–14:3x). 모음: `scripts/p04b_harness_summary.py` → `tables/p04_harness_summary.csv`.
+`scripts/p04_harness.py` 로 같은 RTC 엔진 · 정책 (m06 020000, RTC guided EXP h20 mgw 10, steps 5, queue_threshold 30, fps 30) · `SOFollower.send_action` (clamp 8° 포함) 을 가짜 팔 (FakeBus · FakeCam, `FeetechMotorsBus.connect` · `OpenCVCamera.connect` 차단, Fake assert) 에 붙여 diag 끔 3 회 · 켬 2 회를 같은 조건 (기록 판 filt/ep1 영상 · state, 450 틱 = 15 s) 으로 돌렸다 (2026-10-29 14:2x–14:3x). 모음: `scripts/p04b_harness_summary.py` → `tables/p04_harness_summary.csv`.
 기록된 chunk 재현: `scripts/p05_replay_check.py harness/on_1/diag` → `harness/on_1/diag/replay/replay.csv`.
 
 ## 6. 점검 결과
@@ -172,7 +172,7 @@ eval_ui 기본: results.md/csv · start_images/ · dataset/ · console.log · de
 
 | 항목 | 값 |
 |---|---|
-| GPU | d2 정책 추론 1 개 (학습 없음). A 실험 학습은 멈춰 있음 (01 문서 5 절) |
+| GPU | m06 정책 추론 1 개 (학습 없음). A 실험 학습은 멈춰 있음 (01 문서 5 절) |
 | 디스크 | harness 측정 chunk 당 ≈ 0.30 MB (PNG 2 장이 대부분). 판 30 s ≈ 45 chunk ≈ 13 MB → 12 판 ≈ 0.2–0.3 GB (+ 기존 dataset · 영상) |
 | 사용자 시간 | 로딩 3 분 + 판당 (배치 ~30 s + 실행 15–40 s + 복귀) ≈ 12 판 25–35 분 |
 
@@ -186,7 +186,7 @@ eval_ui 기본: results.md/csv · start_images/ · dataset/ · console.log · de
 ## 9. 실행 뒤 분석 (Claude, 읽기만 · 로봇 연결 없음)
 
 ```bash
-cd ~/so101_runs/main_k8/d2/pan_inference_diagnostic/scripts
+cd ~/so101_runs/projects/03_k8_relayout/a11_k8_pan_inference/scripts
 RUN1=<1 단계 폴더>; RUN2=<2 단계 폴더>
 for R in $RUN1 $RUN2; do
   nice -n 19 env PYTHONDONTWRITEBYTECODE=1 ~/so101-env/bin/python p05_replay_check.py $R/diag    # GPU: 재현 + RTC 끔 반사실 (같은 관측 · noise)

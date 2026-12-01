@@ -1,7 +1,7 @@
 # 첫 파지 실패 / 재시도 성공 분석 — 20261019_132729 (RTC h20 EXP s5 + 팔 필터, 2026-10-19)
 
 > **정정 (2026-10-19 14:15)**: 아래 T2 해석의 "손목 방향이 큐브와 약 40° 어긋남"은 틀렸습니다.
-> - 손목 카메라에서 큐브 영역에 맞춘 회전 사각형으로 정렬 오차를 쟀습니다(`~/so101_runs/redbox_all/eval/speed_scaling/wrist_alignment_overlay.png`, `wrist_alignment_timeline.csv`). 첫 파지 직전(29.5–29.9 s) 큐브는 손가락과 거의 평행했습니다(1–7°).
+> - 손목 카메라에서 큐브 영역에 맞춘 회전 사각형으로 정렬 오차를 쟀습니다(`~/so101_runs/projects/02_rb_redbox/a02_rb_vibration/eval/speed_scaling/wrist_alignment_overlay.png`, `wrist_alignment_timeline.csv`). 첫 파지 직전(29.5–29.9 s) 큐브는 손가락과 거의 평행했습니다(1–7°).
 > - 실제로는 닫는 순간 큐브가 **손가락 끝에 얕게 걸려 기울며 빠져나갔고**, 그 결과 약 36° 돌아간 채 약 1 cm 밀렸습니다.
 > - 재시도의 wrist_roll +40°는 이렇게 **돌아간 큐브에 다시 맞춘 것**입니다.
 > - 따라서 T2 첫 실패의 원인은 방향 오류가 아니라 얕은 파지 깊이입니다. 추종 오차는 약 2°로 작았습니다.

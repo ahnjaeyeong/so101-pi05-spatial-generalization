@@ -1,8 +1,8 @@
-# EXP-16 · sgft01 010000 실물 평가 (8 판, S0 시작)
+# EXP-16 · m12(옛 sgft01) 010000 실물 평가 (8 판, S0 시작)
 
 | 항목 | 내용 |
 |---|---|
-| 실험 ID | **EXP-16** (EXP-15 sgft01 의 첫 실물 평가) |
+| 실험 ID | **EXP-16** (EXP-15 m12 의 첫 실물 평가) |
 | 날짜 | 2026-11-09 (준비 08:xx, 시행 10:03 – 10:19) |
 | 상태 | `COMPLETED` (계획 8 판 중 7 자리 시험 — HU3 미시험, K8 2 번) |
 | 표기 | [사실] 파일 측정값 · [가설] 분석 해석 · [계획] 설계만. 판정 = eval_ui 사람 P/F (메모 없음) |
@@ -10,10 +10,10 @@
 원본 분석: [`sources/sgft01_real_eval/reports/real_eval_analysis.md`](sources/sgft01_real_eval/reports/real_eval_analysis.md). 실행 순서: [`sources/sgft01_real_eval/RUN_REAL_EVAL.md`](sources/sgft01_real_eval/RUN_REAL_EVAL.md). 이 문서는 요약.
 
 ## 목적
-EXP-15 의 sgft01 010000 이 실물에서 수집 순서 (S0 → 숄더팬 → 그리퍼 열기 → 찾기 → 이동 → 닫기 → 상자 → S0) 대로 움직이는지, 학습 자리 (K) 와 학습에 없는 자리 (U) 에서 어떻게 성공 · 실패하는지 보는 **파일럿**.
+EXP-15 의 m12 010000 이 실물에서 수집 순서 (S0 → 숄더팬 → 그리퍼 열기 → 찾기 → 이동 → 닫기 → 상자 → S0) 대로 움직이는지, 학습 자리 (K) 와 학습에 없는 자리 (U) 에서 어떻게 성공 · 실패하는지 보는 **파일럿**.
 
 ## 검증 가설
-- [가설] sgft01 은 S0 에서 front 를 보고 숄더팬을 맞춘다 (EXP-15 V1).
+- [가설] m12 은 S0 에서 front 를 보고 숄더팬을 맞춘다 (EXP-15 V1).
 - [가설] 손목 다시 맞추기 · 프레임 조건 닫기가 약하므로 (EXP-15 V2 · V3), 실패는 닫기 전 정렬에서 난다.
 - 사전 판정 기준: 없음 (파일럿, n = 8).
 
@@ -23,12 +23,12 @@ EXP-15 의 sgft01 010000 이 실물에서 수집 순서 (S0 → 숄더팬 → �
 ## 모델·학습
 | 항목 | 값 |
 |---|---|
-| 모델 | sgft01 010000 ([EXP-15](../15_sg50_sgft01/README.md)) = d2 020000 → practice/sg50_pilot3 ep3–42 (40 편) expert-only 10,000 스텝 |
+| 모델 | m12 010000 ([EXP-15](../15_sg50_sgft01/README.md)) = m06(옛 d2) 020000 → projects/05_sg_spatial/d18_sg_p3 ep3–42 (40 편) expert-only 10,000 스텝 |
 | SHA-256 | `7da73701d8e1c0f3e12bb70ccb8d838a790b955fdd22556cd5c2f65678797327` (`config/models.env`; `logs/c01_verify_models.json` M1–M6 PASS) |
-| 기준선 | 없음 (d2 020000 은 S0 시작 · 이 진행 순서로 학습되지 않아 같이 돌리지 않음) |
+| 기준선 | 없음 (m06 020000 은 S0 시작 · 이 진행 순서로 학습되지 않아 같이 돌리지 않음) |
 
 ## 추론 설정
-num_inference_steps 5 · RTC EXP execution_horizon 20 · queue_threshold 30 · max_relative_target 8 · arm_filter off · rollout_guard warn · r2_safety stop · fault_latch stop. 도구 = EXP-14 (rft01_real_pilot) 복사본에서 경로 · 모델 · 시행표만 바꿈 (eval_ui · end_hold · safe_home · run_series v3.1). 모델 1 회 로딩, 판 사이 시작 자세 S0 로 자동 복귀.
+num_inference_steps 5 · RTC EXP execution_horizon 20 · queue_threshold 30 · max_relative_target 8 · arm_filter off · rollout_guard warn · r2_safety stop · fault_latch stop. 도구 = EXP-14 (e03(옛 rft01_real_pilot)) 복사본에서 경로 · 모델 · 시행표만 바꿈 (eval_ui · end_hold · safe_home · run_series v3.1). 모델 1 회 로딩, 판 사이 시작 자세 S0 로 자동 복귀.
 
 ## 평가 방법
 - 시행표 `config/pilot_plan.csv`: K5 · U7 · K2 · HU3 · K8 · HU7 · K4 · U1 (모두 각도 0°, 판 최대 60 s). K1 · H_U5 · H_U8 = 수직 최대거리 밖, K7 = 수집 때 기울기가 튀어서 뺌.
@@ -81,7 +81,7 @@ num_inference_steps 5 · RTC EXP execution_horizon 20 · queue_threshold 30 · m
 - [가설] U7 첫 숄더팬 반대 방향은 EXP-15 V1 (front → pan 이득 0.93) 과 맞지 않음 — 학습 자리 밖 front 장면 한 판, 원인 미확인.
 
 ## 한계 및 미확인
-- n = 8, 모델 1 개, 각도 0° 만, 사람 판정 · 메모 없음. HU3 미시험 · K8 중복. 기준선 (d2 020000) 없음.
+- n = 8, 모델 1 개, 각도 0° 만, 사람 판정 · 메모 없음. HU3 미시험 · K8 중복. 기준선 (m06 020000) 없음.
 - 닫기 순간 · 잡힘은 그리퍼 명령 · 상태 값으로 정함 (명령이 떨려 '닫기 시도' 횟수 과대). 큐브 이동은 front 검출 (팔에 가리면 미확인).
 - U 자리 3 개는 학습 영역 칸 사이 · 근처 자리 — "held-out 평가" 아님 (진짜 held-out 사람 시연 없음).
 

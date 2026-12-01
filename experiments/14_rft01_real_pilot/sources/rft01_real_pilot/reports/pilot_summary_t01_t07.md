@@ -1,8 +1,8 @@
-# rft01 실물 파일럿 — 시행 1–7 결과 (2026-11-05)
+# m11(옛 rft01) 실물 파일럿 — 시행 1–7 결과 (2026-11-05)
 
 값 종류: [기록] 파일 그대로 · [자동 후보] 규칙 계산 (trial_auto.py · r2_analyze.py, 사용자 판정 아님). 시행 8 (FT · K1 L30) 은 실행하지 않음 (모델 로딩 중 Ctrl+C, 저장 판 없음).
 
-- BL = d2 020000 (SHA-256 6c46dee7…a364886) · FT = rft01 001000 (SHA-256 620c4598…db712af9)
+- BL = m06(옛 d2) 020000 (SHA-256 6c46dee7…a364886) · FT = m11 001000 (SHA-256 620c4598…db712af9)
 - 공통: RTC guided EXP · steps 5 · horizon 20 · queue 30 · Arm Filter OFF · 8° clamp · r2_safety stop · fault_latch stop · 판 최대 60 s
 - 분석 로그: logs/post_trial01.log · logs/post_trials_2_7.log · 시행별 reports/<run>/trial_auto*.{json,md}
 - GPU replay (p05) 는 시행 2–7 에 실행하지 않음 (T0_raw 칸 없음).
@@ -55,6 +55,6 @@
   → 시행 6 · 7 은 BL 연속, 시행 5 (FT) 와 교대 순서가 아님.
 - 시행 5 의 run_trial.sh 는 eval_ui 종료 직후 중단 (실행 중 스크립트 수정 — Claude). 판은 정상 저장 (P). run_ledger 한 줄은 수동 복구 (eval_ui_exit = na).
 - 시행 5 실행 중 13:27–13:29 에 가짜 장치 시험 (GPU) 이 같이 돌았음. 시행 5 inference_delay p50 13 (시행 3 · 4 는 12), real_delay p50 11 (3 · 4 는 11 · 12).
-- p00b 점검: BL run VERIFY_OK. FT run (1 · 4 · 5) 은 F4 'checkpoint 020000' 한 항목만 FAIL (d2 점검 스크립트가 경로를 020000 으로 고정; 체크포인트는 manifest SHA-256 으로 확인).
+- p00b 점검: BL run VERIFY_OK. FT run (1 · 4 · 5) 은 F4 'checkpoint 020000' 한 항목만 FAIL (d15(옛 d2) 점검 스크립트가 경로를 020000 으로 고정; 체크포인트는 manifest SHA-256 으로 확인).
 - results/trials.csv 사용자 상세 판정은 시행 1 만 있음. 시행 2–7 의 판정은 eval_ui P/F.
 - 시행 7: 시작 사진 각도 측정 실패 (⚠ 각도를 못 잼), K1 과 0.9 cm.

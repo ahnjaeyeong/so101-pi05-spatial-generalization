@@ -1,7 +1,7 @@
-# QA 보고서 — practice/redbox_t3r_pilot
+# QA 보고서 — projects/02_rb_redbox/t03_rb_t3r
 
-- 생성: 2026-10-14 14:18 · `python3 $HOME/so101_boxpick/scripts/check_dataset.py practice/redbox_t3r_pilot`
-- dataset: `$HOME/so101_runs/practice/redbox_t3r_pilot/dataset` (읽기만 함) · 확인 이미지: `qa/`
+- 생성: 2026-10-14 14:18 · `python3 $HOME/code/so101_boxpick/scripts/check_dataset.py projects/02_rb_redbox/t03_rb_t3r`
+- dataset: `$HOME/so101_runs/projects/02_rb_redbox/t03_rb_t3r/dataset` (읽기만 함) · 확인 이미지: `qa/`
 - 기준 에피소드 시간: 45초 (record_ui 실행 정보)
 
 ## 1. 형식
@@ -68,8 +68,8 @@
 ## 3-2. 과제·배치 (redbox)
 
 - 과제 `t3`: "pick up the red cube and put it in the brown box" · 처음 상자 밖 물체 계획: red 1 · blue 1 · green 1
-- layout: `$HOME/so101_runs/practice/redbox_t3r_pilot/layout.csv` · 그룹 `t3_random` · seed 1302 · 목표 4편 · ⚠ 확인 안 된 위치로 만든 계획
-- 탁자 좌표(cm) ↔ front 화면 변환: 설정의 고정 카메라 보정 (camera.front_640x480, $HOME/so101_boxpick/config/redbox_layouts.yaml)
+- layout: `$HOME/so101_runs/projects/02_rb_redbox/t03_rb_t3r/layout.csv` · 그룹 `t3_random` · seed 1302 · 목표 4편 · ⚠ 확인 안 된 위치로 만든 계획
+- 탁자 좌표(cm) ↔ front 화면 변환: 설정의 고정 카메라 보정 (camera.front_640x480, $HOME/code/so101_boxpick/config/redbox_layouts.yaml)
 - 기준: 상자 사각형 ±10px 안/밖 · 계획 위치 허용 25px · 방해 물체 움직임 20px · 덩어리 최소 100px. 끝 화면의 상자 안 빨강은 겹치면 덜 셀 수 있다.
 - 확인 이미지: `qa/plan_first.jpg` (○ 계획 · + 검출) · 처음 위치 히트맵 `qa/heatmap.png` (사각 추정 위치는 `positions_manual.csv`)
 - 처음 위치 (cm) = 처음 화면 덩어리를 탁자 좌표로 역산 (`qa/positions.csv`). 큐브 중심이 바닥보다 높아 ≲1 cm 치우칠 수 있다. 자유 배치 규칙: 서로 닿지 않게 (중심 3.5 cm 넘게) · 상자 벽에 닿지 않게.

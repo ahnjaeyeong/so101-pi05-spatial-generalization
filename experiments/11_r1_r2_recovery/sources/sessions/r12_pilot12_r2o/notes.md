@@ -1,7 +1,7 @@
 # r12_pilot12_r2o (main_k8)
 
-- 세션 폴더: `$HOME/so101_runs/main_k8/r12_pilot12_r2o`
-- dataset: `$HOME/so101_runs/main_k8/r12_pilot12_r2o/dataset` (lerobot 원본 — 녹화 후 수정 금지)
+- 세션 폴더: `$HOME/so101_runs/projects/04_r12_recovery/_plans/r12_pilot12_r2o`
+- dataset: `$HOME/so101_runs/projects/04_r12_recovery/_plans/r12_pilot12_r2o/dataset` (lerobot 원본 — 녹화 후 수정 금지)
 - 만든 날: 2026-11-03
 
 ## 설정

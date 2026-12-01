@@ -27,7 +27,7 @@
 | 초기 Pan 오차 / 첫 접근 | need = pe − 시작 pan (pe = front 사진 좌표 → bearing), 첫 1 s 이동 비율 = (chunk[29] − 시작) / need | pan_inference_diagnostic/09·10 |
 | 첫 닫힘 Pan 오차 | (pe − pan) × need 부호 | pan_inference_diagnostic/10 |
 | 파지 직전 정렬 | 손목 화면 큐브 u/v (사람 v 0.64–0.76), 닫기 영역 u 0.255–0.432·v 0.633–0.78; TCP 상대 높이 (kNN 사람 10편 대비) | pan_inference_diagnostic/11·13 |
-| 실패 유형 | 큐브 밀림, 얕은 파지, 미끄러짐, 그리퍼 개방 부족, 팔 도착 전 닫힘, 손목 정렬 실패, 빈 닫힘 (앞쪽/아래쪽/가려짐), 지나침 (zone over) | eval_ab, pan_inference_diagnostic |
+| 실패 유형 | 큐브 밀림, 얕은 파지, 미끄러짐, 그리퍼 개방 부족, 팔 도착 전 닫힘, 손목 정렬 실패, 빈 닫힘 (앞쪽/아래쪽/가려짐), 지나침 (zone over) | eval_ab, a11(옛 pan_inference_diagnostic) |
 
 ### 오프라인
 | 지표 | 정의 |

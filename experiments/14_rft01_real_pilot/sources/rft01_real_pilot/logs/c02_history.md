@@ -1,6 +1,6 @@
-# 파일럿 조건의 d2 020000 과거 실물 기록 [기록 · 자동 계산]
+# 파일럿 조건의 m06(옛 d2) 020000 과거 실물 기록 [기록 · 자동 계산]
 
-출처: /home/user/so101_runs/main_k8/r2_grasp_diagnostic/reports/summary_existing_20.csv · summary_r2_all_8.csv (시작 사진 판정 Known, 각도 = d2 규칙 분류), command.txt, dataset state. 생성 20261105_094920.
+출처: /home/user/so101_runs/main_k8/r2_grasp_diagnostic/reports/summary_existing_20.csv · summary_r2_all_8.csv (시작 사진 판정 Known, 각도 = d15(옛 d2) 규칙 분류), command.txt, dataset state. 생성 20261105_094920.
 
 | run | ds_ep | K | 각도 | K 거리 cm | arm_filter | 첫 닫힘 T4 | 사용자 P/F | pan 최소 | pan 최대 |
 |---|---|---|---|---|---|---|---|---|---|

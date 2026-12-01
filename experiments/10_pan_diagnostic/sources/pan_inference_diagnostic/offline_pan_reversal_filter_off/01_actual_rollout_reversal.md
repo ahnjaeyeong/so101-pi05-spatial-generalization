@@ -26,7 +26,7 @@
 | K1 B | `20261029_170818_..._filt_off` | B0–B3 | **끔** | P 3 (B0, B2, B3) |
 
 공통 설정 (manifest, `tables/q00_env_facts.json`):
-- d2 020000, `num_inference_steps` 5 (checkpoint config 기본 10 을 실행 인자로 5 로 바꿈), chunk 50, fps 30.
+- m06(옛 d2) 020000, `num_inference_steps` 5 (checkpoint config 기본 10 을 실행 인자로 5 로 바꿈), chunk 50, fps 30.
 - RTC: guided, EXP, execution_horizon 20, max_guidance_weight 10 (RTCConfig 기본), queue_threshold 30.
 - `robot.max_relative_target` 8. `n_obs_steps` 1 (관측 1 프레임, 과거 관측 이력 없음).
 - inference_delay 기록값:
@@ -47,7 +47,7 @@
 
 | 기준 | K1 파지 pan |
 |---|---|
-| 사람 d2 시연 (큐브 3 cm 안 17–20 편) p5–p95 | −35.0 … −31.6° (pe −35.4°) |
+| 사람 d15(옛 d2) 시연 (큐브 3 cm 안 17–20 편) p5–p95 | −35.0 … −31.6° (pe −35.4°) |
 | 정책 성공 파지 5 판 (A2 · A3 · B0 · B2 · B3) | −25.7 · −25.2 · −25.6 · −28.6 · −22.9° |
 
 - **목표대** = [사람 (3 cm 안 ≥ 5 편이면 p5–p95, 2–4 편이면 min/max ± 2.63°, ≤ 1 편이면 pe ± 5.3°) ∪ 같은 자리 (3 cm 안) 정책 성공 파지 pan].

@@ -1,10 +1,10 @@
 # so101_runs — SO-101 데이터 수집 세션
 
 연습(practice)과 본 수집(main)을 같은 구조로 관리한다. 녹화는
-`~/so101_boxpick/scripts/record_ui.py --session <카테고리>/<세션이름>` 으로 한다.
+`~/code/so101_boxpick/scripts/record_ui.py --session <카테고리>/<세션이름>` 으로 한다.
 
 - 카메라 설정(자동 노출·자동 화이트밸런스 결정, 수동 후보값, 측정 기록): [camera_settings.md](camera_settings.md)
-- 학습·평가 정리 문서: [docs/](docs/) — [practice_10 π0.5 연습 학습·실물 평가](docs/practice_10_pi05_2k.md)
+- 학습·평가 정리 문서: [docs/](docs/) — [d01(옛 practice_10) π0.5 연습 학습·실물 평가](docs/practice_10_pi05_2k.md)
 
 ```
 so101_runs/
@@ -20,7 +20,7 @@ so101_runs/
 
 ## 이름 규칙
 - 카테고리: `practice` 또는 `main`.
-- 세션 이름·학습 실행 이름·평가 이름: **영어 소문자·숫자·밑줄만** (`practice_10`, `endbox_v1`, `act_bs8_20k`).
+- 세션 이름·학습 실행 이름·평가 이름: **영어 소문자·숫자·밑줄만** (`d01`, `endbox_v1`, `act_bs8_20k`).
 - 옵션 값 안에서는 `~` 대신 **`$HOME`** 을 쓴다 (`--opt=~/x` 는 셸이 펼치지 않는다).
 
 ## 세션 폴더

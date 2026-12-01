@@ -19,7 +19,7 @@
 ## 1. 방법
 
 - **상태**: 기록된 chunk 의 추론 입력 그대로 쓴다 (diag `obs/*.png` front · wrist, `obs_state`). 영상 재부호화가 없는 원본 PNG 다.
-- **정책 · 설정**: d2 020000, num_inference_steps 5. RTC guided EXP, max_guidance_weight 10, execution_horizon 20.
+- **정책 · 설정**: m06(옛 d2) 020000, num_inference_steps 5. RTC guided EXP, max_guidance_weight 10, execution_horizon 20.
 - **noise**: `torch.randn((64, 50, 32), seed 2026)`. 모든 상태 · 조건에 같은 64 개를 쓴다 (짝지은 비교).
 - **조건**:
   - **U**: prefix 없음 (모델 Raw).

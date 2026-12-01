@@ -18,13 +18,13 @@
 
 | 검사 | 규칙 |
 |---|---|
-| d2 형식 | info.json `features` 9개·이름 집합·fps·robot_type·codebase_version, tasks.parquet 가 d2 와 같음 |
+| d15(옛 d2) 형식 | info.json `features` 9개·이름 집합·fps·robot_type·codebase_version, tasks.parquet 가 d15 와 같음 |
 | 길이 | < 3 s ⚠ · = episode_time_s (시간 초과로 끝남) ⚠ |
 | 시간 | timestamp 간격 − 1/fps > 1 ms ⚠ |
 | 값 | state/action NaN·inf ⚠ · 한 프레임 사이 팔 관절 변화 > 20° ⚠ (state·action 각각) |
 | 시작 자세 | 첫 프레임 state·action 으로 안전 검사 다시 → BLOCK ⚠, WARN 기록 · 시작 그리퍼 값 · 준비 자세→첫 프레임 > 5° ⚠ |
 | 파지 | 명령 그리퍼 열림(>15) 뒤 첫 닫힘(<10) 시각 기록, 없으면 ⚠ |
-| 끝 자세 | 끝 프레임 lift < −90 · elbow > 85 (쉬는 자세, d2 끝 프레임 p5–p95 기준) 아니면 ⚠ |
+| 끝 자세 | 끝 프레임 lift < −90 · elbow > 85 (쉬는 자세, d15 끝 프레임 p5–p95 기준) 아니면 ⚠ |
 | 첫 화면 | dataset 영상 첫 프레임에서 손목 큐브 (시나리오가 '보여야 함' 인데 없으면 ⚠, dx/dy 기록) · front 큐브 ↔ 계획 K > 2.5 cm ⚠ |
 | 메타데이터 | r12_episodes.csv 줄 없음 ⚠ · 결과 미입력 ⚠ · 최종 실패 ⚠ · 늦은 틱·카메라 반복 > 0 ⚠ |
 | 분포 | 시나리오별 저장/계획, K별, 각도별, 어긋남 방향별 편수, 시나리오별 손목 dx (평균·최소·최대) |
@@ -46,7 +46,7 @@
 3. 버릴 판 `exclude`, 결과 누락 `label`
 4. `status` 로 다음 판 확인
 
-- (2026-10-30) 닫기 영역: 판마다 닫기 시작 프레임의 손목 큐브가 `config/r12_wrist_zone.json` 영역 안인지 (`close_zone` 열, 밖이면 ⚠ + 이유). 사람 d2 시연도 약 23% 는 밖이므로 ⚠ 는 판정이 아니라 확인 대상.
+- (2026-10-30) 닫기 영역: 판마다 닫기 시작 프레임의 손목 큐브가 `config/r12_wrist_zone.json` 영역 안인지 (`close_zone` 열, 밖이면 ⚠ + 이유). 사람 d15 시연도 약 23% 는 밖이므로 ⚠ 는 판정이 아니라 확인 대상.
 - (2026-11-02) 정의 수정: `error_kind` 열, R1 (error_in_rec) 은 Space 표시 없으면 ⚠, R2 는 dataset 첫 화면 손목 큐브가 시나리오 시작 영역 밖이거나 안 보이면 ⚠ (`r2_start_region` 열, 판별 표 '시작 조건' 칸).
 - (2026-11-02, 3차 지시서) 저장 무결성 표 (보고서 §1 아래): 판 번호 연속·중복, total_episodes, 판 길이 = 데이터 줄 수, 전역 index·frame_index 연속, 영상 파일·구간 프레임 수, episode_id 중복, 녹화 중 센 프레임 = 저장 줄 수.
 - R1 (시작 자세 시나리오): `r1_start` 열 = 첫 프레임 자세 종류 · 측정 Pan 오차 (시작 pan − K 기준 − 보정) · 손목/front 가시성. ⚠: 자세 종류가 계획과 다름 · 손목 가시성이 목표와 다름 · front 에 큐브 없음 · 측정 오차 부호가 계획 방향과 반대 · 안전 확인 기록 없음.

@@ -142,14 +142,14 @@ Hugging Face 저장소는 2026-11-16 에 공개했다. 모델은 Gemma 사용 �
 
 | 이 페이지 | 기록 문서의 이름 | 뜻 | 기록 |
 |---|---|---|---|
-| `clean96` | sg_pin | 방해물 없는 시연 96 편 | [EXP-19](experiments/19_clean96_sgp01/README.md) |
-| `π₀.₅-clean96` | sgp01 020000 | clean96 으로 학습한 모델 | [EXP-19](experiments/19_clean96_sgp01/README.md) |
+| `clean96` | d19(옛 sg_pin) | 방해물 없는 시연 96 편 | [EXP-19](experiments/19_clean96_sgp01/README.md) |
+| `π₀.₅-clean96` | m15(옛 sgp01) 020000 | clean96 으로 학습한 모델 | [EXP-19](experiments/19_clean96_sgp01/README.md) |
 | `distractor64` | sg_pin_dis | 방해물이 있는 시연 64 편 (계획) | [EXP-21](experiments/21_k4_angle_rotation/README.md) |
-| `pilot40` | sg50_pilot3 | 앞 단계 시연 40 편 | [EXP-15](experiments/15_sg50_sgft01/README.md) |
-| `pilot40` 추가 학습 모델 | sgft01 | 256 편 모델에서 이어서 학습 | [EXP-16](experiments/16_sgft01_real_eval/README.md) |
-| `pilot40` 새로 학습 모델 | sgb01 | 기반 모델에서 새로 학습 | [EXP-18](experiments/18_sgb01_base_control/README.md) |
+| `pilot40` | d18(옛 sg50_pilot3) | 앞 단계 시연 40 편 | [EXP-15](experiments/15_sg50_sgft01/README.md) |
+| `pilot40` 추가 학습 모델 | m12(옛 sgft01) | 256 편 모델에서 이어서 학습 | [EXP-16](experiments/16_sgft01_real_eval/README.md) |
+| `pilot40` 새로 학습 모델 | m13(옛 sgb01) | 기반 모델에서 새로 학습 | [EXP-18](experiments/18_sgb01_base_control/README.md) |
 | 추론 설정 시험 | — | 계획을 더 길게 실행 | [EXP-20](experiments/20_inference_setting_test/README.md) |
 | K4 각도 대조 · 시연 전수조사 | — | 5 절 | [EXP-21](experiments/21_k4_angle_rotation/README.md) |
-| 384 편 · 256 편 | redbox_all · d2 | 6 절의 앞 단계 데이터 | [EXP-03](experiments/03_redbox_384_20k/README.md) · [EXP-06](experiments/06_d2_256/README.md) |
+| 384 편 · 256 편 | d10(옛 redbox_all) · d15(옛 d2) | 6 절의 앞 단계 데이터 | [EXP-03](experiments/03_redbox_384_20k/README.md) · [EXP-06](experiments/06_d2_256/README.md) |
 
 수치의 출처와 조건은 각 기록 문서에 있다. 기록 문서는 모든 문장에 사실 · 관찰 · 가설을 구분해 적는다.

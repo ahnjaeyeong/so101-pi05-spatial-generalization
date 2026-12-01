@@ -1,7 +1,7 @@
 # r1_realign_pilot (main_k8)
 
-- 세션 폴더: `$HOME/so101_runs/main_k8/r1_realign_pilot`
-- dataset: `$HOME/so101_runs/main_k8/r1_realign_pilot/dataset` (lerobot 원본 — 녹화 후 수정 금지)
+- 세션 폴더: `$HOME/so101_runs/projects/04_r12_recovery/_plans/r1_realign_pilot`
+- dataset: `$HOME/so101_runs/projects/04_r12_recovery/_plans/r1_realign_pilot/dataset` (lerobot 원본 — 녹화 후 수정 금지)
 - 만든 날: 2026-10-30
 
 ## 설정

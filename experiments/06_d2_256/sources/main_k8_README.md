@@ -5,7 +5,7 @@
 
 | 세션 | 날짜 | repo_id | 에피소드 | 상태 |
 |---|---|---|---|---|
-| `redbox_t1_known` | 2026-10-23 | `oxr/so101_k8_redbox_t1_known` | 66 | 녹화됨 |
-| `redbox_t1_random` | 2026-10-23 | `oxr/so101_k8_redbox_t1_random` | 68 | 녹화됨 |
-| `redbox_t3_known` | 2026-10-23 | `oxr/so101_k8_redbox_t3_known` | 64 | 녹화됨 |
-| `redbox_t3_random` | 2026-10-23 | `oxr/so101_k8_redbox_t3_random` | 65 | 녹화됨 |
+| `d11(옛 redbox_t1_known)` | 2026-10-23 | `oxr/so101_k8_redbox_t1_known` | 66 | 녹화됨 |
+| `d12(옛 redbox_t1_random)` | 2026-10-23 | `oxr/so101_k8_redbox_t1_random` | 68 | 녹화됨 |
+| `d13(옛 redbox_t3_known)` | 2026-10-23 | `oxr/so101_k8_redbox_t3_known` | 64 | 녹화됨 |
+| `d14(옛 redbox_t3_random)` | 2026-10-23 | `oxr/so101_k8_redbox_t3_random` | 65 | 녹화됨 |

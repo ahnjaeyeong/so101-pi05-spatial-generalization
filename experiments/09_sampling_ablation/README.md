@@ -9,19 +9,19 @@
 ## 실행별 상태
 | run | 가중 | 학습 | 오프라인 평가 | 로봇 평가 |
 |---|---|---|---|---|
-| A0_s2001 | 균일 | ✅ 10-27 22:29 → 10-28 09:46 | ✅ | `NOT_EVALUATED` |
-| A1_s2001 | 접근·정렬 구간 ×3 | ✅ 10-28 13:20 → 10-29 00:34 | ✅ | `NOT_EVALUATED` |
-| A2_s2001 | Random ×2 × roll×tan 희소칸 (최대 16) | ✅ 10-29 02:28 → 13:58 | ❌ `NOT_EVALUATED` (eval_hook 미실행) | `NOT_EVALUATED` |
+| m08(옛 A0_s2001) | 균일 | ✅ 10-27 22:29 → 10-28 09:46 | ✅ | `NOT_EVALUATED` |
+| m09(옛 A1_s2001) | 접근·정렬 구간 ×3 | ✅ 10-28 13:20 → 10-29 00:34 | ✅ | `NOT_EVALUATED` |
+| m10(옛 A2_s2001) | Random ×2 × roll×tan 희소칸 (최대 16) | ✅ 10-29 02:28 → 13:58 | ❌ `NOT_EVALUATED` (eval_hook 미실행) | `NOT_EVALUATED` |
 | A2r_s2001 | Random ×2 만 | ❌ `PLANNED` (스크립트만) | — | — |
 | A0′ (A0_s2002) | 균일, seed 2002 | ❌ `PLANNED` | — | — |
 | A3 / A3c12 | A1×A2 | ❌ 보류 | — | — |
 
 ## 목적·가설
-[가설] d2 Expert 의 roll 조건부 부족과 초기 접근 오차가 학습 표본 비율·희소성 때문인가. 같은 데이터·step·LR 에서 표본 비율만 바꿔 검증 (d4 개선 실험 아님).
+[가설] d15(옛 d2) Expert 의 roll 조건부 부족과 초기 접근 오차가 학습 표본 비율·희소성 때문인가. 같은 데이터·step·LR 에서 표본 비율만 바꿔 검증 (d16(옛 d4) 개선 실험 아님).
 
 ## 데이터셋·모델·학습
-- d2 256편 그대로, 가중 sampler (`train_weighted.py`, LeRobot 수정 없음).
-- 시작 = d2 020000, **새 fine-tune** (resume 아님), LR peak 1e-5 (실제 최대 9.954e-6), warmup 200, cosine → 2.5e-6, batch 32, 4,000 step (≈1.04 epoch), seed 2001, Vision freeze 예, Expert-only 예.
+- d15 256편 그대로, 가중 sampler (`train_weighted.py`, LeRobot 수정 없음).
+- 시작 = m06(옛 d2) 020000, **새 fine-tune** (resume 아님), LR peak 1e-5 (실제 최대 9.954e-6), warmup 200, cosine → 2.5e-6, batch 32, 4,000 step (≈1.04 epoch), seed 2001, Vision freeze 예, Expert-only 예.
 - loss: 세 run 모두 0.019 (차이 구분 안 됨).
 - 설정: [`configs/training/sampling_A0_s2001/`](../../configs/training/sampling_A0_s2001/) 등.
 
@@ -32,7 +32,7 @@ O1 초기 접근 (학습 판 pan 오차, 합성 front 격자 새 위치 30점, K
 | 비교 | 새 위치 pan 오차 차 | aK 차 | w_rot 차 | G_rr 1.0 s 차 | 판정 |
 |---|---|---|---|---|---|
 | A1 − A0 | −0.256° [−0.648, +0.133] | −0.033 [−0.050, −0.016] | −0.029 | −0.097 [−0.175, −0.017] | O1·O2 개선 없음, G_rr '악화' |
-| A0 − d2 (+4k step) | +0.253° [+0.007, +0.532] | +0.007 | −0.027 | −0.058 | 없음 |
+| A0 − d15 (+4k step) | +0.253° [+0.007, +0.532] | +0.007 | −0.027 | −0.058 | 없음 |
 - [사실] 실물 정책 프레임 34% 는 빈 칸·표 밖 → 재표집으로 만들 수 없음.
 
 ## 데이터 커버리지 감사 (10-29, CPU)
@@ -45,10 +45,10 @@ O1 초기 접근 (학습 판 pan 오차, 합성 front 격자 새 위치 30점, K
 A2·A2r·A0′ 미완 → 최종 판정 불가, seed 변동 δ 없음, 희소칸 라벨 편향 (roll 과 r −0.82), 로봇 평가 없음.
 
 ## 재개 절차
-`/home/user/so101_runs/main_k8/d2/pan_inference_diagnostic/01_training_pause_status.md` 4절 (자동 재개 금지, 사용자 지시 필요).
+`/home/user/so101_runs/projects/03_k8_relayout/a11_k8_pan_inference/01_training_pause_status.md` 4절 (자동 재개 금지, 사용자 지시 필요).
 
 ## 다음 실험으로 이어진 이유
 10-29 사용자 작업지시로 Pan 진단 우선 → EXP-10.
 
 ## 원본 자료
-[`sources/sampling_ablation/`](sources/sampling_ablation/), [`sources/data_coverage_audit/`](sources/data_coverage_audit/), 원본 `/home/user/so101_runs/main_k8/d2/{sampling_ablation,data_coverage_audit}/`.
+[`sources/sampling_ablation/`](sources/sampling_ablation/), [`sources/data_coverage_audit/`](sources/data_coverage_audit/), 원본 `/home/user/so101_runs/projects/03_k8_relayout/d15_k8_t1t3/{a10(옛 sampling_ablation),a12(옛 data_coverage_audit)}/`.

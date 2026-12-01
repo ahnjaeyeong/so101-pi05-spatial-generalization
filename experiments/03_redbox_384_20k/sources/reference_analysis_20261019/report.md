@@ -1,7 +1,7 @@
 # 레퍼런스(aswinkumar99 SO101 sponge) vs Redbox — action 품질·데이터 구성 비교
 
 2026-10-19. 읽기 전용 분석입니다. 로봇은 움직이지 않았고, 기존 Redbox 데이터와 체크포인트는 수정하지 않았습니다.
-- 레퍼런스: `~/so101_runs/reference/aswinkumar99_so101_pick_place/` (revision `6f1ceec7`, 영상 제외 8.7 MB)
+- 레퍼런스: `~/so101_runs/common/external/aswinkumar99_so101_pick_place/` (revision `6f1ceec7`, 영상 제외 8.7 MB)
 - 재현: `compute_metrics.py` (so101-env) → `make_plots.py` (시스템 python3)
 
 ## 1. 레퍼런스 구조와 호환성
@@ -109,8 +109,8 @@
 
 ## 6. 추천 후속 실험 순서 (모두 로봇 없이 오프라인 측정)
 
-1. **A: redbox_all, bs8, 3k, expert만 학습** (cubemark_3k와 같은 설정, 약 2.3 h). 매끄러우면 bs32·20k 설정 쪽이 원인이고, 흔들리면 데이터 쪽입니다.
+1. **A: d10(옛 redbox_all), bs8, 3k, expert만 학습** (cubemark_3k와 같은 설정, 약 2.3 h). 매끄러우면 bs32·20k 설정 쪽이 원인이고, 흔들리면 데이터 쪽입니다.
 2. **B: redbox T1만, bs8, 3k** (약 2.3 h). A가 흔들릴 때만 합니다. 작업 혼합과 task 문장 2개의 영향을 봅니다.
 3. **C: 레퍼런스 전체, bs8, 3k** (영상 6.6 GB 다운로드 필요). 같은 구조의 공개 데이터에서도 흔들리는지 봅니다.
-4. **D: 실제 분위수로 정규화한 redbox_all 사본으로 A를 반복**. H4의 크기를 확인합니다.
+4. **D: 실제 분위수로 정규화한 d10 사본으로 A를 반복**. H4의 크기를 확인합니다.
 5. 필요할 때만 **레퍼런스 bs32·20k 전체 재현** (약 57 h).

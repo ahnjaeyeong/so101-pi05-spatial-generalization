@@ -1,7 +1,7 @@
-# redbox_t2_random (main)
+# d07(옛 redbox_t2_random) (main)
 
-- 세션 폴더: `$HOME/so101_runs/main/redbox_t2_random`
-- dataset: `$HOME/so101_runs/main/redbox_t2_random/dataset` (lerobot 원본 — 녹화 후 수정 금지)
+- 세션 폴더: `$HOME/so101_runs/projects/02_rb_redbox/d07_rb_t2_random`
+- dataset: `$HOME/so101_runs/projects/02_rb_redbox/d07_rb_t2_random/dataset` (lerobot 원본 — 녹화 후 수정 금지)
 - 만든 날: 2026-10-14
 
 ## 설정
@@ -25,15 +25,15 @@ record_ui.py 가 실행마다 아래에 기록을 추가한다. **판별 메모*
 
 **명령**
 ```bash
-python3 $HOME/so101_boxpick/scripts/record_ui.py --session main/redbox_t2_random --layout auto --target-episodes 64 --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t2_random --dataset.no_stamp=true '--dataset.single_task=put all the red cubes in the brown box' --dataset.episode_time_s=75 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=16
+python3 $HOME/code/so101_boxpick/scripts/record_ui.py --session projects/02_rb_redbox/d07_rb_t2_random --layout auto --target-episodes 64 --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t2_random --dataset.no_stamp=true '--dataset.single_task=put all the red cubes in the brown box' --dataset.episode_time_s=75 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=16
 ```
 실제 lerobot 명령:
 ```bash
-$HOME/so101-env/bin/lerobot-record --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t2_random --dataset.no_stamp=true '--dataset.single_task=put all the red cubes in the brown box' --dataset.episode_time_s=75 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=16 --dataset.root=$HOME/so101_runs/main/redbox_t2_random/dataset
+$HOME/so101-env/bin/lerobot-record --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t2_random --dataset.no_stamp=true '--dataset.single_task=put all the red cubes in the brown box' --dataset.episode_time_s=75 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=16 --dataset.root=$HOME/so101_runs/projects/02_rb_redbox/d07_rb_t2_random/dataset
 ```
 - 원본 로그: `$HOME/.local/state/record_ui/record_20261014_165734.log`
 - 목표: 유효 64편 (계획 줄 64 = 유효 64 + 제외 0) · 실행 전 0편 · 남은 64편 · 이번 num_episodes=16
-- 배치 계획: `$HOME/so101_runs/main/redbox_t2_random/layout.csv` (그룹 `t2_random`) · 이번 실행 배치 0=T2R01n3, 1=T2R02n2, 2=T2R03n4, 3=T2R04n2, 4=T2R05n2, 5=T2R06n4, 6=T2R07n3, 7=T2R08n3, 8=T2R09n3, 9=T2R10n4, 10=T2R11n3, 11=T2R12n2, 12=T2R13n4, 13=T2R14n2, 14=T2R15n2, 15=T2R16n3
+- 배치 계획: `$HOME/so101_runs/projects/02_rb_redbox/d07_rb_t2_random/layout.csv` (그룹 `t2_random`) · 이번 실행 배치 0=T2R01n3, 1=T2R02n2, 2=T2R03n4, 3=T2R04n2, 4=T2R05n2, 5=T2R06n4, 6=T2R07n3, 7=T2R08n3, 8=T2R09n3, 9=T2R10n4, 10=T2R11n3, 11=T2R12n2, 12=T2R13n4, 13=T2R14n2, 14=T2R15n2, 15=T2R16n3
 
 **결과** <!-- results:20261014_165734 -->
 - 종료: 정상 (코드 0) · 후처리 2026-10-14 17:15
@@ -107,15 +107,15 @@ Cadence summary — whole run, 20 episodes · target 30 Hz (33.3 ms budget per t
 
 **명령**
 ```bash
-python3 $HOME/so101_boxpick/scripts/record_ui.py --session main/redbox_t2_random --layout auto --target-episodes 64 --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t2_random --dataset.no_stamp=true '--dataset.single_task=put all the red cubes in the brown box' --dataset.episode_time_s=75 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=16
+python3 $HOME/code/so101_boxpick/scripts/record_ui.py --session projects/02_rb_redbox/d07_rb_t2_random --layout auto --target-episodes 64 --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t2_random --dataset.no_stamp=true '--dataset.single_task=put all the red cubes in the brown box' --dataset.episode_time_s=75 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=16
 ```
 실제 lerobot 명령:
 ```bash
-$HOME/so101-env/bin/lerobot-record --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t2_random --dataset.no_stamp=true '--dataset.single_task=put all the red cubes in the brown box' --dataset.episode_time_s=75 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=16 --dataset.root=$HOME/so101_runs/main/redbox_t2_random/dataset
+$HOME/so101-env/bin/lerobot-record --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t2_random --dataset.no_stamp=true '--dataset.single_task=put all the red cubes in the brown box' --dataset.episode_time_s=75 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=16 --dataset.root=$HOME/so101_runs/projects/02_rb_redbox/d07_rb_t2_random/dataset
 ```
 - 원본 로그: `$HOME/.local/state/record_ui/record_20261015_094319.log`
 - 목표: 유효 64편 (계획 줄 64 = 유효 64 + 제외 0) · 실행 전 16편 · 남은 48편 · 이번 num_episodes=16
-- 배치 계획: `$HOME/so101_runs/main/redbox_t2_random/layout.csv` (그룹 `t2_random`) · 이번 실행 배치 16=T2R17n3, 17=T2R18n2, 18=T2R19n2, 19=T2R20n3, 20=T2R21n3, 21=T2R22n2, 22=T2R23n4, 23=T2R24n4, 24=T2R25n3, 25=T2R26n3, 26=T2R27n4, 27=T2R28n4, 28=T2R29n2, 29=T2R30n2, 30=T2R31n2, 31=T2R32n3
+- 배치 계획: `$HOME/so101_runs/projects/02_rb_redbox/d07_rb_t2_random/layout.csv` (그룹 `t2_random`) · 이번 실행 배치 16=T2R17n3, 17=T2R18n2, 18=T2R19n2, 19=T2R20n3, 20=T2R21n3, 21=T2R22n2, 22=T2R23n4, 23=T2R24n4, 24=T2R25n3, 25=T2R26n3, 26=T2R27n4, 27=T2R28n4, 28=T2R29n2, 29=T2R30n2, 30=T2R31n2, 31=T2R32n3
 
 **결과** <!-- results:20261015_094319 -->
 - 종료: 정상 (코드 0) · 후처리 2026-10-15 10:05
@@ -189,15 +189,15 @@ Cadence summary — whole run, 22 episodes · target 30 Hz (33.3 ms budget per t
 
 **명령**
 ```bash
-python3 $HOME/so101_boxpick/scripts/record_ui.py --session main/redbox_t2_random --layout auto --target-episodes 64 --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t2_random --dataset.no_stamp=true '--dataset.single_task=put all the red cubes in the brown box' --dataset.episode_time_s=75 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=16
+python3 $HOME/code/so101_boxpick/scripts/record_ui.py --session projects/02_rb_redbox/d07_rb_t2_random --layout auto --target-episodes 64 --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t2_random --dataset.no_stamp=true '--dataset.single_task=put all the red cubes in the brown box' --dataset.episode_time_s=75 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=16
 ```
 실제 lerobot 명령:
 ```bash
-$HOME/so101-env/bin/lerobot-record --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t2_random --dataset.no_stamp=true '--dataset.single_task=put all the red cubes in the brown box' --dataset.episode_time_s=75 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=16 --dataset.root=$HOME/so101_runs/main/redbox_t2_random/dataset
+$HOME/so101-env/bin/lerobot-record --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t2_random --dataset.no_stamp=true '--dataset.single_task=put all the red cubes in the brown box' --dataset.episode_time_s=75 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=16 --dataset.root=$HOME/so101_runs/projects/02_rb_redbox/d07_rb_t2_random/dataset
 ```
 - 원본 로그: `$HOME/.local/state/record_ui/record_20261015_104716.log`
 - 목표: 유효 64편 (계획 줄 64 = 유효 64 + 제외 0) · 실행 전 32편 · 남은 32편 · 이번 num_episodes=16
-- 배치 계획: `$HOME/so101_runs/main/redbox_t2_random/layout.csv` (그룹 `t2_random`) · 이번 실행 배치 32=T2R33n2, 33=T2R34n4, 34=T2R35n2, 35=T2R36n3, 36=T2R37n4, 37=T2R38n3, 38=T2R39n2, 39=T2R40n3, 40=T2R41n2, 41=T2R42n4, 42=T2R43n3, 43=T2R44n4, 44=T2R45n2, 45=T2R46n3, 46=T2R47n3, 47=T2R48n2
+- 배치 계획: `$HOME/so101_runs/projects/02_rb_redbox/d07_rb_t2_random/layout.csv` (그룹 `t2_random`) · 이번 실행 배치 32=T2R33n2, 33=T2R34n4, 34=T2R35n2, 35=T2R36n3, 36=T2R37n4, 37=T2R38n3, 38=T2R39n2, 39=T2R40n3, 40=T2R41n2, 41=T2R42n4, 42=T2R43n3, 43=T2R44n4, 44=T2R45n2, 45=T2R46n3, 46=T2R47n3, 47=T2R48n2
 
 **결과** <!-- results:20261015_104716 -->
 - 종료: 정상 (코드 0) · 후처리 2026-10-15 11:10
@@ -271,15 +271,15 @@ Cadence summary — whole run, 24 episodes · target 30 Hz (33.3 ms budget per t
 
 **명령**
 ```bash
-python3 $HOME/so101_boxpick/scripts/record_ui.py --session main/redbox_t2_random --layout auto --target-episodes 64 --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t2_random --dataset.no_stamp=true '--dataset.single_task=put all the red cubes in the brown box' --dataset.episode_time_s=75 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=16
+python3 $HOME/code/so101_boxpick/scripts/record_ui.py --session projects/02_rb_redbox/d07_rb_t2_random --layout auto --target-episodes 64 --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t2_random --dataset.no_stamp=true '--dataset.single_task=put all the red cubes in the brown box' --dataset.episode_time_s=75 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=16
 ```
 실제 lerobot 명령:
 ```bash
-$HOME/so101-env/bin/lerobot-record --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t2_random --dataset.no_stamp=true '--dataset.single_task=put all the red cubes in the brown box' --dataset.episode_time_s=75 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=16 --dataset.root=$HOME/so101_runs/main/redbox_t2_random/dataset
+$HOME/so101-env/bin/lerobot-record --resume=true --robot.type=so101_follower --robot.port=/dev/so101_follower --robot.id=my_arm '--robot.cameras={ front: {type: opencv, index_or_path: /dev/cam_front, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4}, wrist: {type: opencv, index_or_path: /dev/cam_wrist, width: 640, height: 480, fps: 30, fourcc: "MJPG", warmup_s: 4} }' --teleop.type=so101_leader --teleop.port=/dev/so101_leader --teleop.id=my_leader --dataset.repo_id=oxr/so101_redbox_t2_random --dataset.no_stamp=true '--dataset.single_task=put all the red cubes in the brown box' --dataset.episode_time_s=75 --dataset.reset_time_s=120 --dataset.push_to_hub=false --dataset.num_episodes=16 --dataset.root=$HOME/so101_runs/projects/02_rb_redbox/d07_rb_t2_random/dataset
 ```
 - 원본 로그: `$HOME/.local/state/record_ui/record_20261015_134431.log`
 - 목표: 유효 64편 (계획 줄 64 = 유효 64 + 제외 0) · 실행 전 48편 · 남은 16편 · 이번 num_episodes=16
-- 배치 계획: `$HOME/so101_runs/main/redbox_t2_random/layout.csv` (그룹 `t2_random`) · 이번 실행 배치 48=T2R49n2, 49=T2R50n3, 50=T2R51n3, 51=T2R52n3, 52=T2R53n4, 53=T2R54n2, 54=T2R55n4, 55=T2R56n2, 56=T2R57n4, 57=T2R58n3, 58=T2R59n2, 59=T2R60n3, 60=T2R61n2, 61=T2R62n4, 62=T2R63n2, 63=T2R64n3
+- 배치 계획: `$HOME/so101_runs/projects/02_rb_redbox/d07_rb_t2_random/layout.csv` (그룹 `t2_random`) · 이번 실행 배치 48=T2R49n2, 49=T2R50n3, 50=T2R51n3, 51=T2R52n3, 52=T2R53n4, 53=T2R54n2, 54=T2R55n4, 55=T2R56n2, 56=T2R57n4, 57=T2R58n3, 58=T2R59n2, 59=T2R60n3, 60=T2R61n2, 61=T2R62n4, 62=T2R63n2, 63=T2R64n3
 
 **결과** <!-- results:20261015_134431 -->
 - 종료: 정상 (코드 0) · 후처리 2026-10-15 14:01
