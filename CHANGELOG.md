@@ -2,6 +2,11 @@
 
 형식: 날짜 · 바뀐 것 · 관련 실험 ID. 새 실험·결과·정정이 생길 때마다 위에 추가한다.
 
+## 2026-12-01 — PR #10 ~ #13 병합 · 병합된 브랜치 정리 (사용자 지시)
+- 병합: #10 → main (ae7d1e4). #11 · #12 는 쌓인 PR 이라 받는 브랜치를 main 으로 바꾼 뒤 병합하려 했으나 `gh pr edit --base` 가 실패해 각각 앞 PR 의 브랜치로 병합됨 (#11 → `page/hf-links-20261116` 1aa7dc3, #12 → `records/reorg-ids-20261201` a59ae53). 두 변경 (2711fda ID 새 체계, 198a907 EXP-23) 은 #13 (`records/reorg-ids-20261201` → main, e0f397a) 으로 main 에 들어감.
+- 지운 원격 브랜치와 끝 커밋: `records/reorg-ids-20261201` a59ae53 · `records/exp23-reason-vla-p1` 198a907 (둘 다 `origin/main..` 0 개) · `page/hf-links-20261116` 1aa7dc3 · 이 기록의 브랜치 `records/branch-cleanup-20261201`.
+- `page/hf-links-20261116` 은 `origin/main..` 1 개 (1aa7dc3 = #11 을 이 브랜치에 병합한 커밋). main 과 비교해 이 커밋에만 있는 줄 3 개는 EXP-23 커밋이 고치기 전의 옛 줄 (CLAUDE.md 원본 위치 · "실험 폴더 (21)" · 계획 목록) 이라 잃는 내용 없음 → 지움.
+
 ## 2026-12-01 — EXP-23 Reasoning-VLA P1 측정 기준 (branch: records/exp22-reason-vla-p1, records/reorg-ids-20261201 위)
 - **EXP-23 신규** `experiments/23_reason_vla_p1_measure/`: front 카메라 → 로봇 베이스 지도 (자 9 줄 + 렌즈 왜곡, 50 mm 간격 |오차| 0.57 mm, P1-validated) · FK 와 실제 차이 (맞춤 잔차 중앙 10.92 mm → 2 차 보정 4.92 mm) · 놓기 흔들림 짝 비교 (서보 P 32, 리프트 고정 비키기). 정책 학습 없음. 상위 실험 (Reasoning-VLA: 풀이 텍스트 + 검증 가능한 보상 RL) 의 질문 · 설계 요약 포함.
 - EXP-22 번호는 11-16 에 예약한 대로 비워 둠 (m15 추가 실물 판).
