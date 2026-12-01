@@ -53,6 +53,6 @@
    ```
 
 ## 원본 위치
-- 연구 폴더: `/home/user/so101_runs` (practice, main, main_k8, d10, reference, e0_j0, research_survey_20261102)
+- 연구 폴더: `/home/user/so101_runs` — 2026-12-01 부터 `projects/<NN_단계>/<ID>_<이름>/` (장부 `REGISTRY.md`, 옛 이름 ↔ 새 ID: `docs/ID_MAP.md`). 옛 경로 (practice, main, main_k8, reference, e0_j0, redbox_all …) 는 호환 링크.
 - 코드·배치 설정: `/home/user/code/so101_boxpick` (별도 git 저장소 `ahnjaeyeong/so101_boxpick` — 이 저장소에서 건드리지 않음)
 - 가상환경: `/home/user/so101-env` (LeRobot 0.6.2)
